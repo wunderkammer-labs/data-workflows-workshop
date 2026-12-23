@@ -1,0 +1,14 @@
+# Replace the example values below with your own.
+cff-version: 1.2.0
+message: If you use this dataset, please cite it as below.
+type: dataset
+title: Curated Collection Export
+version: 1.0.0
+date-released: 2025-12-22
+license: CC-BY-4.0
+authors:
+  - family-names: Smith
+    given-names: Jane
+    affiliation: Example Museum
+# Add this line after you publish to Zenodo:
+# doi: 10.5281/zenodo.0000000

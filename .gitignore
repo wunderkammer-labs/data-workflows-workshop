@@ -44,6 +44,22 @@ Thumbs.db
 *.tmp
 *.bak
 
-# Data outputs
-outputs/
-deliverables/
+# Data outputs that learners create
+outputs/*
+quarantine/*
+deliverables/*
+!outputs/.gitkeep
+!quarantine/.gitkeep
+
+# Starter files the labs depend on
+!deliverables/openrefine_operations.json
+!deliverables/data_dictionary_template.md
+!deliverables/dataset_readme_template.md
+!deliverables/flow_blueprint.md
+!deliverables/flow_definition_example.json
+!deliverables/provenance_narrative_template.md
+!deliverables/validation_schema.py
+!deliverables/LICENSE
+!deliverables/CITATION.cff
+!deliverables/.zenodo.json
+!deliverables/publishing_checklist.md

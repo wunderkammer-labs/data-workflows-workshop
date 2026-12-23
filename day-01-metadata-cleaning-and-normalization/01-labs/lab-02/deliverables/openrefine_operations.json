@@ -1,0 +1,114 @@
+[
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "rights",
+    "expression": "grel:value.trim().replace(/\\s+/, ' ')",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Trim and collapse repeated spaces in column rights"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "place",
+    "expression": "grel:value.trim().replace(/\\s+/, ' ')",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Trim and collapse repeated spaces in column place"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "creator",
+    "expression": "grel:value.trim().replace(/\\s+/, ' ')",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Trim and collapse repeated spaces in column creator"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "rights",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "CC-BY 4.0",
+          "cc by 4.0",
+          "CC BY-4.0",
+          "Cc-by"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "CC BY 4.0"
+      },
+      {
+        "from": [
+          "Public domain",
+          "public Domain"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Public Domain"
+      },
+      {
+        "from": [
+          "rights reserved"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Rights Reserved"
+      }
+    ],
+    "description": "Merge spelling variants in column rights"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "place",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "New York, NY",
+          "NYC",
+          "New york City",
+          "New York City",
+          "NY, New York"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "New York City, NY"
+      },
+      {
+        "from": [
+          "Albany, N.Y.",
+          "Albany, New York"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Albany, NY"
+      }
+    ],
+    "description": "Merge spelling variants in column place"
+  }
+]

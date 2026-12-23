@@ -1,0 +1,757 @@
+{
+  "flowContents": {
+    "identifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
+    "instanceIdentifier": "a3369ff8-01a2-1000-a2be-00d83587961d",
+    "name": "Day 02 intake flow",
+    "comments": "",
+    "position": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "processGroups": [],
+    "remoteProcessGroups": [],
+    "processors": [
+      {
+        "identifier": "dfdc38ae-b8b1-30df-a800-d22095682ec6",
+        "instanceIdentifier": "a336ae4f-01a2-1000-4fa0-a059d54e3d59",
+        "name": "UpdateAttribute",
+        "comments": "",
+        "position": {
+          "x": 0.0,
+          "y": 200.0
+        },
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "1.23.2"
+        },
+        "properties": {
+          "Delete Attributes Expression": null,
+          "Store State": "Do not store state",
+          "canonical-value-lookup-cache-size": "100",
+          "Stateful Variables Initial Value": null,
+          "rights.allowed": "Public Domain,CC BY 4.0,Rights Reserved"
+        },
+        "propertyDescriptors": {
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "canonical-value-lookup-cache-size": {
+            "name": "canonical-value-lookup-cache-size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "rights.allowed": {
+            "name": "rights.allowed",
+            "displayName": "rights.allowed",
+            "identifiesControllerService": false,
+            "sensitive": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 25,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
+      },
+      {
+        "identifier": "6849067d-cc9b-3889-a01f-7d578cd32ca7",
+        "instanceIdentifier": "a336adf4-01a2-1000-26bb-08b8b3de774d",
+        "name": "GetFile",
+        "comments": "",
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "type": "org.apache.nifi.processors.standard.GetFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "1.23.2"
+        },
+        "properties": {
+          "Keep Source File": "false",
+          "Minimum File Age": "0 sec",
+          "Polling Interval": "0 sec",
+          "Input Directory": "/opt/nifi/inputs",
+          "Maximum File Age": null,
+          "Batch Size": "10",
+          "Maximum File Size": null,
+          "Minimum File Size": "0 B",
+          "Ignore Hidden Files": "true",
+          "Recurse Subdirectories": "true",
+          "File Filter": "[^\\.].*",
+          "Path Filter": null
+        },
+        "propertyDescriptors": {
+          "Keep Source File": {
+            "name": "Keep Source File",
+            "displayName": "Keep Source File",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Minimum File Age": {
+            "name": "Minimum File Age",
+            "displayName": "Minimum File Age",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Polling Interval": {
+            "name": "Polling Interval",
+            "displayName": "Polling Interval",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Input Directory": {
+            "name": "Input Directory",
+            "displayName": "Input Directory",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Maximum File Age": {
+            "name": "Maximum File Age",
+            "displayName": "Maximum File Age",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Batch Size": {
+            "name": "Batch Size",
+            "displayName": "Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Maximum File Size": {
+            "name": "Maximum File Size",
+            "displayName": "Maximum File Size",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Minimum File Size": {
+            "name": "Minimum File Size",
+            "displayName": "Minimum File Size",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Ignore Hidden Files": {
+            "name": "Ignore Hidden Files",
+            "displayName": "Ignore Hidden Files",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Recurse Subdirectories": {
+            "name": "Recurse Subdirectories",
+            "displayName": "Recurse Subdirectories",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "File Filter": {
+            "name": "File Filter",
+            "displayName": "File Filter",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Path Filter": {
+            "name": "Path Filter",
+            "displayName": "Path Filter",
+            "identifiesControllerService": false,
+            "sensitive": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
+      },
+      {
+        "identifier": "a6ae995b-83f1-303c-98ce-58c1c0218e9e",
+        "instanceIdentifier": "a336ae79-01a2-1000-c0df-3c572c75777b",
+        "name": "PutFile (outputs)",
+        "comments": "",
+        "position": {
+          "x": 600.0,
+          "y": 500.0
+        },
+        "type": "org.apache.nifi.processors.standard.PutFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "1.23.2"
+        },
+        "properties": {
+          "Group": null,
+          "Owner": null,
+          "Create Missing Directories": "true",
+          "Permissions": null,
+          "Maximum File Count": null,
+          "Last Modified Time": null,
+          "Directory": "/opt/nifi/outputs",
+          "Conflict Resolution Strategy": "fail"
+        },
+        "propertyDescriptors": {
+          "Group": {
+            "name": "Group",
+            "displayName": "Group",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Owner": {
+            "name": "Owner",
+            "displayName": "Owner",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Create Missing Directories": {
+            "name": "Create Missing Directories",
+            "displayName": "Create Missing Directories",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Permissions": {
+            "name": "Permissions",
+            "displayName": "Permissions",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Maximum File Count": {
+            "name": "Maximum File Count",
+            "displayName": "Maximum File Count",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Last Modified Time": {
+            "name": "Last Modified Time",
+            "displayName": "Last Modified Time",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Directory": {
+            "name": "Directory",
+            "displayName": "Directory",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Conflict Resolution Strategy": {
+            "name": "Conflict Resolution Strategy",
+            "displayName": "Conflict Resolution Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success",
+          "failure"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
+      },
+      {
+        "identifier": "8a8d7e5a-2e10-342b-8d4c-93525016475c",
+        "instanceIdentifier": "a336ae61-01a2-1000-5aab-d5ff4290e17e",
+        "name": "ReplaceText",
+        "comments": "",
+        "position": {
+          "x": 0.0,
+          "y": 400.0
+        },
+        "type": "org.apache.nifi.processors.standard.ReplaceText",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "1.23.2"
+        },
+        "properties": {
+          "Regular Expression": "(?i)cc[- ]?by[- ]?4\\.0",
+          "Replacement Value": "CC BY 4.0",
+          "Evaluation Mode": "Entire text",
+          "Text to Prepend": null,
+          "Line-by-Line Evaluation Mode": "All",
+          "Character Set": "UTF-8",
+          "Maximum Buffer Size": "1 MB",
+          "Replacement Strategy": "Regex Replace",
+          "Text to Append": null
+        },
+        "propertyDescriptors": {
+          "Regular Expression": {
+            "name": "Regular Expression",
+            "displayName": "Search Value",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Replacement Value": {
+            "name": "Replacement Value",
+            "displayName": "Replacement Value",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Evaluation Mode": {
+            "name": "Evaluation Mode",
+            "displayName": "Evaluation Mode",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Text to Prepend": {
+            "name": "Text to Prepend",
+            "displayName": "Text to Prepend",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Line-by-Line Evaluation Mode": {
+            "name": "Line-by-Line Evaluation Mode",
+            "displayName": "Line-by-Line Evaluation Mode",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Character Set": {
+            "name": "Character Set",
+            "displayName": "Character Set",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Maximum Buffer Size": {
+            "name": "Maximum Buffer Size",
+            "displayName": "Maximum Buffer Size",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Replacement Strategy": {
+            "name": "Replacement Strategy",
+            "displayName": "Replacement Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Text to Append": {
+            "name": "Text to Append",
+            "displayName": "Text to Append",
+            "identifiesControllerService": false,
+            "sensitive": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 25,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "failure"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
+      },
+      {
+        "identifier": "cb8c2855-ca3c-3465-aaec-a06a67346176",
+        "instanceIdentifier": "a336ae84-01a2-1000-9895-566fe63e722d",
+        "name": "PutFile (quarantine)",
+        "comments": "",
+        "position": {
+          "x": 600.0,
+          "y": 750.0
+        },
+        "type": "org.apache.nifi.processors.standard.PutFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "1.23.2"
+        },
+        "properties": {
+          "Group": null,
+          "Owner": null,
+          "Create Missing Directories": "true",
+          "Permissions": null,
+          "Maximum File Count": null,
+          "Last Modified Time": null,
+          "Directory": "/opt/nifi/quarantine",
+          "Conflict Resolution Strategy": "fail"
+        },
+        "propertyDescriptors": {
+          "Group": {
+            "name": "Group",
+            "displayName": "Group",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Owner": {
+            "name": "Owner",
+            "displayName": "Owner",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Create Missing Directories": {
+            "name": "Create Missing Directories",
+            "displayName": "Create Missing Directories",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Permissions": {
+            "name": "Permissions",
+            "displayName": "Permissions",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Maximum File Count": {
+            "name": "Maximum File Count",
+            "displayName": "Maximum File Count",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Last Modified Time": {
+            "name": "Last Modified Time",
+            "displayName": "Last Modified Time",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Directory": {
+            "name": "Directory",
+            "displayName": "Directory",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Conflict Resolution Strategy": {
+            "name": "Conflict Resolution Strategy",
+            "displayName": "Conflict Resolution Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success",
+          "failure"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
+      },
+      {
+        "identifier": "14315023-9b5f-3f70-97b8-fed0c8325c3c",
+        "instanceIdentifier": "a336ae6e-01a2-1000-e7df-3fa808a8c238",
+        "name": "RouteOnContent",
+        "comments": "",
+        "position": {
+          "x": 0.0,
+          "y": 600.0
+        },
+        "type": "org.apache.nifi.processors.standard.RouteOnContent",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "1.23.2"
+        },
+        "properties": {
+          "Content Buffer Size": "1 MB",
+          "Match Requirement": "content must contain match",
+          "quarantine": "(?m)^(?!id,)(?!.*,\"?(Public Domain|CC BY 4\\.0|Rights Reserved)\"?\\s*$).+$",
+          "Character Set": "UTF-8"
+        },
+        "propertyDescriptors": {
+          "Content Buffer Size": {
+            "name": "Content Buffer Size",
+            "displayName": "Content Buffer Size",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Match Requirement": {
+            "name": "Match Requirement",
+            "displayName": "Match Requirement",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "quarantine": {
+            "name": "quarantine",
+            "displayName": "quarantine",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Character Set": {
+            "name": "Character Set",
+            "displayName": "Character Set",
+            "identifiesControllerService": false,
+            "sensitive": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
+      }
+    ],
+    "inputPorts": [],
+    "outputPorts": [],
+    "connections": [
+      {
+        "identifier": "e150aba4-1065-3071-aa14-372ecb5e497f",
+        "instanceIdentifier": "a336aec0-01a2-1000-1e64-33d590fe1870",
+        "source": {
+          "id": "8a8d7e5a-2e10-342b-8d4c-93525016475c",
+          "type": "PROCESSOR",
+          "groupId": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
+          "name": "ReplaceText",
+          "comments": "",
+          "instanceIdentifier": "a336ae61-01a2-1000-5aab-d5ff4290e17e"
+        },
+        "destination": {
+          "id": "14315023-9b5f-3f70-97b8-fed0c8325c3c",
+          "type": "PROCESSOR",
+          "groupId": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
+          "name": "RouteOnContent",
+          "comments": "",
+          "instanceIdentifier": "a336ae6e-01a2-1000-e7df-3fa808a8c238"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
+      },
+      {
+        "identifier": "10ad3d0c-0d31-36bc-bda1-a16ab1581d27",
+        "instanceIdentifier": "a336aecf-01a2-1000-2488-9b82368737e9",
+        "source": {
+          "id": "14315023-9b5f-3f70-97b8-fed0c8325c3c",
+          "type": "PROCESSOR",
+          "groupId": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
+          "name": "RouteOnContent",
+          "comments": "",
+          "instanceIdentifier": "a336ae6e-01a2-1000-e7df-3fa808a8c238"
+        },
+        "destination": {
+          "id": "cb8c2855-ca3c-3465-aaec-a06a67346176",
+          "type": "PROCESSOR",
+          "groupId": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
+          "name": "PutFile (quarantine)",
+          "comments": "",
+          "instanceIdentifier": "a336ae84-01a2-1000-9895-566fe63e722d"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "quarantine"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
+      },
+      {
+        "identifier": "9c07f2b9-240d-323f-8806-7ff1a770b8d4",
+        "instanceIdentifier": "a336aeb8-01a2-1000-befd-f3ae501e09ab",
+        "source": {
+          "id": "dfdc38ae-b8b1-30df-a800-d22095682ec6",
+          "type": "PROCESSOR",
+          "groupId": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
+          "name": "UpdateAttribute",
+          "comments": "",
+          "instanceIdentifier": "a336ae4f-01a2-1000-4fa0-a059d54e3d59"
+        },
+        "destination": {
+          "id": "8a8d7e5a-2e10-342b-8d4c-93525016475c",
+          "type": "PROCESSOR",
+          "groupId": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
+          "name": "ReplaceText",
+          "comments": "",
+          "instanceIdentifier": "a336ae61-01a2-1000-5aab-d5ff4290e17e"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
+      },
+      {
+        "identifier": "392882d3-2589-381f-9918-4539cd368e29",
+        "instanceIdentifier": "a336ae9a-01a2-1000-7384-f47b79c3ec6b",
+        "source": {
+          "id": "6849067d-cc9b-3889-a01f-7d578cd32ca7",
+          "type": "PROCESSOR",
+          "groupId": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
+          "name": "GetFile",
+          "comments": "",
+          "instanceIdentifier": "a336adf4-01a2-1000-26bb-08b8b3de774d"
+        },
+        "destination": {
+          "id": "dfdc38ae-b8b1-30df-a800-d22095682ec6",
+          "type": "PROCESSOR",
+          "groupId": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
+          "name": "UpdateAttribute",
+          "comments": "",
+          "instanceIdentifier": "a336ae4f-01a2-1000-4fa0-a059d54e3d59"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
+      },
+      {
+        "identifier": "562a1cf4-5dab-3371-930b-74416ba2515b",
+        "instanceIdentifier": "a336aec7-01a2-1000-24e4-ac6cc2c1a69d",
+        "source": {
+          "id": "14315023-9b5f-3f70-97b8-fed0c8325c3c",
+          "type": "PROCESSOR",
+          "groupId": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
+          "name": "RouteOnContent",
+          "comments": "",
+          "instanceIdentifier": "a336ae6e-01a2-1000-e7df-3fa808a8c238"
+        },
+        "destination": {
+          "id": "a6ae995b-83f1-303c-98ce-58c1c0218e9e",
+          "type": "PROCESSOR",
+          "groupId": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
+          "name": "PutFile (outputs)",
+          "comments": "",
+          "instanceIdentifier": "a336ae79-01a2-1000-c0df-3c572c75777b"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "unmatched"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
+      }
+    ],
+    "labels": [],
+    "funnels": [],
+    "controllerServices": [],
+    "variables": {},
+    "defaultFlowFileExpiration": "0 sec",
+    "defaultBackPressureObjectThreshold": 10000,
+    "defaultBackPressureDataSizeThreshold": "1 GB",
+    "componentType": "PROCESS_GROUP",
+    "flowFileConcurrency": "UNBOUNDED",
+    "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE"
+  },
+  "externalControllerServices": {},
+  "parameterContexts": {},
+  "flowEncodingVersion": "1.0",
+  "parameterProviders": {},
+  "latest": false
+}

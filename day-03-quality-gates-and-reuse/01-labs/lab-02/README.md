@@ -23,7 +23,7 @@ Think of it like a checklist that runs automatically. You say "this column must 
 Open the notebook and run the install cell:
 
 ```python
-!pip install pandera[pandas]
+!pip install 'pandera[pandas]'
 ```
 
 You should see installation logs ending without errors.
@@ -74,6 +74,8 @@ For example, if you see "Check failed: isin" on the rights column, it means some
 ## Step 5: Save the Schema
 
 Run the cell that saves the schema to `deliverables/validation_schema.py`.
+
+A starter copy is already there so Lab 03 can run on its own. Your version replaces it.
 
 This creates a Python file you can import in other projects. The schema is now portable and version-controllable.
 

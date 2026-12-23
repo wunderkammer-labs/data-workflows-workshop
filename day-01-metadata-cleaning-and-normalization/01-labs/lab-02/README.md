@@ -41,6 +41,8 @@ Go to the Undo/Redo tab (top left of the screen), click Apply, and paste the con
 
 You should see changes happen immediately. Rights values collapse to three options. Place values normalize. Creator spacing cleans up.
 
+> **Note:** One sample record says only `Cc-by`, with no version number. The recipe records it as `CC BY 4.0` so you can practice. With real data, check the source before you add a version to a rights statement.
+
 If something goes wrong, check that you pasted the JSON correctly and that the column names in the file match your dataset. Look at the Undo/Redo tab for error messages and try again.
 
 ---
@@ -69,7 +71,7 @@ If variants remain, look at the capitalization. You may need to reapply the plac
 
 Look at 5 to 10 rows to confirm creator values have consistent spacing and a light Last, First format where that format already existed.
 
-You should see values like `Doe, Jane` without double spaces. Avoid reordering names that were ambiguous in the original. Keep changes minimal.
+You should see values like `Doe, Jane` without double spaces. Avoid reordering names that were ambiguous in the original. Keep changes minimal. The sample recipe only fixes spacing, so names like `Jane Doe` and `Smith, A` stay as they were.
 
 If you see problems, undo the last step and simplify the creator transform. Small, conservative changes are better than aggressive cleanup that distorts meaning.
 

@@ -107,12 +107,14 @@ Add a `RouteOnContent` processor. This routes files based on what they contain.
 Configure it:
 - Click the plus sign to add a new property
 - Property name: `quarantine`
-- Property value: `^((?!Public Domain|CC BY 4.0|Rights Reserved).)*$`
-- In the Settings tab, set **Match Requirement** to `content must contain match`
+- Property value: `(?m)^(?!id,)(?!.*,"?(Public Domain|CC BY 4\.0|Rights Reserved)"?\s*$).+$`
+- Set **Match Requirement** to `content must contain match` (it is in the same Properties list)
 
 Click Apply, then OK.
 
-This regex matches files that do NOT contain any of the allowed rights tokens. Those files get routed to quarantine instead of the outbox.
+This regex checks each row and looks for one that does not end in an allowed rights value. If it finds even one, the whole file goes to quarantine instead of the outbox.
+
+The pattern has two assumptions built in: the header row starts with `id,`, and `rights` is the last column. If your own CSV is laid out differently, adjust the pattern.
 
 If the processor shows invalid, check the regex for typos. The vertical bars (`|`) separate alternatives.
 
@@ -142,8 +144,8 @@ These are the destinations for clean and questionable files.
 
 RouteOnContent has two outgoing relationships you care about:
 
-- **quarantine**: Files that matched the quarantine pattern (files missing valid rights)
-- **unmatched**: Files that did not match the quarantine pattern (files with valid rights)
+- **quarantine**: Files that matched the quarantine pattern (at least one row lacks a valid rights value)
+- **unmatched**: Files that did not match the quarantine pattern (every row has a valid rights value)
 
 Connect RouteOnContent to the outputs PutFile:
 - In the connection dialog, select the `unmatched` relationship. These are files with valid rights that passed the check.
@@ -157,7 +159,14 @@ You should now have a complete flow from GetFile through to two PutFile destinat
 
 ## Step 11: Start the Flow and Test
 
-Select all processors (Ctrl+A or Cmd+A), right-click, and select Start.
+First, tell NiFi what to do when a step has nowhere else to send a file. Until you do, three processors show a yellow warning triangle and will not start.
+
+1. Double-click **ReplaceText** and open the **Relationships** tab. Next to `failure`, check **terminate**. Click Apply.
+2. Do the same for both **PutFile** processors, but check **terminate** for `success` and `failure`.
+
+Terminating a relationship means "the file's journey ends here." In a real workflow you would send failures somewhere visible instead.
+
+Now start the flow. Select all processors (Ctrl+A or Cmd+A), right-click, and select Start.
 
 Check that `intake_sample.csv` is in the `lab-02/inputs/` folder. If the file has valid rights content, it should move to `outputs/`. If the rights are invalid, it should move to `quarantine/`.
 
@@ -175,11 +184,13 @@ Save the file as `deliverables/flow_definition.json`.
 
 This captures your entire flow so others can import it and get the same setup.
 
+If you want to compare your work, `deliverables/flow_definition_example.json` is a finished version of this flow. To load it, drag a **Process Group** onto the canvas, click the upload icon beside the name box, and choose the file.
+
 ---
 
 ## Step 13: Document Your Settings
 
-Open `deliverables/flow_blueprint.md` and record the key processor settings you configured. Include:
+Open `deliverables/flow_blueprint.md`. It is a starter table with the settings from this lab. Change anything you did differently, and record the key processor settings you configured. Include:
 - GetFile input directory
 - Allowed rights tokens
 - ReplaceText regex
@@ -204,7 +215,7 @@ If all four are checked, you are ready for Lab 03.
 
 ## If Something Went Wrong
 
-**Processor shows invalid state:** Open the processor configuration and look for red text indicating which property is wrong. Fix it and apply again.
+**Processor shows invalid state:** If the warning mentions a relationship that "is not connected to any component and is not auto-terminated," go back to the start of Step 11. Otherwise, open the processor configuration and look for red text indicating which property is wrong. Fix it and apply again.
 
 **Files not moving:** Check that all processors are started (green play icon). Look for backpressure warnings on queues. Check the bulletin board (bell icon, top right) for error messages.
 

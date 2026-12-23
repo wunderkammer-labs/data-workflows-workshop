@@ -28,7 +28,7 @@ If the connection is missing, create it now: drag from RouteOnContent, select th
 
 ## Step 2: Test Quarantine with a Bad File
 
-Create a test file with an unexpected rights string. Copy `../lab-01/inputs/intake_sample.csv` (or a file you previously processed) and edit the rights value to something invalid like `Rights Unknown`.
+Create a test file with an unexpected rights string. Copy `../lab-01/inputs/intake_sample.csv` (or a file you previously processed) and edit the rights value in one row to something invalid like `Rights Unknown`.
 
 Save the modified file into `../lab-02/inputs/`.
 
@@ -36,7 +36,7 @@ Start all processors if they are not already running. Wait a moment for the file
 
 You should see the file appear in the `../lab-02/quarantine/` folder, not the `../lab-02/outputs/` folder. This confirms the routing rule is working.
 
-If the file went to outputs instead, check your RouteOnContent regex. The pattern should match files that do NOT contain any allowed rights token.
+If the file went to outputs instead, check your RouteOnContent regex. The pattern should catch any file with at least one row that lacks an allowed rights value.
 
 ---
 
@@ -118,7 +118,7 @@ If all four are checked, you have completed Day 02.
 
 **Lineage graph is confusing:** Focus on one file at a time. If you processed many files, filter by filename or narrow the time window.
 
-**Quarantine not triggering:** Double-check the RouteOnContent regex. The pattern `^((?!Public Domain|CC BY 4.0|Rights Reserved).)*$` matches files that do NOT contain any of those strings. If your file contains one of them, it will not match.
+**Quarantine not triggering:** Double-check the RouteOnContent regex. It should be `(?m)^(?!id,)(?!.*,"?(Public Domain|CC BY 4\.0|Rights Reserved)"?\s*$).+$`. It expects `rights` to be the last column and the header row to start with `id,`.
 
 **Cannot find the View provenance option:** Right-click on different parts of the canvas. Some NiFi versions put the option on queues, some on processors. You can also access global provenance from the menu bar.
 

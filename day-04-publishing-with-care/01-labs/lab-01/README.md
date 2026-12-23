@@ -88,11 +88,13 @@ Example:
 Field,Definition,Type,Allowed/Notes
 id,Unique record identifier,integer,Must be greater than 0
 title,Human-readable name for the record,string,Cannot be blank
-creator,Person or organization that created the item,string,Last, First format preferred
-place,Geographic location associated with the item,string,City, State format
+creator,Person or organization that created the item,string,"Last, First format preferred"
+place,Geographic location associated with the item,string,City name
 rights,Reuse permissions for the item,string,Public Domain | CC BY 4.0 | Rights Reserved
 date,Year associated with the item,integer,4-digit year
 ```
+
+If a value contains a comma, put double quotes around it, as in the `creator` row. Otherwise the comma starts a new column.
 
 Save this file in `docs/`. It preserves field meanings so nobody has to guess what "rights" or "place" really means.
 

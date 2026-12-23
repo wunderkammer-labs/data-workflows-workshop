@@ -24,7 +24,7 @@ Take your time with this lab. The files you create will outlive the project.
 
 The `deliverables/` folder in this lab contains template files you will customize. These files will eventually go into your dataset package or stay alongside it for reference.
 
-Open `deliverables/LICENSE` and review the contents.
+Open `deliverables/LICENSE` and review the contents. It holds the full official text of CC BY 4.0.
 
 A common choice for data is **CC BY 4.0** (Creative Commons Attribution 4.0). This allows others to share and adapt your data as long as they give credit.
 
@@ -107,7 +107,7 @@ Save the file. JSON is strict about syntax: no trailing commas, use double quote
 
 ## Step 4: Walk Through the Publishing Checklist
 
-Open `publishing_checklist.md` (if provided) or create a simple checklist:
+Open `deliverables/publishing_checklist.md`. It covers these items, plus a few checks to make before anything goes public:
 
 - [ ] Data file is present in package
 - [ ] README explains the dataset
