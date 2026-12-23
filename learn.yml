@@ -1,0 +1,72 @@
+# How this appears on Learn, the Wunderkammer Labs learning library. Change it here, not in Learn.
+title: Data Workflows Workshop
+description: Work through four days of data cleaning, reproducible workflows, quality checks and responsible
+  publishing. It is written for people who know their material well but are not data specialists.
+topics:
+  - data-workflows
+  - collections
+tools:
+  - OpenRefine
+  - Apache NiFi
+  - Python
+  - Google Colab
+  - Pandera
+  - Streamlit
+  - Zenodo
+difficulty: Beginner
+duration: 4 sessions, 60 to 90 minutes each
+attribution: Digital Heritage Innovation Lab
+license:
+  name: MIT
+  path: LICENSE
+adapter: workshop
+pages:
+  - path: README.md
+    label: About the workshop
+    group: Workshop resources
+  - path: START_HERE.md
+    group: Workshop resources
+  - path: WORKSHOP_OVERVIEW.md
+    group: Workshop resources
+  - path: TOOLBOX_SETUP.md
+    group: Workshop resources
+  - folder: day-*
+  - path: GLOSSARY.md
+    group: Reference and sharing
+  - folder: learn
+    group: Reference and sharing
+  - path: RELEASE_NOTES.md
+    group: Reference and sharing
+  - path: SECURITY_AND_DATA_HANDLING.md
+    group: Reference and sharing
+  - folder: shared_assets
+    group: Reference and sharing
+attachments:
+  - path: day-01-metadata-cleaning-and-normalization/01-labs/lab-03/notebooks/day01_validation.ipynb
+    page: day-01-metadata-cleaning-and-normalization/01-labs/lab-03/README.md
+    label: Metadata validation notebook
+    colab: true
+  - path: day-01-metadata-cleaning-and-normalization/04-diagrams/day_diagram.mmd
+    page: day-01-metadata-cleaning-and-normalization/README.md
+    label: Day 1 workflow diagram
+  - path: day-02-repeatable-flows-and-provenance/04-diagrams/day_diagram.mmd
+    page: day-02-repeatable-flows-and-provenance/README.md
+    label: Day 2 workflow diagram
+  - path: day-03-quality-gates-and-reuse/01-labs/lab-01/notebooks/lab01_profile.ipynb
+    page: day-03-quality-gates-and-reuse/01-labs/lab-01/README.md
+    label: Data profiling notebook
+    colab: true
+  - path: day-03-quality-gates-and-reuse/01-labs/lab-02/notebooks/lab02_pandera.ipynb
+    page: day-03-quality-gates-and-reuse/01-labs/lab-02/README.md
+    label: Pandera validation notebook
+    colab: true
+  - path: day-03-quality-gates-and-reuse/01-labs/lab-03/notebooks/lab03_report.ipynb
+    page: day-03-quality-gates-and-reuse/01-labs/lab-03/README.md
+    label: Quality report notebook
+    colab: true
+  - path: day-03-quality-gates-and-reuse/04-diagrams/day_diagram.mmd
+    page: day-03-quality-gates-and-reuse/README.md
+    label: Day 3 workflow diagram
+  - path: day-04-publishing-with-care/04-diagrams/day_diagram.mmd
+    page: day-04-publishing-with-care/README.md
+    label: Day 4 workflow diagram
