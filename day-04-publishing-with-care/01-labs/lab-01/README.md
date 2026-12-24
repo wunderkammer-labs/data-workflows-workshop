@@ -1,16 +1,12 @@
 # Lab 01: Build a Publishable Data Package
 
-The goal of this lab is to assemble a ready-to-share package with data, documentation, and checks in one place. This takes about 20 minutes.
+Put the data, its documentation and its quality report in one folder, so that someone who has never met you can understand and use it. Allow about 20 minutes.
 
-**Inputs:** the paired `collection_curated.csv` and `validation_report.md` from Day 3 Lab 03, or the matching starter files in `shared_assets/datasets/day-04-start/`
+**Input:** `collection_curated.csv` and `validation_report.md` from Day 3 Lab 03, or the matching starter files in `shared_assets/datasets/day-04-start/`
 
-**Output:** the draft `outputs/dataset-package/` folder. You will finish the license and citation and build the ZIP in [Lab 02](../lab-02/README.md).
+**Output:** a draft package in `outputs/dataset-package/`. You add the license and citation and build the ZIP in [Lab 02](../lab-02/README.md).
 
-## Before You Start
-
-A "package" here means a folder structure that contains everything someone needs to understand and use your data. When you hand off a package, the recipient should not need to ask follow-up questions.
-
-Good packages are self-contained. The data, the documentation, and the quality evidence all travel together.
+## Before you start
 
 ### Get the workshop files
 
@@ -36,29 +32,27 @@ Run its setup cell now. Where a lab gives a command, run the matching check:
 
 You can do everything else with a text editor and your file manager. Lab 03 is optional and needs Python.
 
----
+## Step 1: Check and copy the Day 3 files
 
-## Step 1: Verify and copy the Day 3 pair
+Use both files from your `day03_work/day04_handoff/` folder. If you are starting on Day 4, use both files in `shared_assets/datasets/day-04-start/`.
 
-Use both files from `day03_work/day04_handoff/`. If you started on Day 4, use both files in `shared_assets/datasets/day-04-start/`.
+1. Check that the two files belong together. For the starter files, run:
 
-First, check that the two files belong together. For the starter files, run:
+   ```sh
+   python3 scripts/verify_day4_pair.py shared_assets/datasets/day-04-start
+   ```
 
-```sh
-python3 scripts/verify_day4_pair.py shared_assets/datasets/day-04-start
-```
+   For your own files, replace the last part with the path to your `day04_handoff` folder.
 
-For your own files, replace the last argument with the path to your `day04_handoff` folder. The verifier checks for a passing report for 77 records and compares the CSV's SHA-256 checksum with the one recorded in that report. If it fails, obtain both files from the same successful Day 3 run.
+2. You should see `Verified: the report and CSV match for all 77 records.` If you do not, take both files again from the same successful Day 3 run.
+3. In this lab's folder, `day-04-publishing-with-care/01-labs/lab-01/`, make a folder called `outputs`. Inside it, make `dataset-package`, and inside that make three folders: `data`, `docs` and `checks`.
+4. Copy `collection_curated.csv` into `data/` and `validation_report.md` into `checks/`. Keep the filenames as they are.
 
-You should see `Verified: the report and CSV match for all 77 records.`
+The script confirms that the report shows a pass for 77 records. It also compares the CSV's **checksum**, a fingerprint of the file, with the one written in the report. If even one character of the CSV changes, the two no longer match.
 
-In this lab's folder, `day-04-publishing-with-care/01-labs/lab-01/`, create `outputs/dataset-package/data/`, `outputs/dataset-package/docs/` and `outputs/dataset-package/checks/`. Copy `collection_curated.csv` into `data/` and its `validation_report.md` into `checks/`. Keep the original filenames.
+## Step 2: Write the README
 
----
-
-## Step 2: Create the README
-
-Create `outputs/dataset-package/README.md` at the top of the package. Start with the title below and add your version and assembly date. Explain where the records came from, what they can be used for, and that the collection is fictional. In Lab 02 you will add the license scope and finish the citation.
+Create `outputs/dataset-package/README.md`. It says where the records came from, what they can be used for, and that the collection is fictional. Start from this text and add your assembly date:
 
 ```text
 # Mill Ferry Community Archive Catalogue (Practice Dataset)
@@ -77,28 +71,18 @@ reuse status. See LICENSE for the scope of the package license and
 CITATION.cff for the dataset citation.
 ```
 
-The date in this draft records when you assembled the package. Choose a release date in Lab 02 and keep it consistent in your citation and deposit worksheet.
+This date is the day you put the package together. In Lab 02 you choose a release date and add the license scope and citation.
 
----
+## Step 3: Write the data dictionary
 
-## Step 3: Create the Data Dictionary
-
-Create `outputs/dataset-package/docs/data_dictionary.csv` with columns:
-- Field
-- Definition
-- Type
-- Allowed/Notes
-
-Fill entries for all seven columns: id, title, creator, place, date, description and rights.
-
-Example:
+A data dictionary explains each column, so nobody has to guess what "rights" or "place" means. Create `outputs/dataset-package/docs/data_dictionary.csv` with one row for each of the seven columns:
 
 ```csv
 Field,Definition,Type,Allowed/Notes
 id,Unique record identifier,text,MF- followed by four digits
-title,Human-readable name for the record,string,Cannot be blank
+title,Human-readable name for the record,text,Cannot be blank
 creator,Person or organization that created the item,text,"Last, First when known; organization name or Not recorded also allowed"
-place,Geographic location associated with the item,string,"City, ST from the rulebook"
+place,Geographic location associated with the item,text,"City, ST from the rulebook"
 date,Year associated with the item,text,Four-digit year from 1850 to 2020
 description,Additional information about the item,text,May be blank
 rights,Simulated reuse status of the described item,text,Public Domain | CC BY 4.0 | Rights Reserved
@@ -106,40 +90,35 @@ rights,Simulated reuse status of the described item,text,Public Domain | CC BY 4
 
 If a value contains a comma, put double quotes around it, as in the `creator` row. Otherwise the comma starts a new column.
 
-Save this file in `docs/`. It preserves field meanings so nobody has to guess what "rights" or "place" really means.
+## Step 4: Record origins and changes
 
----
+Create `outputs/dataset-package/docs/origins_and_changes.md`. A few sentences on each point is enough:
 
-## Step 4: Document Origins and Changes
+- **Sources:** the original 60-record export and the two partner batches.
+- **Day 1:** the cleanup, and the three records set aside for review.
+- **Day 2:** how the batches were screened, and how the corrected batch B was accepted.
+- **Day 3:** the checks on the combined 77 records, and where to find the passing report.
+- **Date:** when you put the package together.
 
-Create `outputs/dataset-package/docs/origins_and_changes.md` describing:
-- Identify the original 60-record export and the two partner batches.
-- Summarize the Day 1 cleanup and the three records set aside for review.
-- Explain how Day 2 screened the batches and accepted the corrected batch B.
-- Summarize the Day 3 checks on the combined 77 records and point to the passing report.
-- Give the package assembly date. If you started on Day 4, say you used the supplied starter files and summarize the earlier steps using the workshop notes.
-
-Keep it brief. A few sentences on each point is enough. The goal is trust: a reader can see the chain of custody.
-
----
+If you started on Day 4, say that you used the supplied starter files, and summarize the earlier days from the workshop notes.
 
 ## Step 5: Verify the pair inside the package
 
-Run this check after copying the two files. If you are using the notebook, skip this step. Check 2 covers it in Lab 02.
+Run the check again on the copies in your package. If you are using the notebook, skip this step. Check 2 covers it in Lab 02.
 
 ```sh
 python3 scripts/verify_day4_pair.py --package day-04-publishing-with-care/01-labs/lab-01/outputs/dataset-package
 ```
 
-You should see a match for all 77 records. Verify again if either packaged file changes. Keep the practice report separately, as it describes the deliberately flawed practice dataset.
+You should see the same `Verified` message. Run this again if either file changes.
 
----
+Leave `practice_report.md` from Day 3 out of the package. It describes the practice file with deliberate mistakes, not this one.
 
-## Step 6: Review Your Package Structure
+## Step 6: Review the package
 
-Your folder should now look like:
+Your folder should look like this:
 
-```
+```text
 outputs/dataset-package/
     README.md
     data/
@@ -151,30 +130,22 @@ outputs/dataset-package/
         validation_report.md
 ```
 
-Walk through each file and make sure it makes sense. Imagine you are receiving this package for the first time. Would you know what to do with it?
-
----
+Open each file as if someone had just sent you the package. Could you use the data without asking a question?
 
 ## Checkpoint
 
-Before moving on, confirm:
+You are ready for [Lab 02](../lab-02/README.md) when:
 
-- [ ] `outputs/dataset-package/data/` contains your CSV
-- [ ] `outputs/dataset-package/README.md` explains the dataset
-- [ ] `outputs/dataset-package/docs/data_dictionary.csv` defines each field
-- [ ] `outputs/dataset-package/docs/origins_and_changes.md` documents the data's history
-- [ ] The packaged CSV and report pass the pair verifier
+- [ ] All five files are in the right folders
+- [ ] The README explains what the dataset is and that it is fictional
+- [ ] The data dictionary covers all seven columns
+- [ ] `origins_and_changes.md` covers the sources and Days 1 to 3
+- [ ] The packaged CSV and report pass the check in Step 5, or you will use Check 2 in Lab 02
 
-If all five are checked, you are ready for Lab 02.
+## If something went wrong
 
----
-
-## If Something Went Wrong
-
-**Folder structure looks wrong:** Compare your folder with the example above and move any misplaced files.
-
-**README is too long or too short:** Aim for one page. If you find yourself writing paragraphs, break them into bullet points.
-
-**Data dictionary is confusing:** Each row should answer "what does this column mean?" Keep definitions short and specific.
-
-**Missing or mismatched report:** Rerun Day 3 Lab 03 and take both files from the successful handoff. If you skipped Day 3, use both supplied starter files.
+| Problem | What to try |
+|---|---|
+| The check fails, or the report is missing | Run Day 3 Lab 03 again and take both files from that run. If you skipped Day 3, use both starter files |
+| The terminal cannot find the script or folder | Make sure you are in the workshop folder, not in this lab's folder |
+| The data dictionary has extra columns when you open it | Look for a value with a comma and no double quotes around it |

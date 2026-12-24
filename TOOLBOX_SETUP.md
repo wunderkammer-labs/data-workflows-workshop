@@ -15,45 +15,34 @@ If your computer will not let you install software, pair with someone for OpenRe
 
 ## Downloading the Workshop Files
 
-### Option A: Download as ZIP (easiest)
-1. [Download the whole workshop (ZIP)](https://github.com/wunderkammer-labs/data-workflows-workshop/archive/refs/heads/main.zip)
-2. Unzip it somewhere you can find again, such as your Documents folder
+1. [Download the whole workshop (ZIP)](https://github.com/wunderkammer-labs/data-workflows-workshop/archive/refs/heads/main.zip).
+2. Unzip it somewhere you can find again, such as your Documents folder.
 
-The unzipped folder is called `data-workflows-workshop-main`. The labs call it the **workshop folder**.
+The unzipped folder is called `data-workflows-workshop-main`. The labs call it the **workshop folder**. On Windows, you may find a second folder with the same name inside the first. Use the inner one, where you can see `README.md`.
 
-### Option B: Use Git (if you have it installed)
-Git is a tool for downloading and tracking code projects. If you have Git installed, open a terminal and run:
-```
+If you already use Git, you can clone the workshop instead. Your workshop folder is then called `data-workflows-workshop`, without `-main`.
+
+```sh
 git clone https://github.com/wunderkammer-labs/data-workflows-workshop.git
 ```
-This creates a folder called `data-workflows-workshop` with all the files. This is your **workshop folder**.
-
-**How to check if Git is installed:** Open a terminal and type `git --version`. If you see a version number, Git is installed. If not, use Option A or install Git from https://git-scm.com/downloads.
-
----
 
 ### What is a terminal?
 
-A **terminal** (also called a command line) is a text-based way to talk to your computer. Instead of clicking icons, you type commands. It looks like a plain window with text.
+A **terminal** is a window where you type commands instead of clicking. Days 2 and 4 use one for a few commands, which you can copy from the labs.
 
-**Where to find it:**
-- **macOS**: Open the "Terminal" app (in Applications > Utilities, or search for "Terminal")
-- **Windows**: Open "Command Prompt" or "PowerShell" (search for either in the Start menu)
-- **VS Code**: If you use VS Code, there is a built-in terminal (View > Terminal or press Ctrl+` on Windows, Cmd+` on Mac)
+- **macOS:** open **Terminal**, in Applications > Utilities.
+- **Windows:** search for **Command Prompt** in the Start menu.
+- **Linux:** open **Terminal** from your applications menu.
 
-**Common commands you will use:**
-- `cd folder-name` moves you into a folder, like double-clicking it in Finder or File Explorer
-- `ls` (macOS/Linux) or `dir` (Windows) lists what is in the current folder
-- `Ctrl+C` stops a running program. In a terminal, it does not copy text
+Most commands only work from the right folder. To move into the workshop folder, type `cd` and its location, then press **Enter**. If you unzipped it in Documents, that is:
 
-**Example:** If you downloaded this workshop to your Documents folder as a ZIP, you would open a terminal and type:
-```
+```sh
 cd Documents/data-workflows-workshop-main
 ```
-If you used Git, leave off `-main`.
-Now you are "inside" the workshop folder and can run commands there.
 
----
+If that does not work, type `cd` and a space, drag the folder from Finder or File Explorer onto the terminal window, and press **Enter**.
+
+Two more are useful. `ls` lists what is in the current folder. On Windows, type `dir` instead. **Ctrl+C** stops a running program, on a Mac too. In a terminal, it is not a copy shortcut.
 
 ### OpenRefine
 
@@ -71,15 +60,14 @@ Day 2 uses [Docker Desktop](https://www.docker.com/products/docker-desktop). Ins
 
 Docker Desktop is free for personal and educational use. If you're installing it for work at a government body or a large organization, check [Docker's terms](https://docs.docker.com/subscription/desktop-license/) first, or use the [walkthrough](day-02-repeatable-flows-and-provenance/walkthrough.md).
 
-Docker runs self-contained software packages called **containers**. A container bundles software with everything it needs, so it works the same way on any computer. You do not install NiFi directly on your machine. Instead, Docker downloads a pre-built NiFi package (called an **image**) and runs it in an isolated container.
+Docker runs software in a **container**, a sealed package with everything the software needs. NiFi comes ready to run in one, so you do not have to install NiFi or set it up yourself.
 
-**Why use Docker?** Installing NiFi manually would require many steps and could conflict with other software on your computer. Docker handles all that complexity. You run one command, and Docker does the rest.
+You will see these words on Day 2:
 
-**Key terms you will see:**
-- **Image**: A pre-built software package. Docker downloads the NiFi image once and reuses it.
-- **Container**: A running instance of an image. When you run `docker compose up`, Docker creates a container from the NiFi image.
-- **Port**: A numbered door on your computer. NiFi uses port 8443, so you access it at `https://localhost:8443/nifi/`.
-- **Volume** or **mount**: A window between the container and your computer's folders. This lets NiFi read and write files on your machine.
+- **Image:** the package Docker downloads. It is large, but you only download it once.
+- **Container:** the running copy that Docker makes from the image.
+- **Port:** the number after `localhost` in a web address. NiFi uses 8443, so you open it at `https://localhost:8443/nifi/`.
+- **Volume** or **mount:** storage outside the container, where NiFi keeps its settings and reads and writes your files.
 
 ### Apache NiFi (runs inside Docker)
 
@@ -97,7 +85,7 @@ Days 1 and 3 use **notebooks**: pages that mix notes with small blocks of code, 
 2. Check your version with `python3 --version`. On Windows, type `python` instead of `python3` here and in the next step.
 3. Run `python3 -m venv venv`. This makes a **virtual environment**, a separate space for this workshop's tools, so they do not affect anything else on your computer.
 4. Turn it on. On macOS or Linux, run `source venv/bin/activate`. On Windows, run `venv\Scripts\activate`. You should see `(venv)` at the start of the line. Do this each time you open a new terminal.
-5. Install the tools: `python -m pip install notebook 'pandera[pandas]==0.37.1'`. In Windows Command Prompt, use double quotes instead of single quotes.
+5. Install the tools: `python -m pip install notebook 'pandera[pandas]==0.37.1'`. On Windows, use double quotes instead of single quotes.
 6. Start Jupyter with `python -m notebook`. It opens in your browser. Find the notebook in the lab's folder.
 
 If you cannot install Python, use Colab for Days 1 and 3, and the [checks notebook](day-04-publishing-with-care/01-labs/lab-01/README.md#if-you-cannot-install-python) for Day 4.

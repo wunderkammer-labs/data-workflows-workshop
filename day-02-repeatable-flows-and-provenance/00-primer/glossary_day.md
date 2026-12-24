@@ -1,10 +1,13 @@
 # Day 2 Glossary
 
-- **Processor**: a NiFi building block that performs one action. Think of processors as stations on an assembly line — each one does a specific job (read a file, check a value, write to a folder). You drag processors onto the canvas and connect them.
-- **FlowFile**: NiFi's name for a piece of data moving through your flow. A FlowFile includes the actual content (like your CSV) plus extra information (attributes) like filename and timestamp. Think of it as an envelope carrying your data.
-- **Provenance**: NiFi's detailed record of what happened to each FlowFile. It logs events like "received," "routed," "modified," and "dropped." You can open the provenance view to trace exactly where a file went and what happened at each step.
-- **Lineage**: the traced path of a FlowFile through processors and queues. If provenance is the full history book, lineage is the map showing the journey.
-- **Back pressure**: a safety setting that slows down processors when queues fill up. It prevents NiFi from getting overwhelmed. If you see yellow warning colors on a connection, that is back pressure at work.
-- **Quarantine**: a separate destination for problematic FlowFiles. Instead of mixing bad records with good ones, you route them to a quarantine folder for review. This keeps your output clean.
-- **Connection**: the arrow linking two processors. Connections also hold a queue of FlowFiles waiting to be processed. You can click a connection to see how many files are waiting.
-- **Canvas**: the main NiFi work area where you drag, drop, and connect processors. It is the visual representation of your data flow.
+- **Back pressure:** a limit on how many files can wait in a connection. When it is reached, NiFi pauses the processor that feeds the connection.
+- **Canvas:** the NiFi work area where you place and connect processors.
+- **Connection:** the arrow between two processors. Files wait there, in a queue, until the next processor is ready.
+- **Flow definition:** a saved copy of your flow, as a JSON file, that you can load into another NiFi.
+- **FlowFile:** one file moving through NiFi, along with details about it, such as its filename. NiFi calls those details attributes.
+- **Lineage:** the path one file took, drawn as a diagram.
+- **Process group:** a box on the canvas that holds a whole flow.
+- **Processor:** a building block that does one job, such as reading a file or checking its values.
+- **Provenance:** NiFi's record of what happened to each file and when.
+- **Quarantine:** a separate folder for files that need a person to look at them.
+- **Relationship:** a named result from a processor, such as `success` or `failure`. It decides which connection a file follows next.

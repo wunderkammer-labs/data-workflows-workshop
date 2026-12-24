@@ -1,98 +1,62 @@
-# Lab 03: Optional Streamlit Handoff Interface
+# Lab 03: Optional Streamlit Handoff
 
-The goal of this lab is to give colleagues a simple way to browse the curated data and see quality status without touching notebooks. This is optional. If you skip it, you still complete Day 4 successfully.
+Show the finished collection and its quality report in a simple web page, for colleagues who would rather not open files and folders. The page runs only on your computer. Allow about 20 minutes.
 
-This takes about 20 minutes.
+This lab is optional. Day 4 is complete without it.
 
-**Inputs:**
-- `../lab-01/outputs/dataset-package/data/collection_curated.csv`
-- `../lab-01/outputs/dataset-package/checks/validation_report.md`
+**Input:** the package you built in [Lab 01](../lab-01/README.md), with the CSV and report in place
 
-**Outputs:** A running local Streamlit app
+**Output:** a page in your browser with a filterable table and the quality report
 
-## Before You Start
+## Before you start
 
-Streamlit is a Python tool that creates simple web apps from scripts. You do not need to know web development. You run a command, and a browser-based dashboard appears.
+- Finish the [pair check in Lab 01](../lab-01/README.md#step-5-verify-the-pair-inside-the-package). The app reads both files from your package and checks them again.
+- You need Python 3.11 or newer. This lab does not run in Colab.
+- Open a terminal in the workshop folder and turn on your virtual environment. If you have not made one, follow steps 1 to 4 under [Python and Colab](../../../TOOLBOX_SETUP.md#python-and-colab).
 
-This lab is optional because not everyone needs an app. If you are handing off to colleagues who are comfortable with files and folders, the package from Lab 01 and Lab 02 is enough. The app is useful when you want a friendlier preview.
+## Step 1: Install Streamlit
 
----
+Streamlit is a Python tool that turns a short script into a web page. The script is already written for you.
 
-## Step 1: Verify the Lab 01 package
-
-Finish the pair check in [Lab 01](../lab-01/README.md#step-5-verify-the-pair-inside-the-package). The app reads both files directly from the package and checks that they match.
-
----
-
-## Step 2: Install Streamlit
-
-Open a terminal in the `lab-03/` folder and run:
-
-```
-pip install streamlit
+```sh
+python -m pip install streamlit
 ```
 
-You should see installation output ending without errors.
+## Step 2: Start the app
 
-If installation fails, check your Python environment. Make sure you are using Python 3.11 or newer. Try running in a virtual environment if your system Python has restrictions.
-
----
-
-## Step 3: Launch the App
-
-From the `lab-03/` folder, run:
-
-```
-streamlit run app.py
+```sh
+python -m streamlit run day-04-publishing-with-care/01-labs/lab-03/app.py
 ```
 
-Your browser should open automatically to a local URL like `http://localhost:8501`.
+The first time, Streamlit may ask for your email address. You can leave it blank and press **Enter**.
 
-You should see a dashboard with your data displayed in a table. The quality status section shows the packaged report.
+The page should open in your browser. If it does not, copy the address from the terminal, usually `http://localhost:8501`, into your browser.
 
-If the browser does not open, copy the URL from the terminal and paste it into your browser manually.
+## Step 3: Explore the collection
 
----
+1. Find **Rows after filter**. It should say 77.
+2. Under **Rights**, choose `Rights Reserved`. The count should drop to 20.
+3. Add a place under **Place** and watch the table change.
+4. Scroll to **Data Quality Status**. It shows the report from your package, with **Result: Passed**.
 
-## Step 4: Explore the App
+## Step 4: Stop the app
 
-Try the filters. Select different values in the rights or place dropdowns and watch the table update.
-
-Look at the row counts. They should match what you expect from your data.
-
-Find the "Data Quality Status" section and confirm it displays the passing report.
-
----
-
-## Step 5: Stop the App
-
-When you are finished exploring, go back to your terminal and press **Ctrl+C** (hold the Control key and press C).
-
-> **Note:** In a terminal, Ctrl+C means "stop the running program" — it is NOT copy/paste like in other applications.
-
-The server stops and your terminal prompt returns (the blinking cursor waiting for your next command).
-
----
+Go back to the terminal and press **Ctrl+C**, on a Mac too. In a terminal, this stops the running program. It does not copy text.
 
 ## Checkpoint
 
-Before moving on, confirm:
+You are done when:
 
-- [ ] Streamlit installed without errors
-- [ ] The app launched and displayed your data
-- [ ] You could filter by rights or place
-- [ ] The matching validation report appeared in the app
+- [ ] The page showed all 77 records
+- [ ] Filtering by rights or place changed the table
+- [ ] The passing report appeared on the page
 
-If all items are checked, you have completed the optional Lab 03.
+Finish with the [performance task](../../03-assessments/performance_task.md).
 
----
+## If something went wrong
 
-## If Something Went Wrong
-
-**Module not found:** Run `pip install streamlit` again. Make sure you are in the same Python environment where you want to run the app.
-
-**The app could not verify the data and report:** Return to [Lab 01](../lab-01/README.md#step-5-verify-the-pair-inside-the-package). Check that the CSV is in the package's `data/` folder and the matching report is in `checks/`.
-
-**Browser did not open:** Copy the local URL from the terminal output and paste it into your browser.
-
-**App crashes with an error:** Read the error message in the terminal. Common issues are missing dependencies (install them with pip) or file path errors (check that the data file exists where the app expects it).
+| Problem | What to try |
+|---|---|
+| `No module named streamlit` | Turn on your virtual environment, then run Step 1 again |
+| `File does not exist` | Make sure you are in the workshop folder, then run Step 2 again |
+| The page says the package data and report could not be verified | Go back to the [pair check in Lab 01](../lab-01/README.md#step-5-verify-the-pair-inside-the-package). The CSV belongs in `data/` and its report in `checks/` |
