@@ -15,7 +15,12 @@ If you cannot run Docker, use the [guided walkthrough](../../walkthrough.md).
 1. Run `docker compose up -d`.
 2. Run `docker compose logs nifi`. When NiFi has started, find **Generated Username** and **Generated Password** in the log. If startup is still in progress, check again. Keep the credentials private and save them for later sessions. A container recreated with the same configuration volume may not print them again.
 3. Open [https://localhost:8443/nifi/](https://localhost:8443/nifi/) and sign in. For this workshop container only, a browser warning about its self-signed certificate is expected. Confirm the address is exactly the local URL above before continuing through the browser's advanced options.
-4. Find the canvas, the processor tool in the toolbar and the global menu in the upper right.
+
+   ![The NiFi Log In page, with boxes for Username and Password and a Log in button.](images/sign-in.png)
+
+4. Find the **processor tool** (1) in the toolbar, the empty **canvas** (2) and the **global menu** (3) in the upper right.
+
+   ![NiFi after signing in, with an empty canvas. Labels mark the processor tool, the first icon in the toolbar; the canvas, the large grid; and the global menu, the three lines at the top right.](images/canvas.png)
 
 The Compose file pins NiFi 2.13.0, publishes the HTTPS port only on loopback and stores the configuration in a named volume. The CSV inbox and destinations are separate folders under Lab 02. Keep the original examples under [shared assets](../../../shared_assets/datasets/README.md). You will copy them into the inbox in the next lab.
 

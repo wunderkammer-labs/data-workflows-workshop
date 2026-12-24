@@ -53,6 +53,8 @@ Zero is a useful answer. It means that problem was not there.
 
 > **Check every suggestion.** OpenRefine offers the most common spelling, which is not always the right one. Here it suggests `cc by 4.0`. The rulebook says `CC BY 4.0`.
 
+![The cluster window for rights, before any changes. There are three groups. The new cell value for the last one is cc by 4.0, in lowercase, and needs correcting.](images/cluster-rights.png)
+
 ## Step 3: Fix the rights values that are left
 
 Clustering misses some matches. Fix those from the facet.

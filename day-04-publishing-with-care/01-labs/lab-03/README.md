@@ -36,6 +36,9 @@ The page should open in your browser. If it does not, copy the address from the 
 
 1. Find **Rows after filter**. It should say 77.
 2. Under **Rights**, choose `Rights Reserved`. The count should drop to 20.
+
+   ![The Filters section with Rights Reserved chosen under Rights. Below it, Rows after filter says 20, above a table of matching records.](images/filtered-table.png)
+
 3. Add a place under **Place** and watch the table change.
 4. Scroll to **Data Quality Status**. It shows the report from your package, with **Result: Passed**.
 
