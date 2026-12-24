@@ -12,7 +12,7 @@ Use your Day 2 outputs or the supplied copies. Put all three CSVs in one folder:
 | [partner_batch_a.csv](../../../shared_assets/datasets/day-03-start/partner_batch_a.csv) | 10 |
 | [partner_batch_b_fixed.csv](../../../shared_assets/datasets/day-03-start/partner_batch_b_fixed.csv) | 10 |
 
-Keep the original quarantined batch outside this set. NiFi's accepted route means the pattern found no disallowed rights token. The profiler still checks that each CSV parses, has the agreed columns, contains the expected number of records and has unique, nonblank IDs across the whole handoff.
+Keep the original quarantined batch outside this set. NiFi's accepted route means the pattern found no disallowed rights value. The profiler still checks that each CSV parses, has the agreed columns, contains the expected number of records and has unique, nonblank IDs across the whole handoff.
 
 ## 2. Open and run the notebook
 

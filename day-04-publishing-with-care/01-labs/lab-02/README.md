@@ -79,7 +79,9 @@ python3 -m zipfile -c ../mill-ferry-collection.zip README.md LICENSE CITATION.cf
 python3 -m zipfile -l ../mill-ferry-collection.zip
 ```
 
-On Windows, use `python` if that is how you start Python. You can also use your file manager to ZIP the seven files with their subfolders. Open the ZIP and compare it with the list above. Extract it to a fresh folder and rerun the [Lab 01 pair check](../lab-01/README.md#step-5-verify-the-pair-inside-the-package) with `--package` pointing to that extracted folder. Open the README, license and citation from the extracted files and check them against your worksheet. Rebuild and inspect the ZIP whenever a package file changes.
+On Windows, use `python` if that is how you start Python. You can also use your file manager. Open `dataset-package/`, select the three files and three folders inside it, and compress them. Name the ZIP `mill-ferry-collection.zip`. Do not compress the `dataset-package` folder itself, or everything ends up one folder too deep.
+
+Open the ZIP and compare it with the list above. Extract it to a fresh folder and rerun the [Lab 01 pair check](../lab-01/README.md#step-5-verify-the-pair-inside-the-package) with `--package` pointing to that extracted folder. Without Python, run Check 2 in the [checks notebook](../lab-01/README.md#if-you-cannot-install-python) instead. Open the README, license and citation from the extracted files and check them against your worksheet. Rebuild and inspect the ZIP whenever a package file changes.
 
 ## Step 5: Review and finish
 
@@ -100,6 +102,8 @@ This check confirms that people will get the exact ZIP you reviewed. An older co
 ```sh
 python3 scripts/compare_zips.py day-04-publishing-with-care/01-labs/lab-01/outputs/mill-ferry-collection.zip PATH-TO-DOWNLOADED-ZIP
 ```
+
+   Without Python, run Check 2 and then Check 3 in the [checks notebook](../lab-01/README.md#if-you-cannot-install-python).
 
 3. You should see `Same: the download is exactly the ZIP you reviewed.`
 4. Check that the DOI in the README and citation matches the record. Save the record URL and the comparison result with your checklist.

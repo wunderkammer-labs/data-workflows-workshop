@@ -1,4 +1,4 @@
-# Day 04 Quick Reference
+# Day 4 Quick Reference
 
 1. Work from the downloaded workshop folder. Verify the Day 3 CSV and its passing report and copy both into the package.
 2. Draft the root README, field dictionary and provenance notes.

@@ -1,6 +1,6 @@
 # Lab 03: Optional Streamlit Handoff Interface
 
-The goal of this lab is to give colleagues a simple way to browse the curated data and see quality status without touching notebooks. This is optional. If you skip it, you still complete Day 04 successfully.
+The goal of this lab is to give colleagues a simple way to browse the curated data and see quality status without touching notebooks. This is optional. If you skip it, you still complete Day 4 successfully.
 
 This takes about 20 minutes.
 

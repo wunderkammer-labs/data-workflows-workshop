@@ -1,4 +1,4 @@
-# Day 03 Rubric
+# Day 3 Rubric
 
 | Criterion | Meets expectations |
 |---|---|

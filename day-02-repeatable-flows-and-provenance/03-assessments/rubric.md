@@ -1,4 +1,4 @@
-# Day 02 Rubric
+# Day 2 Rubric
 
 | Criterion | Meets expectations |
 |---|---|

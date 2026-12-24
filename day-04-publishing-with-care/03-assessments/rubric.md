@@ -1,4 +1,4 @@
-# Day 04 Rubric
+# Day 4 Rubric
 
 | Criterion | Developing | Meets the goal |
 |---|---|---|

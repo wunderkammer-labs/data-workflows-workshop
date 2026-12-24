@@ -1,4 +1,4 @@
-# Day 04 Deliverables
+# Day 4 Deliverables
 
 Place these in your own submission folder or in `05-deliverables/submissions/` if your facilitator uses it:
 

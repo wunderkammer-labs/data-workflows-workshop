@@ -1,4 +1,4 @@
-# Day 04 Glossary
+# Day 4 Glossary
 
 - **Catalogue record** — a description of an item, stored here as one row of a CSV.
 - **Item rights** — the reuse status of the item described in a catalogue record.

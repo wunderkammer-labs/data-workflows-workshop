@@ -1,4 +1,4 @@
-# Day 04 Troubleshooting
+# Day 4 Troubleshooting
 
 ## The CSV and report fail the pair check
 
@@ -9,6 +9,10 @@ If you opened and saved the CSV in a spreadsheet program, its contents may have 
 ## The terminal cannot find the script
 
 You are probably in a different folder. Use `cd` to move into the workshop folder, then run the command again. If you do not have a `scripts` folder, [download the whole workshop](../01-labs/lab-01/README.md#get-the-workshop-files).
+
+## You cannot install Python
+
+Use the [checks notebook](../01-labs/lab-01/README.md#if-you-cannot-install-python) in your browser.
 
 ## The downloaded ZIP is different
 

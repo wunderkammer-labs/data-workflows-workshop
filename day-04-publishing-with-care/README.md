@@ -1,4 +1,4 @@
-# Day 04: Publishing with Care
+# Day 4: Publishing with Care
 
 Turn the verified Mill Ferry catalogue into a package that another person can understand, cite and reuse. You will carry the CSV and its passing report forward, describe what the license covers, and rehearse a deposit in Zenodo Sandbox. An account-free option uses the same package and metadata checks.
 
@@ -6,7 +6,7 @@ Turn the verified Mill Ferry catalogue into a package that another person can un
 
 - **[Download the whole workshop (ZIP)](https://github.com/wunderkammer-labs/data-workflows-workshop/archive/refs/heads/main.zip)** and unzip it, unless you already have it. The labs use its scripts, templates and starter files.
 - If you finished Day 3, have both files from your successful handoff ready. If not, use the starter pair in the download.
-- Have a text editor and Python 3.11 or newer ready. See [Toolbox Setup](../TOOLBOX_SETUP.md).
+- Have a text editor and Python 3.11 or newer ready. See [Toolbox Setup](../TOOLBOX_SETUP.md). If you cannot install Python, use the [checks notebook](01-labs/lab-01/README.md#if-you-cannot-install-python) in your browser.
 - Use a [Zenodo Sandbox](https://sandbox.zenodo.org/) account for the default rehearsal. If you cannot sign in, choose the offline route in Lab 02.
 
 ## Labs

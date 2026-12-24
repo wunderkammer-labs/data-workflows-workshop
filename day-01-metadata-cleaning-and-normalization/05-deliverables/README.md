@@ -1,4 +1,4 @@
-# Day 01 Deliverables
+# Day 1 Deliverables
 
 If you downloaded the whole workshop, you can keep your finished work here. Any other folder works too.
 

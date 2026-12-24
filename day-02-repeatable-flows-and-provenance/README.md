@@ -1,4 +1,4 @@
-# Day 02: Build a Repeatable Workflow
+# Day 2: Build a Repeatable Workflow
 
 Mill Ferry has a cleaned collection and two new batches from a partner. Build a NiFi workflow that accepts files with agreed rights values, holds back a questionable batch, and leaves a record of what happened.
 

@@ -4,15 +4,28 @@ Build a flow that receives a CSV, standardizes one unambiguous rights spelling, 
 
 ## 1. Build the flow
 
-Drag a **Process Group** onto the main canvas and name it `Mill Ferry workshop`. Right-click the group and choose **Enter group**. Inside it, drag a processor from the toolbar and search for each type below. Double-click each processor to configure it. Leave unrelated settings at their defaults.
+The toolbar icons have no labels. Point to one to see its name.
+
+![The NiFi toolbar. From left to right: Processor, Input Port, Output Port, Process Group, Remote Process Group, Funnel, Import from Registry and Label.](images/toolbar.png)
+
+1. Drag the **Process Group** icon, the fourth one, onto the canvas. Name it `Mill Ferry workshop` and click **Add**.
+2. Right-click the group and choose **Enter Group**.
+3. Drag the **Processor** icon, the first one, onto the canvas. Type `GetFile` in the filter box, select it, and click **Add**.
+
+   ![The Add Processor window. GetFile is typed in the filter box and selected in the list.](images/add-processor.png)
+
+4. Double-click the new processor and open its **Properties** tab. Click a value to change it, using the table below, then click **Apply**.
+5. Repeat steps 3 and 4 for the other four processors. You need **PutFile** twice. On the **Settings** tab, name one `PutFile (outputs)` and the other `PutFile (quarantine)`, so you can tell them apart.
+
+Leave settings that are not in the table as they are.
 
 | Processor | Settings |
 |---|---|
 | **GetFile** | Input Directory `/opt/nifi/inputs`, Keep Source File `false`, Recurse Subdirectories `false`, File Filter `[^.].*\.csv`, Minimum File Age `1 sec`, Polling Interval `1 sec` |
 | **ReplaceText** | Replacement Strategy **Regex Replace**, Evaluation Mode **Entire text**, Search Value as shown below, Replacement Value `CC BY 4.0` |
-| **RouteOnContent** | Match Requirement **content must contain match**. Add a dynamic property named `quarantine` and paste the second pattern below as its value |
-| **PutFile** for accepted files | Directory `/opt/nifi/outputs`, Conflict Resolution Strategy **fail** |
-| **PutFile** for flagged files | Directory `/opt/nifi/quarantine`, Conflict Resolution Strategy **fail** |
+| **RouteOnContent** | Match Requirement **content must contain match**. Then click the **+** above the table, enter `quarantine` as the property name, click **Ok**, and paste the second pattern below as its value |
+| **PutFile (outputs)** | Directory `/opt/nifi/outputs`, Conflict Resolution Strategy **fail** |
+| **PutFile (quarantine)** | Directory `/opt/nifi/quarantine`, Conflict Resolution Strategy **fail** |
 
 Use this Search Value in **ReplaceText**:
 
@@ -20,28 +33,49 @@ Use this Search Value in **ReplaceText**:
 (?im)(?<=,)"?cc[- ]?by[- ]?4\.0"?(?=\r?$)
 ```
 
+![The ReplaceText Properties tab. Replacement Strategy is Regex Replace, Search Value holds the pattern above, Replacement Value is CC BY 4.0, and Evaluation Mode is Entire text.](images/replacetext-properties.png)
+
 Use this value for the **quarantine** property in **RouteOnContent**:
 
 ```text
 (?m)^(?!id,)(?!.*,"?(Public Domain|CC BY 4\.0|Rights Reserved)"?\s*$).+$
 ```
 
-These patterns are for the workshop files. They assume UTF-8, one record per line, a header beginning with `id,` and the rights value in the last field. Keep the default 1 MB buffers for these small files. ReplaceText standardizes explicit spellings of the 4.0 license in the final field. A bare `CC BY` still needs a decision. “Accepted” means this pattern found no disallowed rights token. For example, a header-only file has no data row to match, and a rights field with an unmatched opening quote can still match the accepted ending. Both can reach the output folder. [Day 3](../../../day-03-quality-gates-and-reuse/01-labs/lab-01/README.md) checks that the CSV parses, has the expected columns and contains data.
+![The RouteOnContent Properties tab. A property named quarantine has been added below the standard ones. A plus button sits above the table.](images/routeoncontent-properties.png)
+
+You do not need to understand these patterns. The first finds spellings that clearly mean version 4.0 of the license, such as `cc-by-4.0`. The second finds any record whose rights value is not in the rulebook.
+
+They only work for files like these: UTF-8 text, one record per line, a header beginning with `id,` and the rights value last. A bare `CC BY` still needs a decision from a person.
+
+"Accepted" only means that no disallowed rights value was found. A file with a header and no records would be accepted, and so would one with a missing quotation mark. [Day 3](../../../day-03-quality-gates-and-reuse/01-labs/lab-01/README.md) checks that the CSV parses, has the expected columns and contains data.
 
 ## 2. Connect and start
 
-Hover over a processor, drag its connection handle to the next processor and select the relationship.
+Point to the middle of a processor until a round arrow appears. Drag the arrow onto the next processor. Tick the relationship from this table and click **Add**.
 
 | From | Relationship | To |
 |---|---|---|
 | GetFile | `success` | ReplaceText |
 | ReplaceText | `success` | RouteOnContent |
-| RouteOnContent | `unmatched` | PutFile for accepted files |
-| RouteOnContent | `quarantine` | PutFile for flagged files |
+| RouteOnContent | `unmatched` | PutFile (outputs) |
+| RouteOnContent | `quarantine` | PutFile (quarantine) |
 
-On the **Relationships** tab, auto-terminate ReplaceText's `failure` and both PutFile processors' `success` and `failure`. This keeps the teaching flow short. Watch for processor warnings and confirm each output exists. A write failure in this exercise does not automatically go to quarantine.
+![The Create Connection window, from RouteOnContent to PutFile (outputs). The unmatched relationship is ticked and quarantine is not.](images/create-connection.png)
 
-Start the destination processors first and GetFile last, so each file has somewhere to go.
+Next, tell NiFi where the journey ends. Double-click the processor, open its **Relationships** tab, tick **terminate** for these, and click **Apply**:
+
+- ReplaceText: `failure`
+- Both PutFile processors: `success` and `failure`
+
+![The ReplaceText Relationships tab. Terminate is ticked for failure and not for success.](images/relationships.png)
+
+This keeps the practice flow short. It also means a file that cannot be written is dropped, and does not go to quarantine. Always check that each output file exists.
+
+Your flow should look like this:
+
+![The finished flow, stopped. GetFile leads down to ReplaceText, then RouteOnContent. From there, unmatched leads to PutFile (outputs) and quarantine leads to PutFile (quarantine). A round arrow for making connections shows in the middle of RouteOnContent.](images/connected-flow.png)
+
+Right-click each processor and choose **Start**. Start both PutFile processors first and GetFile last, so each file has somewhere to go.
 
 ## 3. Send three files through the flow
 
@@ -55,7 +89,14 @@ In Finder or File Explorer, **copy**, rather than move, these three files into t
 
 GetFile removes the inbox copy after ingesting it. The originals stay in their source folders. You should see the cleaned collection and batch A in `outputs/`. Batch B goes to `quarantine/` because MF-0074 has an unresolved rights value. Compare batch A's rights column before and after processing to see which spelling was normalized.
 
-For each filename, open **Data Provenance** from the global menu and filter by filename and the current run's time. Confirm a **SEND** event from PutFile with the expected destination. A file already on disk or a RECEIVE event alone does not show that the current run wrote it. Finish the trace and resubmission in [Lab 03](../lab-03/README.md).
+Now check NiFi's own record of what happened:
+
+1. Open the menu in the upper right and choose **Data Provenance**.
+2. Click the magnifying glass, type `partner_batch_a.csv` under **Filename**, and click **Search**. The **Filter** box does not search filenames.
+3. Find the **SEND** row from the current run. Click the three dots at its end and choose **View Details**. **Transit Uri** shows where the file was written.
+4. Repeat for the other two filenames.
+
+A file in the folder could be left over from an earlier run. The SEND event shows that this run wrote it. You will trace batch B more closely in [Lab 03](../lab-03/README.md).
 
 ## Rerun without mixing outputs
 

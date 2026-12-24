@@ -1,4 +1,4 @@
-# Day 01 Glossary
+# Day 1 Glossary
 
 - **Cluster:** a group of values that OpenRefine thinks may mean the same thing. You decide whether to merge them.
 - **Controlled vocabulary:** an agreed list of allowed values.

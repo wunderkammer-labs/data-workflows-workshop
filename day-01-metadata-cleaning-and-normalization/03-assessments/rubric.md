@@ -1,6 +1,6 @@
 # Rubric
 
-For the Day 01 [performance task](performance_task.md).
+For the Day 1 [performance task](performance_task.md).
 
 | What to look at | Not yet | Meets | Goes further |
 |---|---|---|---|

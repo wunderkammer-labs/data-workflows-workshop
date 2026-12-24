@@ -1,52 +1,58 @@
 # Glossary
 
-## File Formats
+Words used on more than one day. Each day also has its own short glossary.
 
-- **CSV (Comma-Separated Values)**: a plain text file where each line is a row of data and commas separate the columns. You can open CSV files in Excel, Google Sheets, or any text editor. Most data tools can read and write CSV.
-- **JSON (JavaScript Object Notation)**: a structured text format that stores data as name-value pairs. It uses curly braces `{ }` and square brackets `[ ]` to organize information. Many tools use JSON for settings and data exchange. Example: `{"name": "Jane", "role": "curator"}`
-- **YAML (YAML Ain't Markup Language)**: a human-readable text format often used for configuration files. It uses indentation (spaces) instead of brackets. The `docker-compose.yml` file is written in YAML. Example:
-  ```
-  name: Jane
-  role: curator
-  ```
-- **UTF-8**: a way of encoding text that supports characters from all languages (accents, non-Latin scripts, symbols). When a file uses UTF-8 encoding, special characters display correctly. If you see garbled text (like Ã© instead of é), the file may have been opened with the wrong encoding.
+## Files
 
-## Web and Network Terms
+- **CSV:** a plain text file that holds a table, with commas between the columns.
+- **JSON:** a text format that programs use for settings and saved steps. The OpenRefine recipe and the NiFi flow are JSON files.
+- **YAML:** a text format that uses indentation to organize settings. `docker-compose.yml` and `CITATION.cff` are written in YAML.
+- **UTF-8:** the usual way of storing text, including accents and other scripts. If you see `Ã©` instead of `é`, a program opened the file with the wrong setting.
+- **ZIP:** one file that holds a whole folder.
+- **Checksum:** a short code worked out from a file's contents. If the file changes at all, so does the code. Day 4 uses one to prove that a report belongs to a CSV.
 
-- **localhost**: your own computer, accessed through a web browser. When you see `https://localhost:8443`, you are not visiting a website on the internet — you are connecting to software running on your own machine. The address `127.0.0.1` means the same thing.
-- **Port**: a numbered door on your computer where software listens for connections. NiFi uses port 8443, OpenRefine uses port 3333. If a port is "already in use," another program is using that door.
+## Data
 
-## Data Concepts
+- **Catalogue record:** a description of one item. In this workshop, it is one row of a CSV.
+- **Metadata:** information that describes something, such as a photograph's title, maker and date.
+- **Rulebook:** the workshop's agreed [columns, values and rules](shared_assets/RULEBOOK.md).
+- **Normalization:** writing the same value the same way every time, without changing its meaning.
+- **Validation:** checking that data follows the rules. It does not prove that the facts are true.
+- **Schema:** the rules for a table's columns and values, saved in a form a program can use.
+- **Provenance:** the history of your data, including where it came from and what changed.
+- **Lineage:** the path one file took through a workflow.
+- **Quarantine:** a separate folder for files that need a person to look at them.
+- **Data dictionary:** a list of the columns that explains what each one means.
 
-- **Container**: a self-contained package that bundles software with everything it needs to run. Think of it like a shipping container for software: you can move it to any computer and it works the same way because everything is packed inside. Containers keep the software isolated from the rest of your computer.
-- **Data lake**: storage for raw or varied files with minimal structure and tagging. Suited for intake and exploration.
-- **Data warehouse**: structured tables designed for analysis with defined schemas and consistent joins.
-- **Lakehouse**: combined pattern where raw files and structured tables live together with clear stewardship and performance features.
-- **Data vault**: modeling approach with hubs (stable IDs), links (relationships), and satellites (changing details) that preserves history.
-- **Schema** (meaning: a defined structure for a table): fields, types, and allowed values.
-- **Lineage**: the record of where data came from and how it changed through steps.
-- **Provenance**: descriptive history of origin, handling, and cleaning choices.
-- **DataFrame**: a table of data in Python (rows and columns), similar to a spreadsheet. The pandas library creates and manipulates dataframes.
+For data lakes, warehouses, lakehouses and data vaults, see the [background pages](learn/README.md).
 
-## Tools and Software
+## Rights and publishing
 
-- **Docker**: a free program that creates and runs containers. You install Docker Desktop on your computer, and it handles the technical work of running containerized software like NiFi. Docker is like a universal delivery truck that can run any properly packaged software.
-- **Docker Compose**: a helper tool that reads a simple recipe file (called `docker-compose.yml`) and uses Docker to start containers with the right settings. Instead of typing many commands, you just run `docker compose up` and the recipe handles the rest.
-- **OpenRefine**: desktop tool for interactive cleaning, faceting, and exportable operations history.
-- **Apache NiFi**: visual tool for building and running step-by-step flows with provenance and routing. In this workshop, NiFi runs inside a Docker container so you do not need to install it directly on your computer.
-- **Pandera**: Python library for data validation. It checks whether your data meets rules you define (like "this column must not be empty").
-- **pandas**: a Python library for working with tabular data. It loads CSV files into dataframes so you can filter, transform, and analyze them.
-- **Streamlit (open source)**: Python framework to create simple web apps for sharing data views without heavy setup.
-- **pip**: a tool that downloads and installs Python packages. The command `pip install pandera` downloads Pandera from the internet and installs it.
-- **Virtual environment**: an isolated workspace for Python packages. It keeps packages for this workshop separate from other Python projects on your computer.
+- **Rights value:** the entry in the `rights` column. It says whether people may reuse the **item** that a record describes.
+- **License:** permission from a rights holder to use something. The license on a data package covers the **files in the package**, not the items they describe.
+- **CC BY 4.0:** a license that lets anyone reuse the material if they give credit.
+- **Rights Reserved:** ask permission before reusing.
+- **DOI:** a permanent identifier for a published item, with a link that keeps working if the files move.
+- **CITATION.cff:** a file that tells people and software how to cite a dataset.
+- **Version:** a number for a release, such as 1.0.0, so people can say which one they used.
+- **Repository:** a service that stores and publishes files, such as Zenodo. GitHub also calls a project folder a repository.
 
-## Publishing and Citation
+## Tools
 
-- **DOI (Digital Object Identifier)**: persistent ID with a resolvable link and metadata for citation.
-- **Persistent ID**: any long-lived identifier that remains stable even if storage moves.
-- **Citation**: formal reference to a work with authors, title, version, and persistent ID.
-- **Versioning**: assigning numbered releases (for example, 1.0.0) so changes are traceable.
-- **License**: permissions for reuse; examples include CC BY, CC0, and Rights Reserved.
-- **Zenodo**: repository service that can mint DOIs for datasets and related files.
-- **CITATION.cff**: citation file format describing how to reference a dataset or code package.
-- **Rights token**: short statement describing reuse conditions (for example, Public Domain, CC BY 4.0).
+- **OpenRefine:** a program for finding and fixing inconsistent values. It saves your steps so you can repeat them.
+- **Apache NiFi:** a visual tool for moving files through a series of steps.
+- **Docker:** software that runs programs in containers. The workshop uses Docker Desktop to run NiFi.
+- **Container:** a package that holds a program and everything it needs, kept apart from the rest of your computer.
+- **Docker Compose:** the part of Docker that reads `docker-compose.yml` and starts NiFi with the right settings.
+- **localhost:** your own computer. `https://localhost:8443` opens a program running on your machine, not a website. `127.0.0.1` means the same.
+- **Port:** a number that tells your computer which program to connect to. NiFi uses 8443 and OpenRefine uses 3333.
+- **Terminal:** a window where you type commands.
+- **Python:** the programming language used on Days 1, 3 and 4.
+- **pip:** the tool that installs Python packages.
+- **Virtual environment:** a separate space for one project's Python packages.
+- **Notebook:** a page that mixes notes with small blocks of code you can run.
+- **Google Colab:** a Google service that runs notebooks in your browser.
+- **pandas:** a Python package for working with tables. It calls a table a **DataFrame**.
+- **Pandera:** a Python package that checks a table against your rules.
+- **Streamlit:** a Python package that turns data into a simple web page.
+- **Zenodo:** a public repository for research outputs. **Zenodo Sandbox** is its practice site.

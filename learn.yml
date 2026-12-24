@@ -17,7 +17,7 @@ difficulty: Beginner
 duration: 4 sessions, 60 to 90 minutes each
 attribution: Digital Heritage Innovation Lab
 license:
-  name: MIT
+  name: CC BY 4.0 for text and data, MIT for code
   path: LICENSE
 adapter: workshop
 pages:
@@ -65,6 +65,9 @@ attachments:
   - path: day-03-quality-gates-and-reuse/04-diagrams/day_diagram.mmd
     page: day-03-quality-gates-and-reuse/README.md
     label: Day 3 workflow diagram
+  - path: day-04-publishing-with-care/01-labs/lab-01/notebooks/day04_checks.ipynb
+    page: day-04-publishing-with-care/01-labs/lab-01/README.md
+    label: Package checks notebook
   - path: day-04-publishing-with-care/04-diagrams/day_diagram.mmd
     page: day-04-publishing-with-care/README.md
     label: Day 4 workflow diagram

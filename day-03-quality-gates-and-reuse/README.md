@@ -1,4 +1,4 @@
-# Day 03: Check Data and Explain the Results
+# Day 3: Check Data and Explain the Results
 
 Mill Ferry’s accepted files are ready for closer checks. Combine them, write three rules from the [Collection Rulebook](../shared_assets/RULEBOOK.md), then use the same saved rules to report on both a practice file and the real 77-record workshop collection.
 
@@ -11,7 +11,7 @@ Mill Ferry’s accepted files are ready for closer checks. Combine them, write t
 | [Lab 02](01-labs/lab-02/README.md) | Write, save and test reusable Pandera rules | 25 minutes |
 | [Lab 03](01-labs/lab-03/README.md) | Run the two reports and prepare the Day 4 handoff | 20 minutes |
 
-You can start here using the [Day 3 starting files](../shared_assets/datasets/README.md#starting-files). Work in Colab or in Jupyter with Python 3.11 or newer. For Jupyter, [download the whole workshop (ZIP)](https://github.com/wunderkammer-labs/data-workflows-workshop/archive/refs/heads/main.zip) to get every file at once. See [Toolbox Setup](../TOOLBOX_SETUP.md#pandera-how-to-get-it-and-run-it) for the tested install.
+You can start here using the [Day 3 starting files](../shared_assets/datasets/README.md#starting-files). Work in Colab or in Jupyter with Python 3.11 or newer. For Jupyter, [download the whole workshop (ZIP)](https://github.com/wunderkammer-labs/data-workflows-workshop/archive/refs/heads/main.zip) to get every file at once. See [Toolbox Setup](../TOOLBOX_SETUP.md#pandera) for the tested install.
 
 ## What to keep
 

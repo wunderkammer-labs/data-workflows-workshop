@@ -1,4 +1,4 @@
-# Day 03 Glossary
+# Day 3 Glossary
 
 - **Cell:** one value at a row and column in the file.
 - **Profile:** a quick look at row counts, blank fields and values before making rules.

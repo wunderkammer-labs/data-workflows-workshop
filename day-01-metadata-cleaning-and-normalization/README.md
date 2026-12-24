@@ -1,4 +1,4 @@
-# Day 01: Clean Your Data
+# Day 1: Clean Your Data
 
 Today you take a messy list of collection records and make it clear, consistent and ready for someone else to use. You also save the steps you took, so the work can be checked and repeated.
 

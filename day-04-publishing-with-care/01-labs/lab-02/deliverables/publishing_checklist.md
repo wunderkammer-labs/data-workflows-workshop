@@ -18,7 +18,7 @@
 
 ## Finish the chosen route
 
-- [ ] **Sandbox:** The DOI was reserved in my sandbox draft, starts with `10.5072`, and appears in the README and citation inside the ZIP. I previewed the draft metadata, files, license and visibility before selecting Publish in the sandbox. I downloaded the ZIP from the published record, and `compare_zips.py` said it is the **same** file I reviewed.
+- [ ] **Sandbox:** The DOI was reserved in my sandbox draft, starts with `10.5072`, and appears in the README and citation inside the ZIP. I previewed the draft metadata, files, license and visibility before selecting Publish in the sandbox. I downloaded the ZIP from the published record, and the comparison said it is the **same** file I reviewed.
 - [ ] **Offline:** The reviewed ZIP and worksheet are complete, with the DOI omitted from the README and citation.
 
 **Sandbox record URL or offline review note**

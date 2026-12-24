@@ -10,7 +10,7 @@ if scripts not in sys.path:
     sys.path.insert(0, scripts)
 from verify_day4_pair import verify_pair
 
-st.title("Day 04 Handoff Dashboard")
+st.title("Day 4 Handoff Dashboard")
 
 package = Path(__file__).resolve().parent.parent / "lab-01" / "outputs" / "dataset-package"
 data_path = package / "data" / "collection_curated.csv"

@@ -20,7 +20,7 @@ python3 scripts/validate_workshop.py
 
 ## Exercise Day 3 with Pandera
 
-In the Python 3.11+ notebook environment from [Toolbox Setup](../TOOLBOX_SETUP.md#pandera-how-to-get-it-and-run-it), run `python scripts/validate_day3.py`. It checks the actual notebook cells, the seven expected practice failures, and the 77-record handoff. It tightens a saved rule to verify the report blocks the handoff, then restores the rule and checks the exported pair again.
+In the Python 3.11+ notebook environment from [Toolbox Setup](../TOOLBOX_SETUP.md#pandera), run `python scripts/validate_day3.py`. It checks the actual notebook cells, the seven expected practice failures, and the 77-record handoff. It tightens a saved rule to verify the report blocks the handoff, then restores the rule and checks the exported pair again.
 
 ## Check the Day 4 pair
 

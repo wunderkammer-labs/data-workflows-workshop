@@ -15,10 +15,26 @@ Good packages are self-contained. The data, the documentation, and the quality e
 ### Get the workshop files
 
 1. [Download the whole workshop (ZIP)](https://github.com/wunderkammer-labs/data-workflows-workshop/archive/refs/heads/main.zip) and unzip it. Skip this if you already have it.
-2. Check that you have Python 3.11 or newer. See [Toolbox Setup](../../../TOOLBOX_SETUP.md#python--colab-how-to-get-it-and-run-it).
+2. Check that you have Python 3.11 or newer. See [Toolbox Setup](../../../TOOLBOX_SETUP.md#python-and-colab).
 3. Open a terminal and move into the workshop folder. If you unzipped it in Documents, type `cd Documents/data-workflows-workshop-main`. [New to the terminal?](../../../TOOLBOX_SETUP.md#what-is-a-terminal)
 
 Run every command in this lab from that folder. The commands start with `python3`. On Windows, type `python` instead.
+
+### If you cannot install Python
+
+You still need the workshop files from step 1 above. Skip the terminal, and use the checks notebook instead. It runs in your browser with a Google account.
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/wunderkammer-labs/data-workflows-workshop/blob/main/day-04-publishing-with-care/01-labs/lab-01/notebooks/day04_checks.ipynb)
+
+Run its setup cell now. Where a lab gives a command, run the matching check:
+
+| Command in the lab | Check in the notebook |
+|---|---|
+| Lab 01, Step 1 | Check 1 |
+| Lab 01, Step 5, and Lab 02, Step 4 | Check 2, once your ZIP is finished |
+| Lab 02, Step 5 | Check 3 |
+
+You can do everything else with a text editor and your file manager. Lab 03 is optional and needs Python.
 
 ---
 
@@ -109,7 +125,7 @@ Keep it brief. A few sentences on each point is enough. The goal is trust: a rea
 
 ## Step 5: Verify the pair inside the package
 
-Run this check after copying the two files:
+Run this check after copying the two files. If you are using the notebook, skip this step. Check 2 covers it in Lab 02.
 
 ```sh
 python3 scripts/verify_day4_pair.py --package day-04-publishing-with-care/01-labs/lab-01/outputs/dataset-package

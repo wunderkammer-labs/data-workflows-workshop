@@ -1,4 +1,4 @@
-# Day 01 Primer
+# Day 1 Primer
 
 Today is about making records consistent without changing what they mean.
 
@@ -44,7 +44,7 @@ It cannot tell you which "T. Marsh" made a drawing, or what rights apply. Those 
 ## Read more
 
 - [Documentation that travels with data](../../learn/documentation_that_travels_with_data.md)
-- [Licensing for datasets and media](../../learn/licensing_for_datasets_and_media.md)
+- [Licensing data and media](../../learn/licensing_for_datasets_and_media.md)
 - [Data lakes, warehouses and lakehouses](../../learn/data_lakes_warehouses_lakehouses.md)
 
 Next: [Lab 01](../01-labs/lab-01/README.md)

@@ -1,4 +1,4 @@
-# Day 04 Knowledge Check
+# Day 4 Knowledge Check
 
 1. Why should a recipient receive a report that matches the exact CSV in the ZIP?
 2. The catalogue is offered under CC BY 4.0 and `MF-0023` says `Rights Reserved`. What would you check before reproducing the photograph if it were real?

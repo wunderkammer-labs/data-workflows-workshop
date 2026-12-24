@@ -6,7 +6,7 @@ Allow about 25 minutes. Bring `collection_combined.csv` from [Lab 01](../lab-01/
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/wunderkammer-labs/data-workflows-workshop/blob/main/day-03-quality-gates-and-reuse/01-labs/lab-02/notebooks/lab02_pandera.ipynb)
 
-Open it in Colab with the button above, or download [lab02_pandera.ipynb](notebooks/lab02_pandera.ipynb) for Jupyter. Each Colab notebook starts with an empty workspace, so have your files from Lab 01 on your computer. Run the install and workspace cells. In Colab, choose your combined CSV if prompted. In Jupyter, keep it in the `day03_work` folder in your home directory. See [Toolbox Setup](../../../TOOLBOX_SETUP.md#pandera-how-to-get-it-and-run-it).
+Open it in Colab with the button above, or download [lab02_pandera.ipynb](notebooks/lab02_pandera.ipynb) for Jupyter. Each Colab notebook starts with an empty workspace, so have your files from Lab 01 on your computer. Run the install and workspace cells. In Colab, choose your combined CSV if prompted. In Jupyter, keep it in the `day03_work` folder in your home directory. See [Toolbox Setup](../../../TOOLBOX_SETUP.md#pandera).
 
 ## 2. Write three checks
 

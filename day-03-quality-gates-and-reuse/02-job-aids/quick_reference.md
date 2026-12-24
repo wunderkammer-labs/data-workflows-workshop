@@ -1,4 +1,4 @@
-# Day 03 Quick Reference
+# Day 3 Quick Reference
 
 | Lab | Use | Save in `day03_work/` |
 |---|---|---|

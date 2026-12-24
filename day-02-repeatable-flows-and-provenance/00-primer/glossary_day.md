@@ -1,4 +1,4 @@
-# Day 02 Glossary
+# Day 2 Glossary
 
 - **Processor**: a NiFi building block that performs one action. Think of processors as stations on an assembly line — each one does a specific job (read a file, check a value, write to a folder). You drag processors onto the canvas and connect them.
 - **FlowFile**: NiFi's name for a piece of data moving through your flow. A FlowFile includes the actual content (like your CSV) plus extra information (attributes) like filename and timestamp. Think of it as an envelope carrying your data.

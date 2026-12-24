@@ -13,7 +13,7 @@ How to prepare for the workshop, run each session, and keep going when something
    | You run NiFi on a shared screen | Only your computer can run Docker |
    | Everyone uses the [walkthrough](day-02-repeatable-flows-and-provenance/walkthrough.md) | Nobody can run Docker |
 
-3. **Check accounts.** Days 1 and 3 use a Google account for Colab. Day 4 uses a Zenodo Sandbox account, which is separate from a regular Zenodo account. Some organizations block Colab, so ask.
+3. **Check accounts.** Days 1 and 3 use a Google account for Colab, and so does Day 4 for anyone who cannot install Python. Day 4 also uses a Zenodo Sandbox account, which is separate from a regular Zenodo account. Some organizations block Colab, so ask.
 4. **Send people the setup steps**: the [workshop download](START_HERE.md#get-the-files) and [Toolbox Setup](TOOLBOX_SETUP.md).
 
 ## The day before
@@ -62,6 +62,7 @@ If someone falls behind, give them the next day's starting files. Nobody has to 
 | OpenRefine will not install | Pair up, or run it on a shared screen while people decide each fix |
 | Docker or NiFi will not start | Switch to the [walkthrough](day-02-repeatable-flows-and-provenance/walkthrough.md). It uses the same files and evidence from a real run |
 | Colab is blocked or slow | Run the notebooks in Jupyter, following [Toolbox Setup](TOOLBOX_SETUP.md), or share your screen |
+| Someone cannot install Python for Day 4 | Use the [checks notebook](day-04-publishing-with-care/01-labs/lab-01/README.md#if-you-cannot-install-python) in Colab |
 | Someone cannot sign in to the Sandbox | Take the offline route in Day 4, Lab 02. It meets the same goals |
 | The internet goes down | OpenRefine, Jupyter and NiFi keep working once they are installed |
 

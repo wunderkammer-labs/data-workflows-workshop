@@ -1,4 +1,4 @@
-# Day 02 Troubleshooting
+# Day 2 Troubleshooting
 
 | What you see | What to check |
 |---|---|
@@ -10,5 +10,5 @@
 | PutFile reports a conflict | Archive the existing file, copy the input again, and look for a new SEND event. See [rerun steps](../01-labs/lab-02/README.md#rerun-without-mixing-outputs). |
 | An old output exists but there is no new SEND event | Check the current run’s time range and the processor bulletins. Use the rerun steps to separate old results from new evidence. |
 | The bad batch passes | Check the RouteOnContent pattern and connections. Confirm `rights` is the final column and the file has one record per line. |
-| Nothing appears in provenance | Search by filename and extend the time window to include the run. |
+| Nothing appears in provenance | Click the magnifying glass and search under **Filename**. The **Filter** box does not search filenames. Check that the date range includes your run. |
 | Docker is unavailable | Use the [guided walkthrough](../walkthrough.md). |

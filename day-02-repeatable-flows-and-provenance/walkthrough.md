@@ -1,4 +1,4 @@
-# Day 02 Without Docker
+# Day 2 Without Docker
 
 Use the provided files and the evidence from a real NiFi run. Record your predictions before opening the run evidence.
 
@@ -31,4 +31,4 @@ The original batch B also recorded **RECEIVE** at GetFile, **CONTENT_MODIFIED** 
 
 Compare your predictions with the run evidence. Complete the [provenance narrative](01-labs/lab-03/deliverables/provenance_narrative_template.md) and [performance task](03-assessments/performance_task.md). In the time fields, identify the supplied validation run rather than inventing a timestamp.
 
-For the next lab, use the three [Day 3 inputs](../day-03-quality-gates-and-reuse/01-labs/lab-01/README.md#1-gather-the-inputs). The accepted route screens for disallowed rights tokens; the Day 3 notebook checks whether the CSVs parse and can be combined.
+For the next lab, use the three [Day 3 inputs](../day-03-quality-gates-and-reuse/01-labs/lab-01/README.md#1-gather-the-inputs). The accepted route screens for disallowed rights values; the Day 3 notebook checks whether the CSVs parse and can be combined.

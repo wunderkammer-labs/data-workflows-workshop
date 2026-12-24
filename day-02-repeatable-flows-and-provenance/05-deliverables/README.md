@@ -1,4 +1,4 @@
-# Day 02 Deliverables
+# Day 2 Deliverables
 
 Keep your flow definition, blueprint and provenance narrative together. The [Lab 03 narrative template](../01-labs/lab-03/deliverables/provenance_narrative_template.md) is a starting point.
 

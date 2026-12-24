@@ -4,7 +4,26 @@ Use the provenance record to explain why a file was quarantined. Then use the pa
 
 ## 1. Trace the quarantined file
 
-Open **Data Provenance** from NiFi's global menu. Search for events with filename `partner_batch_b.csv`, within the time you ran the flow. Inspect the routing event from RouteOnContent and view its lineage. Look for the receipt by GetFile, the routing decision and the write to the quarantine folder. A content-modified event appears when the transform actually changes a file. Use what you see rather than assuming every run has an identical sequence.
+1. Open the menu in the upper right and choose **Data Provenance**.
+2. Click the magnifying glass. Type `partner_batch_b.csv` under **Filename** and click **Search**.
+
+   ![The Search Events window with partner_batch_b.csv typed under Filename.](images/provenance-search.png)
+
+3. Read the events from the bottom up. The oldest is last.
+
+   ![Five events for partner_batch_b.csv, newest first: DROP, SEND, ROUTE, CONTENT_MODIFIED and RECEIVE. SEND and DROP come from PutFile (quarantine).](images/provenance-results.png)
+
+   | Event | What happened |
+   |---|---|
+   | RECEIVE | GetFile picked the file up |
+   | CONTENT_MODIFIED | ReplaceText processed the file |
+   | ROUTE | RouteOnContent chose the quarantine path |
+   | SEND | PutFile wrote the file to the quarantine folder |
+   | DROP | NiFi finished with its own copy |
+
+4. Click the three dots at the end of the ROUTE row and choose **View Details**. Then choose **Show Lineage** to see the same journey as a diagram.
+
+If you ran the flow more than once, use the times to find the current run.
 
 Open the quarantined CSV and find MF-0074. What is missing from its rights statement? Why was the whole file held back?
 

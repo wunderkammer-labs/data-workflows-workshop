@@ -1,4 +1,4 @@
-# Day 03 Knowledge Check
+# Day 3 Knowledge Check
 
 1. Why run a practice file that should fail?
 2. A blank ID fails two checks. How many bad cells is that?

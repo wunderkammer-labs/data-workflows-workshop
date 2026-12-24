@@ -1,4 +1,4 @@
-# Day 03 Troubleshooting
+# Day 3 Troubleshooting
 
 | Symptom | What to check |
 |---|---|
