@@ -30,6 +30,8 @@ In every screenshot, a red box and letter mark the item to look for. The steps u
 
    ![The Edit Processor window for a PutFile processor. A marks the Settings tab, B marks the Name box with PutFile (outputs) typed in, and C marks Apply.](images/processor-name.png)
 
+NiFi shows a yellow triangle or the word **Invalid** on each processor for now. That is expected. It clears once you finish section 2.
+
 Leave settings that are not in the table as they are.
 
 | Processor | Settings |
@@ -46,23 +48,25 @@ Use this Search Value in **ReplaceText**:
 (?im)(?<=,)"?cc[- ]?by[- ]?4\.0"?(?=\r?$)
 ```
 
-Your **ReplaceText** settings should match this picture:
+Check that your settings match this picture: Replacement Strategy (A), Search Value (B), Replacement Value (C) and Evaluation Mode (D). Then click **Apply** (E).
 
 ![The ReplaceText Properties tab. A marks Replacement Strategy, set to Regex Replace. B marks Search Value, holding the pattern above. C marks Replacement Value, CC BY 4.0. D marks Evaluation Mode, set to Entire text. E marks Apply.](images/replacetext-properties.png)
 
-Use this value for the **quarantine** property in **RouteOnContent**:
+For **RouteOnContent**, click the **+** above the table of settings (B in the second picture below). In the window that opens, type `quarantine` (A) and click **Ok** (B).
+
+![The Add Property window. A marks the Property Name box with quarantine typed in, and B marks Ok.](images/new-property.png)
+
+Paste this pattern as the value of the new property:
 
 ```text
 (?m)^(?!id,)(?!.*,"?(Public Domain|CC BY 4\.0|Rights Reserved)"?\s*$).+$
 ```
 
-The **+** (B in the first picture) opens the window where you name the new property (A in the second picture). Click **Ok** (B), paste the pattern, and click **Apply**.
+Check that Match Requirement is set to **content must contain match** (A) and that `quarantine` holds the pattern (C). Then click **Apply** (D).
 
 ![The RouteOnContent Properties tab. A marks Match Requirement, set to content must contain match. B marks the plus button above the table. C marks the added quarantine property, holding the pattern above. D marks Apply.](images/routeoncontent-properties.png)
 
-![The Add Property window. A marks the Property Name box with quarantine typed in, and B marks Ok.](images/new-property.png)
-
-Each **PutFile** needs its own directory (A) and **fail** (B) as the conflict strategy:
+Each **PutFile** needs its own directory (A) and **fail** (B) as the conflict strategy. Click **Apply** (C) when both are set.
 
 ![The Properties tab for PutFile (outputs). A marks Directory, set to /opt/nifi/outputs. B marks Conflict Resolution Strategy, set to fail. C marks Apply.](images/putfile-properties.png)
 
@@ -78,7 +82,7 @@ Point to the middle of a processor until a round arrow (A) appears. Drag the arr
 
 ![The GetFile processor above the ReplaceText processor. A marks the round arrow in the middle of GetFile.](images/connect-arrow.png)
 
-A window opens. Tick the relationship from this table and click **Add**.
+A window opens. Tick the relationship (A) from the table below and click **Add** (B). The picture shows the third connection.
 
 | From | Relationship | To |
 |---|---|---|
@@ -87,8 +91,6 @@ A window opens. Tick the relationship from this table and click **Add**.
 | RouteOnContent | `unmatched` | PutFile (outputs) |
 | RouteOnContent | `quarantine` | PutFile (quarantine) |
 
-For example, this is the third connection:
-
 ![The Create Connection window, from RouteOnContent to PutFile (outputs). A marks unmatched, which is ticked, and B marks Add. The quarantine relationship is not ticked.](images/create-connection.png)
 
 Next, tell NiFi where the journey ends. Double-click the processor, open its **Relationships** tab (A), tick **terminate** for these (B), and click **Apply** (C):
@@ -96,7 +98,7 @@ Next, tell NiFi where the journey ends. Double-click the processor, open its **R
 - ReplaceText: `failure`
 - Both PutFile processors: `success` and `failure`
 
-![The ReplaceText Relationships tab. A marks the tab, B marks failure with terminate ticked, and C marks Apply. Terminate is not ticked for success.](images/relationships.png)
+![The ReplaceText Relationships tab. A marks the tab, B marks the options under failure, with terminate ticked, and C marks Apply. Terminate is not ticked for success.](images/relationships.png)
 
 This keeps the practice flow short. It also means a file that cannot be written is dropped, and does not go to quarantine. Always check that each output file exists.
 

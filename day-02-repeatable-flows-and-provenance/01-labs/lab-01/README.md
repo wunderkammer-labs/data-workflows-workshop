@@ -16,7 +16,7 @@ In every screenshot, a red box and letter mark the item to look for. The steps u
 
 1. Run `docker compose up -d`.
 2. Run `docker compose logs nifi`. When NiFi has started, find **Generated Username** and **Generated Password** in the log. If startup is still in progress, check again. Keep the credentials private and save them for later sessions. A container recreated with the same configuration volume may not print them again.
-3. Open [https://localhost:8443/nifi/](https://localhost:8443/nifi/) and sign in. For this workshop container only, a browser warning about its self-signed certificate is expected. Confirm the address is exactly the local URL above. In Chrome, click **Advanced** (A), then **Proceed to localhost (unsafe)** (B). Other browsers word this differently.
+3. Open [https://localhost:8443/nifi/](https://localhost:8443/nifi/) and sign in. For this workshop container only, a browser warning about its self-signed certificate is expected. Confirm the address is exactly the local URL above. In Chrome, click **Advanced** (A), which then reads **Hide advanced**. Then click **Proceed to localhost (unsafe)** (B). Other browsers word this differently.
 
    ![Chrome's warning, Your connection is not private, with the advanced details open. A marks the Advanced button, which now reads Hide advanced, and B marks the link Proceed to localhost (unsafe).](images/browser-warning.png)
 

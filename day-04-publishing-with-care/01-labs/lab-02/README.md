@@ -92,7 +92,7 @@ This check confirms that people will get the exact ZIP you reviewed. An older co
 
 1. Open the published record and click **Download** (A). Keep the ZIP itself. Some browsers unzip downloads for you, so turn that off or use another browser if you only get a folder.
 
-   ![A published practice record in Zenodo Sandbox. A marks the Download button beside mill-ferry-collection.zip, and B marks the DOI in the Details panel, which starts with 10.5072.](images/published-record.png)
+   ![A published practice record in Zenodo Sandbox. A marks the Download button beside mill-ferry-collection.zip.](images/published-record.png)
 
 2. In a terminal, go to the workshop folder. Run this command with the path to your download at the end:
 
@@ -103,7 +103,7 @@ python3 scripts/compare_zips.py day-04-publishing-with-care/01-labs/lab-01/outpu
    Without Python, run Check 2 and then Check 3 in the [checks notebook](../lab-01/README.md#if-you-cannot-install-python).
 
 3. You should see `Same: the download is exactly the ZIP you reviewed.`
-4. Check that the DOI in the README and citation matches the record (B in the picture above). Save the record URL and the comparison result with your checklist.
+4. Check that the DOI in the README and citation matches the one on the record page. Save the record URL and the comparison result with your checklist.
 
 **If it says Different**, read the list of differences.
 

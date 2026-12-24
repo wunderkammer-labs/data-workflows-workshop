@@ -4,14 +4,14 @@ Use the provenance record to explain why a file was quarantined. Then use the pa
 
 ## 1. Trace the quarantined file
 
-1. Open the menu in the upper right and choose **Data Provenance**.
+1. Open the menu in the upper right and choose **Data Provenance**. ([Lab 02](../lab-02/README.md#3-send-three-files-through-the-flow) has a picture of this menu.)
 2. Click the magnifying glass. Type `partner_batch_b.csv` under **Filename** (A) and click **Search** (B).
 
    ![The Search Events window. A marks the Filename box with partner_batch_b.csv typed in, and B marks Search.](images/provenance-search.png)
 
-3. Read the events from the bottom up. The oldest is last. Each run adds five rows. Find RECEIVE (A), ROUTE (B) and SEND (C). This picture includes an earlier run, below the marked rows.
+3. Read the events from the bottom up. The oldest is last. Each run adds five rows, so you may see older ones below. Find RECEIVE (A), ROUTE (B) and SEND (C) in the top five.
 
-   ![Events for partner_batch_b.csv, newest first. The top five rows are the latest run: DROP, SEND, ROUTE, CONTENT_MODIFIED and RECEIVE. A marks RECEIVE, B marks ROUTE and C marks SEND.](images/provenance-results.png)
+   ![Events for partner_batch_b.csv, newest first: DROP, SEND, ROUTE, CONTENT_MODIFIED and RECEIVE. A marks RECEIVE, B marks ROUTE and C marks SEND.](images/provenance-results.png)
 
    | Event | What happened |
    |---|---|

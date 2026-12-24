@@ -42,19 +42,19 @@ Run the second cell. You should see the first five records, with `id` (A) first 
 
 Run the third cell. You should see:
 
-- 57 clean records (A) and 3 review records
-- Every raw ID accounted for exactly once
-- No blanks in any required column
-- No repeated (B) or malformed ids
-- No years outside the rulebook’s range of 1850 to 2020
+- 57 records (A)
+- 0 blanks in every column except `description`, which has 3. The rulebook lets a description be blank
+- No repeated ids (B)
 
-![Part of the count results. A marks Records: 57. Below it is the number of blanks in each column, with 3 in description and 0 in the rest. B marks Repeated ids: none.](images/count-results.png)
+![The count results. A marks Records: 57. Below it is the number of blanks in each column, with 3 in description and 0 in the rest. B marks Repeated ids: none.](images/count-results.png)
+
+The cell also checks the review file, the form of each id, the years, and that every id from the original export appears exactly once. It prints nothing about these. If one fails, the summary in Step 6 lists it.
 
 ## Step 5: Compare with the rulebook
 
-Run the fourth cell. It lists every rights value and place in your file, then anything the rulebook does not allow. Both "not allowed" lists should be empty (A).
+Run the fourth cell. It lists every rights value and place in your file, then anything the rulebook does not allow. You should see **Not allowed: none** twice, once for rights (A) and once for places (B).
 
-![The rights values and places in the file, with a count for each. A marks Not allowed: none under rights. The place list also ends with Not allowed: none.](images/rulebook-results.png)
+![The rights values and places in the file, with a count for each. A marks Not allowed: none under rights, and B marks the same line under place.](images/rulebook-results.png)
 
 ## Step 6: Save the summary
 

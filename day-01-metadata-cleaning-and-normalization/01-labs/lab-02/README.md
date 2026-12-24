@@ -69,10 +69,13 @@ Zero is a useful answer. It means that problem was not there.
 
 Clustering misses some matches. Fix those from the facet.
 
-1. In the `rights` facet, point to `All rights reserved` (A) and click **edit**.
-2. Type `Rights Reserved` (B) and click **Apply** (C).
+1. In the `rights` facet, point to `All rights reserved` (A) and click **edit** (B).
 
-   ![Editing a value from the rights facet. A marks All rights reserved in the facet, B marks the box with Rights Reserved typed in, and C marks Apply.](images/facet-edit.png)
+   ![The rights facet with the pointer on a value. A marks All rights reserved, and B marks the edit link that appears at the end of its line.](images/edit-link.png)
+
+2. Type `Rights Reserved` (A) and click **Apply** (B).
+
+   ![The window for editing a value. A marks the box with Rights Reserved typed in, and B marks Apply.](images/facet-edit.png)
 
 3. Change `CC BY-4.0`, `CC-BY 4.0` and `Creative Commons Attribution 4.0` to `CC BY 4.0`.
 
@@ -127,7 +130,10 @@ You will not delete or merge any records in this step.
 
 **Titles that match exactly**
 
-1. Click **Remove all** above the facets.
+1. Click **Remove all** (A) above the facets.
+
+   ![The Facet / Filter tab. A marks the Remove all button above the facets.](images/remove-all.png)
+
 2. Click the arrow beside `title` (A). Choose **Facet** (B), **Customized facets** (C), **Duplicates facet** (D).
 
    ![The title column menu. A marks the arrow beside title, B marks Facet, C marks Customized facets, and D marks Duplicates facet.](images/duplicates-menu.png)
@@ -190,11 +196,11 @@ Check that 57 + 3 = 60. In Lab 03 you will also check that every ID from the ori
 
 ## Step 8: Save your recipe
 
-1. Open the **Undo / Redo** tab (A) and click **Extract…** (B). Every step should be ticked.
+1. Open the **Undo / Redo** tab (A) and click **Extract…** (B).
 
-   ![The Undo / Redo tab, listing the cleaning steps. A marks the tab, B marks the Extract button, and C marks the Apply button.](images/undo-redo.png)
+   ![The Undo / Redo tab, listing the cleaning steps. A marks the tab, and B marks the Extract button. The Apply button is beside it.](images/undo-redo.png)
 
-2. Click **Export** (A). The download is called `history.json`.
+2. Every step should be ticked. Click **Export** (A). The download is called `history.json`.
 
    ![The Extract operation history window. The cleaning steps are listed and ticked on the left, and the same steps appear as text on the right. A marks the Export button.](images/extract-history.png)
 
@@ -202,7 +208,7 @@ Check that 57 + 3 = 60. In Lab 03 you will also check that every ID from the ori
 
 The recipe repeats steps such as spacing fixes and merged values. It does not include your facets, your exports or your reasons, so keep your notes with it.
 
-**Try it (optional).** Create a new project from the messy file. Open **Undo / Redo**, click **Apply…** (C in the first picture above), choose your recipe and click **Next »**. Match the column names, then click **Run operations** (A). Your cleaning should happen again in a few seconds.
+**Try it (optional).** Create a new project from the messy file. Open **Undo / Redo**, click **Apply…** (beside **Extract…**), choose your recipe and click **Next »**. Match the column names, then click **Run operations** (A). Your cleaning should happen again in a few seconds.
 
 ![The Map recipe columns to project columns window, with creator, rights and place matched to columns of the same name. A marks Run operations.](images/apply-recipe.png)
 
