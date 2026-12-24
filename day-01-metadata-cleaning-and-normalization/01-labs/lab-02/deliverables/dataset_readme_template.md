@@ -22,7 +22,11 @@ List the columns you changed and why. Mention the operations file (`openrefine_o
 
 ## What was not changed
 
-Name anything you left alone on purpose, such as possible duplicate titles or creator names you could not confirm.
+Name anything you left alone on purpose, such as possible duplicates or creators known only by an initial.
+
+## What was set aside
+
+How many records are in `needs_review.csv`, and what does each one need?
 
 ## Rights and sensitive information
 

@@ -1,10 +1,16 @@
-# Deliverables
+# Day 01 Deliverables
 
-Use this folder to store what you produced during Day 01.
+If you downloaded the whole workshop, you can keep your finished work here. Any other folder works too.
 
-- Place cleaned CSV exports here if you want a single drop zone.
-- Save your OpenRefine operations file here or in `lab-02/deliverables/` so others can replay your steps.
-- Drop validation summaries and small notes that explain what changed and why.
-- Submissions for the performance task go in `submissions/`.
+| File | From |
+|---|---|
+| `collection_cleaned.csv` | Lab 02 |
+| `needs_review.csv` | Lab 02 |
+| `duplicate_notes.md` | Lab 02 |
+| `openrefine_operations.json` | Lab 02 |
+| Your data dictionary and dataset README | Lab 02 |
+| `check_summary.md` | Lab 03 |
 
-Keep filenames descriptive (e.g., `collection_cleaned_2025-12-20.csv`) and include a short note about the source and any remaining quirks.
+Keep the file names as they are. Later days use them.
+
+Work for the performance task goes in `submissions/`.

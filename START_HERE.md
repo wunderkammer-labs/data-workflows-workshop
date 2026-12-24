@@ -1,20 +1,21 @@
 # Start Here
 
-Welcome. This repo is a workshop-in-a-box for cultural heritage data workflows. Every day is a self-contained 60–90 minute module, so you can skim, learn, or facilitate without hidden dependencies.
+This workshop follows one small collection from a messy list to a published dataset. It takes four sessions of 60 to 90 minutes, plus setup. You do not need to know how to code.
 
-## Quick 3-click skim
-- Click `WORKSHOP_OVERVIEW.md` for the big picture.
-- Click `TOOLBOX_SETUP.md` to see what access you need.
-- Click `day-01-metadata-cleaning-and-normalization/` to preview the flow and deliverables.
+## Get the files
 
-## Path for learners
-1) Read this page and `TOOLBOX_SETUP.md` to confirm you’re ready.  
-2) Start with Day 01 for legibility, then jump to the day that fits your immediate need. Each stands alone.  
-3) Use the job aids in each `02-job-aids/` when you get stuck, and capture deliverables in `05-deliverables/`.  
+**[Download the whole workshop (ZIP)](https://github.com/wunderkammer-labs/data-workflows-workshop/archive/refs/heads/main.zip)** and unzip it somewhere you can find again. It has every dataset, notebook, template and script. Days 2 and 4 cannot be done without it, unless you follow the Day 2 walkthrough.
 
-## Path for trainers or adopters
-1) Skim `WORKSHOP_OVERVIEW.md` for the agenda, prep checklist, and facilitation notes.  
-2) Run Day 01 end-to-end once before teaching, then adjust the datasets and examples to match your institution.  
+## If you are learning on your own
 
-## Why this repo is organized this way
-Each day lives as a day folder with primers, labs, job aids, assessments, diagrams, and a deliverables folder. This keeps things portable: you can run a single session, swap in your own datasets, or adopt the whole sequence.
+1. Follow [Toolbox Setup](TOOLBOX_SETUP.md) for the day you are about to start. You do not need every tool on the first day.
+2. Begin with [Day 1](day-01-metadata-cleaning-and-normalization/README.md) and work in order.
+3. Want to start on a later day? Use that day's [starting files](shared_assets/datasets/README.md#starting-files).
+
+## If you are leading a group
+
+Read the [Facilitator Guide](FACILITATOR_GUIDE.md). It covers preparation, timing and what to do when something fails.
+
+## If you are deciding whether to use it
+
+The [Workshop Overview](WORKSHOP_OVERVIEW.md) lists what people do and make each day.

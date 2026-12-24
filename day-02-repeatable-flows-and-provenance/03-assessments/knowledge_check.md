@@ -1,11 +1,17 @@
-# Knowledge Check
+# Day 02 Knowledge Check
 
-Answer briefly in your own words.
+1. Why copy the source CSV into the inbox?
+2. Why may ReplaceText standardize `cc-by-4.0` but leave a bare `CC BY` alone?
+3. What causes the whole batch to go to quarantine?
+4. What evidence lets you correct MF-0074?
+5. How does provenance help you explain the two different routes for batch B?
+6. Which files go to Day 3, and where do you keep the original bad batch?
 
-1) Why choose NiFi for this workflow instead of a cron job plus scripts?
-2) How is a run record more than a log? What trust problem does it solve?
-3) When would you add a quarantine route, and why does that make review explicit?
-4) What makes a processor "explainable" to non-technical colleagues?
-5) Why store allowed rights tokens as an attribute instead of hard-coding in content rules?
-6) How does back pressure protect your flow? When might you adjust it?
-7) What evidence would you capture to make the flow reproducible for someone else?
+## Answers
+
+1. GetFile removes the inbox copy, so copying protects the source file.
+2. The first spelling identifies the version. The second provides no evidence for choosing 4.0.
+3. At least one data row has a final rights token outside the agreed list.
+4. The partner confirms `Rights Reserved` for this specific record.
+5. Follow each filename through the routing event and the corresponding PutFile destination. The original and the corrected file have different run records.
+6. Use the clean collection, batch A and the corrected batch B. Keep the original batch B separately as quarantine evidence.

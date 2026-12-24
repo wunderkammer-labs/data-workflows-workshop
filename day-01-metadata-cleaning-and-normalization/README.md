@@ -1,157 +1,77 @@
-# Day 01: Metadata Cleaning and Making Values Consistent for Reuse
+# Day 01: Clean Your Data
 
-## Introduction
+Today you take a messy list of collection records and make it clear, consistent and ready for someone else to use. You also save the steps you took, so the work can be checked and repeated.
 
-Messy metadata slows every downstream step. Today you will make records legible, consistent, and ready for teams who need to trust what they see. You will tidy values, keep meaning intact, and capture the exact moves you made so others can replay them.
+The records come from the Mill Ferry Community Archive, a [fictional archive](../shared_assets/datasets/README.md) made for this workshop. The habits work for any spreadsheet that has passed through many hands.
 
-This work sits at the front door of any data workflow. Cultural heritage collections provide the examples, but the same habits apply to spreadsheets from a lab, a municipal office, or a community archive. Careful cleaning keeps later analysis and publishing from becoming a guessing game.
+## What you will make
 
-For term definitions used throughout this day, see [today's glossary](00-primer/glossary_day.md) and the [shared glossary](../GLOSSARY.md).
+| File | What it is |
+|---|---|
+| `collection_cleaned.csv` | 57 records that follow one set of rules |
+| `needs_review.csv` | 3 records with rights that nobody should guess |
+| `duplicate_notes.md` | Notes on records that look alike |
+| `openrefine_operations.json` | Your cleaning recipe |
+| `check_summary.md` | A short report showing the clean file follows the rules |
 
-## What You Will Build Today
+## Before you begin
 
-By the end of this session, you will have:
+1. Make a new folder on your computer for your workshop files.
+2. Install OpenRefine and check that it opens. Follow [Toolbox Setup](../TOOLBOX_SETUP.md#openrefine). Do this before the session, because the download can be slow.
+3. Have a Google account ready for Lab 03, which runs in your browser.
+4. Download the workshop folder if you want the files together. [Lab 01](01-labs/lab-01/README.md) also links directly to the files you need.
+5. Open the [Collection Rulebook](../shared_assets/RULEBOOK.md). You will use it all four days.
 
-- A cleaned CSV with consistent values for rights, places, and creator fields
-- An OpenRefine project with saved facets and transformations
-- An OpenRefine operations file (a JSON file that captures your exact cleaning steps so anyone can replay them)
-- A short note explaining any normalization decisions that could affect meaning
-- A quick validation run in Python or Colab that confirms the cleaned file is ready to hand off
+You do not need to know how to code.
 
-## Why This Matters in a Real Data Workflow
+## Plan for the day
 
-Day 01 is where you make data legible. Clear, consistent fields keep one messy export from becoming everyone's problem later. A replayable recipe turns manual cleanup into a small piece of process, not a heroic one-time effort. Everything you do today sets up the repeatable flows, checks, and publishing work that follows.
+| Part | What you do | Time |
+|---|---|---|
+| [Primer](00-primer/concepts.md) | Read the main ideas | About 5 minutes |
+| [Lab 01](01-labs/lab-01/README.md) | Import the records and find the problems | About 15 minutes |
+| [Lab 02](01-labs/lab-02/README.md) | Clean, set aside, export and save the recipe | About 40 minutes |
+| [Lab 03](01-labs/lab-03/README.md) | Check the result against the rules | About 15 minutes |
 
-## Today's Toolbox
+**Short on time?** Do Lab 01, then Lab 02 through Step 4. Use the [supplied cleaned file](../shared_assets/datasets/day-02-start/collection_cleaned.csv) and [review file](../shared_assets/datasets/answer-key/needs_review.csv) for Lab 03. Bring the cleaned file to Day 2.
 
-### OpenRefine
+## Keep these open while you work
 
-OpenRefine is a free desktop tool for exploring, faceting, and cleaning tabular data. You will use it to clean the Day 01 dataset and export an operations file others can replay.
+- [Quick reference](02-job-aids/quick_reference.md)
+- [Troubleshooting](02-job-aids/troubleshooting.md)
+- [Today's glossary](00-primer/glossary_day.md) and the [full glossary](../GLOSSARY.md)
 
-**How to get it running:**
+## Check what you learned
 
-1. Download OpenRefine from https://openrefine.org/download.html
-2. Unzip the downloaded file
-3. Run `refine` (on macOS or Linux) or `openrefine.exe` (on Windows)
-4. Your browser opens automatically to `http://127.0.0.1:3333`
+- [Knowledge check](03-assessments/knowledge_check.md), with answers
+- [Performance task](03-assessments/performance_task.md): clean a new file on your own
+- [Rubric](03-assessments/rubric.md) for the performance task
 
-You should see the OpenRefine home screen. If the page does not load, check that nothing else is using port 3333, then try launching OpenRefine again.
+## Working alone or leading a group
 
-### Python and Google Colab
+**On your own:** follow the labs in order. Try each step before you look at the [answer key](../shared_assets/datasets/README.md#answer-key).
 
-Python is a programming language, and Colab is a free browser-based notebook environment from Google that lets you run Python without installing anything. You will use these for quick validation checks on cleaned data.
+**Leading a group:** ask everyone to install OpenRefine beforehand. Show Lab 01, Step 2 on a shared screen, then let pairs work. Stop after Lab 02, Step 6 and ask each pair what they decided about MF-0044 and MF-0045. The disagreement is the useful part.
 
-**What is a notebook?** A notebook is a document that mixes text explanations with runnable code. The code lives in "cells" — small boxes you click and run one at a time. Results appear directly below each cell. This makes it easy to follow along step by step.
+## You are done when
 
-**Colab path (recommended if you are new to Python):** Open the notebook link in [Lab 03](01-labs/lab-03/README.md) and run the install cell. No local setup needed.
+- [ ] `collection_cleaned.csv` has 57 records, and `needs_review.csv` has 3
+- [ ] You have notes on three possible duplicate pairs
+- [ ] Your recipe is saved with your files
+- [ ] Your check summary says **Ready for Day 2**
 
-**Local path:** Install Python 3.9 or newer from https://www.python.org/downloads/, create a virtual environment, then run `pip install pandera[pandas]`.
+## What comes next
 
-> **New to these terms?**
-> - **pip** is a tool that downloads and installs Python add-ons (called "packages" or "libraries"). The command `pip install pandera[pandas]` tells pip to download Pandera and its dependencies.
-> - A **virtual environment** is an isolated workspace for Python. It keeps the packages you install for this workshop separate from other Python projects on your computer. This prevents conflicts. See [TOOLBOX_SETUP.md](../TOOLBOX_SETUP.md) for step-by-step instructions.
+On Day 2, a partner sends Mill Ferry two more batches of records. You will build a workflow that accepts files that follow the rules and holds back files that do not. Your `collection_cleaned.csv` is the first file to go through it.
 
-### Pandera
+## Take it further
 
-Pandera is a Python library that checks whether your data meets the rules you define. Think of it as a spell-checker for your dataset's structure. You will use it in Lab 03 to confirm your cleaned data is ready to share.
+- **Try another clustering method.** Reopen the project from Lab 01, cluster `place` again, and change **Method** to **Nearest neighbor**. Which suggestions are wrong?
+- **Look at your own data.** Facet the messiest column in a list you work with. What would your allowed values be?
+- **Read about rights statements.** [RightsStatements.org](https://rightsstatements.org/) offers standard statements that many museums, libraries and archives use.
 
-These tools are open or low-cost, widely used, and valuable beyond this single workflow.
+## Questions to think about
 
-## Setup Checklist
-
-Before you begin the labs:
-
-1. Review the shared checklist in [TOOLBOX_SETUP.md](../TOOLBOX_SETUP.md) to confirm you have access to the basics
-2. Install and launch OpenRefine. You should see the OpenRefine home screen at `http://127.0.0.1:3333`
-3. Choose your validation path for Lab 03:
-   - **In-browser:** Open the Colab link in [Lab 03](01-labs/lab-03/README.md)
-   - **Local:** Confirm Python 3.9+ is available and run `pip install pandera[pandas]`
-
-**If you run into trouble:**
-
-- **OpenRefine page will not load:** Stop anything using port 3333, then relaunch OpenRefine
-- **Memory errors with large files:** Split the file or increase the OpenRefine memory setting in its configuration file
-- **Python import errors:** Rerun the install command, restart the notebook kernel (the "kernel" is the engine running your code — in Colab, click Runtime > Restart runtime), and confirm you are in the right environment
-- **File not found in validation:** Make sure you run notebooks from the `day-01-metadata-cleaning-and-normalization` folder, or upload the CSV in Colab
-
-If you cannot install software locally, use the Colab path for validation. You can also review the provided OpenRefine screenshots and operations file in [troubleshooting.md](02-job-aids/troubleshooting.md) to see expected steps and outputs.
-
-## Suggested Timing
-
-| Lab | Focus | Time |
-|-----|-------|------|
-| Lab 01 | Explore facets and spot problems | ~15 minutes |
-| Lab 02 | Clean values and export the operations file | ~30 minutes |
-| Lab 03 | Run validation and note results | ~20 minutes |
-
-If time is tight, finish Lab 01 and the operations export in Lab 02. You can skim the validation steps and return later.
-
-## Navigation
-
-| File | What it contains |
-|------|------------------|
-| [00-primer/concepts.md](00-primer/concepts.md) | Primer on why legibility matters before automation |
-| [00-primer/glossary_day.md](00-primer/glossary_day.md) | Quick definitions for today's terms |
-| [01-labs/lab-01/README.md](01-labs/lab-01/README.md) | Lab 01: Exploring facets and spotting problems |
-| [01-labs/lab-02/README.md](01-labs/lab-02/README.md) | Lab 02: Cleaning, normalizing values, exporting the operations file |
-| [01-labs/lab-03/README.md](01-labs/lab-03/README.md) | Lab 03: Light validation pass in Python or Colab |
-| [02-job-aids/quick_reference.md](02-job-aids/quick_reference.md) | Concise steps you can keep open while you work |
-| [02-job-aids/troubleshooting.md](02-job-aids/troubleshooting.md) | Common errors and fixes for Day 01 tools |
-| [03-assessments/knowledge_check.md](03-assessments/knowledge_check.md) | Short questions to confirm you grasp the concepts |
-| [03-assessments/performance_task.md](03-assessments/performance_task.md) | Applied task to practice the skills on your own data |
-| [05-deliverables/README.md](05-deliverables/README.md) | What to save from each lab and how to organize outputs |
-
-## Working Solo vs. Facilitating a Group
-
-**If you are working on your own:** Start with the primer, complete Lab 01 and Lab 02, and save the operations file. Use Lab 03 to sanity-check your cleaned CSV. Self-check by explaining what changed and why in two sentences.
-
-**If you are leading a group:** Demonstrate facets live in Lab 01, then have pairs tackle Lab 02 and compare their normalization choices. Pause before Lab 03 to discuss how to document cleaning decisions. If laptops vary, one facilitator can drive while others observe the operations export and validation outputs.
-
-## You Are Done When
-
-Check your work against this list. You should have:
-
-- [ ] `01-labs/lab-02/outputs/collection_cleaned.csv` with consistent rights and place values
-- [ ] `01-labs/lab-02/deliverables/openrefine_operations.json` capturing your cleaning steps
-- [ ] Notes in `05-deliverables/` explaining your normalization decisions
-- [ ] A validation summary from Lab 03 showing row counts and distinct values
-
-If you have the cleaned CSV and the operations file saved together, you have completed the core work for Day 01. The operations file is the most important artifact because it lets anyone replay your exact steps on future exports.
-
-## Troubleshooting at a Glance
-
-| Symptom | Likely cause | Fix |
-|---------|--------------|-----|
-| OpenRefine keeps redirecting or shows blank | Browser cache issue | Clear browser cache for `127.0.0.1:3333` and relaunch |
-| Values did not change as expected | Wrong column selected or filter active | Check you applied the transformation to the correct column and clear any filters |
-| Non-UTF-8 characters after export | Encoding mismatch | Export using UTF-8 and reopen in a UTF-8 aware editor |
-| Pandera errors about missing columns | Column name mismatch | Verify column names match the schema in Lab 03 |
-| Colab cannot see the uploaded file | File not uploaded in current session | Re-upload the file and check the filename matches |
-
-For more troubleshooting, see [02-job-aids/troubleshooting.md](02-job-aids/troubleshooting.md).
-
-## What Comes Next
-
-Tomorrow in Day 02, you will take your cleaned CSV and build a repeatable flow in Apache NiFi. The flow will move files from an inbox to an outbox, route questionable records to quarantine, and keep a visible record of what happened to each file. Your `collection_cleaned.csv` becomes the starting point for that work.
-
-The operations file you exported today is your first piece of provenance. It shows exactly what changed and makes your cleaning repeatable. That same principle of "show your work" continues through the rest of the workshop.
-
-## Take It Further
-
-If you want to explore beyond today's labs:
-
-- **Try clustering:** OpenRefine's clustering feature suggests similar strings that might mean the same thing. Try it on the creator column and see what it finds.
-- **Experiment with GREL:** OpenRefine has a small expression language called GREL. Try writing a custom transform like `value.trim().toLowercase()` on a test column.
-- **Profile your own data:** Export a CSV from your own collection system and facet the messiest columns. What cleaning targets would you set?
-- **Compare operations files:** If you work with a partner, compare your operations files. Did you make the same normalization choices?
-- **Read more about controlled vocabularies:** See how rights statement standardization works in projects like RightsStatements.org or Creative Commons.
-
-## Reflection Prompts
-
-Before you move on, take a moment to think about what you learned:
-
-- What did faceting reveal that you would have missed by scrolling through the spreadsheet?
-- Which normalization decision felt the hardest, and why?
-- If you had to clean a much larger dataset, what would you do differently to save time while keeping the work auditable?
-
-These questions do not have right answers. They help you connect today's practice to future situations in your own work.
+- What did the facets show you that scrolling would have missed?
+- Which decision was hardest, and who would you ask about it at work?
+- What would someone need to know to trust your cleaned file?

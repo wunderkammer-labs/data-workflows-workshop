@@ -1,125 +1,27 @@
-# Lab 03: Add Quarantine and Review the Run Record
+# Lab 03: Trace, Correct and Resubmit
 
-The goal of this lab is to verify quarantine routing works and trace one file through NiFi's run record (called "provenance") to explain what happened. This takes about 20 minutes.
+Use the provenance record to explain why a file was quarantined. Then use the partner's evidence to correct and resubmit it. Allow about 20 minutes. If you skipped Docker, use the [guided walkthrough](../../walkthrough.md).
 
-**Inputs:** Your flow from Lab 02, sample files in `../lab-02/inputs/`
+## 1. Trace the quarantined file
 
-**Outputs:** Quarantined files (if any), run record notes in `deliverables/provenance_narrative_template.md`
+Open **Data Provenance** from NiFi's global menu. Search for events with filename `partner_batch_b.csv`, within the time you ran the flow. Inspect the routing event from RouteOnContent and view its lineage. Look for the receipt by GetFile, the routing decision and the write to the quarantine folder. A content-modified event appears when the transform actually changes a file. Use what you see rather than assuming every run has an identical sequence.
 
-## Key Terms
+Open the quarantined CSV and find MF-0074. What is missing from its rights statement? Why was the whole file held back?
 
-**Provenance** is NiFi's built-in run record. It logs every event that happens to a file: when it was received, how it was modified, where it was routed, and when it was written.
+## 2. Correct a copy
 
-**Lineage** is NiFi's graph view for one file. It shows the chain of events visually, making it easy to explain a file's journey to colleagues.
+Read the [partner's reply](../../../shared_assets/datasets/day-02-start/partner_reply.md). It identifies the record and supplies the correct rights value.
 
----
+1. Copy the quarantined file to a working folder outside NiFi's inbox, leaving the original run as evidence.
+2. Use a plain-text editor to replace only the final rights field for MF-0074 with `Rights Reserved`. Keep the headers, commas and quotes intact.
+3. Save the copy as `partner_batch_b_fixed.csv`, then copy it to Lab 02's `inputs/` folder.
+4. Check for a **SEND** event for `partner_batch_b_fixed.csv` after you resubmitted it, with a destination in `outputs/`. Confirm the new file has 10 records and that the original is still in `quarantine/`. Compare with the [answer key](../../../shared_assets/datasets/answer-key/partner_batch_b_fixed.csv) if you get stuck.
 
-## Step 1: Confirm Quarantine Routing Is Connected
+## 3. Record and save
 
-Open the NiFi canvas and find the RouteOnContent processor.
+- Complete the [provenance narrative](deliverables/provenance_narrative_template.md). Name the input file, the evidence for the decision and the result of resubmitting it.
+- To save the flow, return to the main canvas using the **NiFi Flow** breadcrumb. Right-click **Mill Ferry workshop**, choose **Stop**, then choose **Download flow definition → Without external services**. Save the JSON file with your blueprint and notes. To restore an exported definition in another workspace, upload it when adding a process group. NiFi has no general Undo command. See the [NiFi Process Group guide](https://nifi.apache.org/nifi-docs/user-guide.html#process_group).
+- Save these three accepted files together for Day 3: `collection_cleaned.csv`, `partner_batch_a.csv` and `partner_batch_b_fixed.csv`. [Day 3 Lab 01](../../../day-03-quality-gates-and-reuse/01-labs/lab-01/README.md) combines and checks all 77 records. Keep the quarantined original as evidence, outside the Day 3 input set.
+- From the [Lab 01 folder](../lab-01/README.md), run `docker compose stop`. This preserves the saved configuration.
 
-Check that the `quarantine` relationship is connected to the quarantine PutFile processor. You set this up in Lab 02, but it is worth confirming.
-
-You should see a line from RouteOnContent to the quarantine PutFile, labeled with the quarantine relationship.
-
-If the connection is missing, create it now: drag from RouteOnContent, select the `quarantine` relationship, and connect to the quarantine PutFile.
-
----
-
-## Step 2: Test Quarantine with a Bad File
-
-Create a test file with an unexpected rights string. Copy `../lab-01/inputs/intake_sample.csv` (or a file you previously processed) and edit the rights value in one row to something invalid like `Rights Unknown`.
-
-Save the modified file into `../lab-02/inputs/`.
-
-Start all processors if they are not already running. Wait a moment for the file to process.
-
-You should see the file appear in the `../lab-02/quarantine/` folder, not the `../lab-02/outputs/` folder. This confirms the routing rule is working.
-
-If the file went to outputs instead, check your RouteOnContent regex. The pattern should catch any file with at least one row that lacks an allowed rights value.
-
----
-
-## Step 3: View Provenance for the Quarantined File
-
-Right-click on the queue leading into the quarantine PutFile (or right-click on the quarantine PutFile itself) and look for "View provenance" or "View data provenance."
-
-A list of events appears. Find the events for your test file.
-
-You should see a sequence like:
-- RECEIVE (file picked up by GetFile)
-- ATTRIBUTES_MODIFIED (UpdateAttribute added the allowed list)
-- CONTENT_MODIFIED (ReplaceText tried to normalize)
-- ROUTE (RouteOnContent decided this file goes to quarantine)
-- SEND or DROP (PutFile wrote the file)
-
-If you do not see events, make sure the flow processed a file recently. Provenance events have timestamps, so you may need to adjust the time filter.
-
----
-
-## Step 4: View the Lineage Graph
-
-Select one provenance event and click the lineage icon (it may look like a small graph or flowchart).
-
-A visual graph appears showing the file's path through each processor.
-
-You should see a chain from GetFile through each step to the quarantine PutFile. This is your trust story: you can point to this graph and say "here is exactly what happened to that file."
-
-If the lineage looks incomplete, try widening the time window or selecting a different event for the same file.
-
----
-
-## Step 5: Write a Provenance Narrative
-
-Open `deliverables/provenance_narrative_template.md` and fill it out for the file you traced.
-
-Document:
-- What file did you trace?
-- What events appeared in the provenance view?
-- Why did the file end up in quarantine?
-- What would you tell a colleague who asked what happened?
-
-This narrative captures the story in plain language. The provenance graph is evidence, and the narrative explains what it means.
-
----
-
-## Step 6: Stop NiFi
-
-When you are finished, go to your terminal and press **Ctrl+C** (hold the Control key and press C) to stop NiFi.
-
-> **Note:** In a terminal, Ctrl+C means "stop the running program" — it is NOT copy/paste like in other applications.
-
-Then run:
-
-```
-docker compose down
-```
-
-This command tells Docker to shut down the NiFi container and free up the resources it was using on your computer.
-
----
-
-## Checkpoint
-
-Before moving on, confirm:
-
-- [ ] At least one file landed in `quarantine/` based on your routing rule
-- [ ] You viewed the provenance for that file and saw the event sequence
-- [ ] You viewed the lineage graph for a single file
-- [ ] `deliverables/provenance_narrative_template.md` is filled out
-
-If all four are checked, you have completed Day 02.
-
----
-
-## If Something Went Wrong
-
-**Provenance view is empty:** Check that the flow actually processed a file. Provenance only shows events that happened. If nothing moved, there is nothing to trace.
-
-**Lineage graph is confusing:** Focus on one file at a time. If you processed many files, filter by filename or narrow the time window.
-
-**Quarantine not triggering:** Double-check the RouteOnContent regex. It should be `(?m)^(?!id,)(?!.*,"?(Public Domain|CC BY 4\.0|Rights Reserved)"?\s*$).+$`. It expects `rights` to be the last column and the header row to start with `id,`.
-
-**Cannot find the View provenance option:** Right-click on different parts of the canvas. Some NiFi versions put the option on queues, some on processors. You can also access global provenance from the menu bar.
-
-**NiFi will not stop:** If Ctrl+C does not work, open another terminal, navigate to the lab-01 folder, and run `docker compose down`. As a last resort, open Docker Desktop and click the stop button on the NiFi container.
+If you need ready-made inputs, see the [Day 3 starting files](../../../shared_assets/datasets/README.md#starting-files).

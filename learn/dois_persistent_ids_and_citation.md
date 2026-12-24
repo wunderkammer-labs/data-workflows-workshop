@@ -16,7 +16,7 @@ Mini case study: An archive publishes a cleaned metadata CSV and a small set of 
 ## What “successful understanding” looks like
 - You can explain why a DOI is more reliable than a plain URL.
 - You can fill in key DOI metadata (title, creators, version, license, description).
-- You can update CITATION.cff and README with a new DOI after a release.
+- Reserve the DOI for a new release and update CITATION.cff and README before uploading its archive.
 - You can describe how to cite the dataset so others can attribute properly.
 - You know when to mint a new DOI versus updating metadata on an existing one.
 ## Common misconceptions (and the gentle correction)
@@ -33,7 +33,7 @@ Mini case study: An archive publishes a cleaned metadata CSV and a small set of 
 ## Troubleshooting and where people get stuck
 - Problem: DOI metadata rejected. Fix: Ensure required fields (title, creators, description, license) are filled and valid JSON (a structured text format for storing data) if using the API (application programming interface).
 - Problem: Wrong version cited. Fix: Maintain a changelog; link prior DOIs in the description; update README and CITATION.cff with the current DOI.
-- Problem: License mismatch. Fix: Make license choices consistent across README, CITATION.cff, and the `.zenodo.json` file.
+- Problem: License mismatch. Fix: Make license choices consistent across README, CITATION.cff, and the deposit worksheet.
 - Problem: Files too large. Fix: Check Zenodo size limits; compress or split; describe large external files in the DOI record.
 - Problem: Sensitive data included. Fix: Redact before upload; document redactions in README and in your notes on what changed.
 - Problem: Team forgets to record DOI offline. Fix: Add DOI and version to README, CITATION.cff, and package labels.

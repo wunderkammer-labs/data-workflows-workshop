@@ -52,7 +52,6 @@ deliverables/*
 !quarantine/.gitkeep
 
 # Starter files the labs depend on
-!deliverables/openrefine_operations.json
 !deliverables/data_dictionary_template.md
 !deliverables/dataset_readme_template.md
 !deliverables/flow_blueprint.md
@@ -61,5 +60,5 @@ deliverables/*
 !deliverables/validation_schema.py
 !deliverables/LICENSE
 !deliverables/CITATION.cff
-!deliverables/.zenodo.json
+!deliverables/deposit_worksheet.md
 !deliverables/publishing_checklist.md

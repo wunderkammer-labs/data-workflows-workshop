@@ -1,125 +1,29 @@
-# Lab 02: Create Quality Checks with Pandera
+# Lab 02: Write and Save Quality Rules
 
-The goal of this lab is to codify 6-10 checks as Pandera validation rules, run them against your cleaned dataset, and save the rules for reuse. This takes about 30 minutes.
+Allow about 25 minutes. Bring `collection_combined.csv` from [Lab 01](../lab-01/README.md) and the [Collection Rulebook](../../../shared_assets/RULEBOOK.md).
 
-**Inputs:** `../lab-01/inputs/collection_cleaned.csv` (the cleaned data from Lab 01, or your own cleaned CSV from Day 01)
+## 1. Open the notebook
 
-**Outputs:**
-- Validation run confirming the data passes
-- Rules saved to `deliverables/validation_schema.py`
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/wunderkammer-labs/data-workflows-workshop/blob/main/day-03-quality-gates-and-reuse/01-labs/lab-02/notebooks/lab02_pandera.ipynb)
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MSU-DHI-Lab/data-workflows-workshop/blob/main/day-03-quality-gates-and-reuse/01-labs/lab-02/notebooks/lab02_pandera.ipynb)
+Open it in Colab with the button above, or download [lab02_pandera.ipynb](notebooks/lab02_pandera.ipynb) for Jupyter. Each Colab notebook starts with an empty workspace, so have your files from Lab 01 on your computer. Run the install and workspace cells. In Colab, choose your combined CSV if prompted. In Jupyter, keep it in the `day03_work` folder in your home directory. See [Toolbox Setup](../../../TOOLBOX_SETUP.md#pandera-how-to-get-it-and-run-it).
 
-## Before You Start
+## 2. Write three checks
 
-Pandera is a library that checks whether your data meets the rules you define. Instead of writing scattered if-statements, you describe what "good data" looks like in one place. Pandera then checks every row against those rules.
+In the rule definition cell, find the three lines with `None`. Replace each placeholder with a Pandera check. Leave the checks for blanks, repeated IDs and years in place.
 
-Think of it like a checklist that runs automatically. You say "this column must have these values" and Pandera tells you which rows break that rule.
+| Rule | Hint | What your check should catch |
+|---|---|---|
+| `id_format` | `Check.str_matches(...)` | `0061` is missing the `MF-` prefix. The complete ID has four digits. |
+| `known_place` | `Check.isin(PLACES)` | `NYC` is absent from the agreed place list. |
+| `allowed_rights` | `Check.isin(RIGHTS)` | `Rights Unknown` and bare `Cc-by` need evidence. |
 
----
+Use the rulebook to decide what passes. IDs and dates enter the notebook as text. The supplied date checks first check the spelling of the year and then compare its numeric value with the allowed range. Keep the column types as provided.
 
-## Step 1: Install Pandera
+## 3. Run and verify
 
-Open the notebook and run the install cell:
+Run the definition cell to save your exact edits as `day03_work/validation_schema.py`. It archives any earlier rules and handoff before trying your edits. If the edit fails, correct it and rerun the cell before opening Lab 03. Run the next cell to load the saved rules and check the combined file. If it fails, read the messages and correct your rules or revisit the source data. A value's appearance in the CSV alone is insufficient reason to add it to the rulebook.
 
-```python
-!pip install 'pandera[pandas]'
-```
+Compare with the [completed rules](../../../shared_assets/datasets/answer-key/validation_schema.py) after trying all three. To use that file, save it as `validation_schema.py` in your work folder and run the verification cell. For the next notebook, keep the saved rules and combined CSV together. If switching Colab runtimes, download both files first.
 
-You should see installation logs ending without errors.
-
-If installation fails, check your internet connection. In Colab, try Runtime > Restart runtime, then run the install cell again.
-
----
-
-## Step 2: Load Your Data
-
-Run the data load/import cell. It reads your cleaned CSV and shows a preview.
-
-You should see the same columns from Lab 01: `id`, `title`, `creator`, `place`, `rights`, `date`.
-
-If the load fails, check the file path. In Colab, upload the CSV if prompted. The notebook expects the file to be named `collection_cleaned.csv`.
-
----
-
-## Step 3: Define Your Validation Schema
-
-Run the validation-rules definition cell. This cell creates a Pandera schema with 6-10 checks.
-
-A schema is a Python object that describes your data's structure. It lists each column, what type it should be, and what rules it must follow.
-
-The sample schema includes checks like:
-- `id` must be an integer greater than 0
-- `rights` must be one of the allowed values
-- `title` must not be blank
-
-You should see the schema object printed without errors.
-
-If you see a NameError, make sure you ran the import cell first. If you see column name errors, adjust the schema to match your actual column names.
-
----
-
-## Step 4: Run Validation
-
-Run the validation cell. It applies the schema to your data.
-
-If all checks pass, you will see the validated dataframe (same as your input data) printed without error messages. This is your first time running a validation schema. A passing result means your data matches the rules you defined. It is a good feeling.
-
-If any checks fail, you will see an error listing which column, which check, and which values failed. This is expected if your data does not match the rules. Read the error message to understand what went wrong.
-
-For example, if you see "Check failed: isin" on the rights column, it means some rights values are not in your allowed list. Either fix the data or update the allowed list in your schema.
-
----
-
-## Step 5: Save the Schema
-
-Run the cell that saves the schema to `deliverables/validation_schema.py`.
-
-A starter copy is already there so Lab 03 can run on its own. Your version replaces it.
-
-This creates a Python file you can import in other projects. The schema is now portable and version-controllable.
-
-You should see a confirmation message that the file was written.
-
-If the save fails, check the file path. Make sure the `deliverables/` folder exists. Run the notebook from inside `lab-02/` so relative paths resolve correctly.
-
----
-
-## Step 6: Document Why Each Check Exists
-
-For each check in your schema, write a brief note explaining why it matters.
-
-Examples:
-- `rights in [...]` prevents publishing data with unclear reuse terms
-- `id > 0` catches placeholder or error values
-- `title not blank` ensures every record has a human-readable label
-
-Save these notes alongside your schema or in the day’s `../../05-deliverables/README.md`. Documentation makes the checks understandable to future maintainers.
-
----
-
-## Checkpoint
-
-Before moving on, confirm:
-
-- [ ] Pandera installed without errors
-- [ ] Your validation schema has 6-10 checks
-- [ ] Validation ran successfully on your cleaned data
-- [ ] `deliverables/validation_schema.py` exists with your saved schema
-- [ ] You have notes explaining why each check matters
-
-If all five are checked, you are ready for Lab 03.
-
----
-
-## If Something Went Wrong
-
-**Pandera import fails:** Rerun the install cell, then restart the runtime (Runtime > Restart runtime in Colab), and run cells from the top.
-
-**Schema fails on unexpected columns:** Your column names must match exactly. Check for trailing spaces or capitalization differences. Update either the data or the schema.
-
-**All rows fail validation:** Your allowed lists or ranges may be too strict. Check Lab 01 profiling results and adjust the schema to match what the data actually contains.
-
-**Type errors:** If a column is the wrong type (for example, dates stored as strings), add `coerce=True` to that column in the schema, or cast the column in pandas before validation.
-
-**File not saved:** Check that you are running the notebook from the `lab-02/` folder and that `deliverables/` exists. Create the folder if missing.
+Next: [Lab 03](../lab-03/README.md).

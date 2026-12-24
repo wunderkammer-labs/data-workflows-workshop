@@ -1,7 +1,9 @@
-flowchart LR
-    A[Curated data] --> B[Package data + docs + checks]
-    B --> C[Publishing files\n(license, citation, metadata)]
-    C --> D[Practice bundle]
-    C --> E[Zenodo deposit\n(DOI)]
-    D --> F[Cite & reuse]
-    E --> F
+flowchart TD
+    A[Verify the curated CSV and report] --> B[Write the README, dictionary and provenance]
+    B --> C[Add the license and citation, then fill the deposit worksheet]
+    C --> D[Reserve a DOI in the Sandbox draft]
+    D --> E[Embed the DOI, then build and check the ZIP]
+    E --> F[Upload, preview and publish in Sandbox]
+    C --> G[Build and check the ZIP offline]
+    G --> H[Keep the ZIP and review evidence]
+    F --> H

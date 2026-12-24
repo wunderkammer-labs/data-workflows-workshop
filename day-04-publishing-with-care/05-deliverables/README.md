@@ -1,8 +1,9 @@
-# Deliverables
+# Day 04 Deliverables
 
-Use this folder to store Day 04 outputs.
+Place these in your own submission folder or in `05-deliverables/submissions/` if your facilitator uses it:
 
-- Practice or live package bundles (zip) with data, docs, checks, and publishing files.
-- LICENSE, CITATION.cff, .zenodo.json copies for reference.
-- Publishing checklist and any notes from live deposits.
-- Submissions for the performance task belong in `submissions/` with clear filenames and, if available, the DOI link.
+- The final ZIP with the seven [package files](../01-labs/lab-02/README.md#step-4-build-and-open-the-final-zip).
+- Your completed deposit worksheet and publishing checklist, kept outside the ZIP.
+- The sandbox record URL and ZIP comparison result, or a short note describing the offline review.
+
+Streamlit is optional. You can add a brief handoff note if you used it.

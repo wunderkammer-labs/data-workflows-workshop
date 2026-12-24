@@ -1,14 +1,11 @@
-# Replace the example values below with your own.
+# Replace the date with the date of this release (YYYY-MM-DD).
 cff-version: 1.2.0
-message: If you use this dataset, please cite it as below.
+message: If you use this practice dataset, please cite it as below.
 type: dataset
-title: Curated Collection Export
-version: 1.0.0
-date-released: 2025-12-22
+title: Mill Ferry Community Archive Catalogue (Practice Dataset)
+version: "1.0.0"
+date-released: "YYYY-MM-DD"
 license: CC-BY-4.0
 authors:
-  - family-names: Smith
-    given-names: Jane
-    affiliation: Example Museum
-# Add this line after you publish to Zenodo:
-# doi: 10.5281/zenodo.0000000
+  - name: Digital Heritage Innovation Lab
+# For a deposit only, add a doi field using the DOI reserved for that draft.

@@ -1,0 +1,2 @@
+# Reports record an exact checksum of a CSV, so Git must not change CSV line endings.
+*.csv text eol=lf

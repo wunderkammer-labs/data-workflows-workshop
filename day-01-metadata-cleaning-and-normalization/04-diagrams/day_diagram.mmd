@@ -1,9 +1,9 @@
-flowchart LR
-    A[Raw export\nfrom partner]
-    B[Facet + inspect\n(OpenRefine)]
-    C[Normalize rights, place, creator\n(OpenRefine transforms)]
-    D[Export cleaned CSV\n+ operations file]
-    E[Validate basics\n(Colab + pandas)]
-    F[Package deliverables\n+ notes]
-
-    A --> B --> C --> D --> E --> F
+flowchart TD
+    A["Messy export<br/>60 records"] --> B["Look<br/>facets"]
+    B --> C["Clean<br/>spacing, clusters, edits"]
+    C --> D{"Are the rights clear?"}
+    D -->|Yes| E["Clean file<br/>57 records"]
+    D -->|No| F["Review file<br/>3 records"]
+    C --> G["Recipe<br/>saved steps"]
+    E --> H["Check against<br/>the rulebook"]
+    H --> I["Ready for Day 2"]

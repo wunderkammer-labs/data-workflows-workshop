@@ -1,0 +1,33 @@
+{
+  "columns": [
+    "id",
+    "title",
+    "creator",
+    "place",
+    "date",
+    "description",
+    "rights"
+  ],
+  "id_pattern": "^MF-[0-9]{4}$",
+  "places": [
+    "New York City, NY",
+    "Albany, NY",
+    "Buffalo, NY",
+    "Rochester, NY"
+  ],
+  "rights": [
+    "Public Domain",
+    "CC BY 4.0",
+    "Rights Reserved"
+  ],
+  "date_min": 1850,
+  "date_max": 2020,
+  "required": [
+    "id",
+    "title",
+    "creator",
+    "place",
+    "date",
+    "rights"
+  ]
+}

@@ -1,9 +1,5 @@
-# Deliverables
+# Day 02 Deliverables
 
-Use this space to store what you generate in Day 02.
+Keep your flow definition, blueprint and provenance narrative together. The [Lab 03 narrative template](../01-labs/lab-03/deliverables/provenance_narrative_template.md) is a starting point.
 
-- Flow definition exports from NiFi (often saved as a `.json` file, a structured text format) go here or in `lab-02/deliverables/`.
-- Updated `flow_blueprint.md` with final processor properties belongs here too if you want a central copy.
-- Run record narratives and any sample input/output files for the performance task can live in `submissions/`.
-
-Keep filenames descriptive (e.g., `flow_definition_2025-12-20.json`, `run_record_note_record1001.md`).
+Keep `collection_cleaned.csv`, `partner_batch_a.csv` and `partner_batch_b_fixed.csv` in the accepted handoff set. Keep the original quarantined batch separately. Use the [Day 3 starting files](../../shared_assets/datasets/README.md#starting-files) if you worked through the no-Docker route.

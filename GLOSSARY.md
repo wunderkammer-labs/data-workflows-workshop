@@ -13,8 +13,8 @@
 
 ## Web and Network Terms
 
-- **localhost**: your own computer, accessed through a web browser. When you see `http://localhost:8080`, you are not visiting a website on the internet — you are connecting to software running on your own machine. The address `127.0.0.1` means the same thing.
-- **Port**: a numbered door on your computer where software listens for connections. NiFi uses port 8080, OpenRefine uses port 3333. If a port is "already in use," another program is using that door.
+- **localhost**: your own computer, accessed through a web browser. When you see `https://localhost:8443`, you are not visiting a website on the internet — you are connecting to software running on your own machine. The address `127.0.0.1` means the same thing.
+- **Port**: a numbered door on your computer where software listens for connections. NiFi uses port 8443, OpenRefine uses port 3333. If a port is "already in use," another program is using that door.
 
 ## Data Concepts
 

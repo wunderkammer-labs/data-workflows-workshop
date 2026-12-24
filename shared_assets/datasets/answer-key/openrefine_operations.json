@@ -1,0 +1,205 @@
+[
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "rights",
+    "expression": "grel:value.trim().replace(/\\s+/, ' ')",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Trim and collapse repeated spaces in column rights"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "place",
+    "expression": "grel:value.trim().replace(/\\s+/, ' ')",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Trim and collapse repeated spaces in column place"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "creator",
+    "expression": "grel:value.trim().replace(/\\s+/, ' ')",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Trim and collapse repeated spaces in column creator"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "rights",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "PUBLIC DOMAIN",
+          "Public domain",
+          "public Domain"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Public Domain"
+      },
+      {
+        "from": [
+          "CC BY-4.0",
+          "CC-BY 4.0",
+          "Creative Commons Attribution 4.0",
+          "cc by 4.0"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "CC BY 4.0"
+      },
+      {
+        "from": [
+          "All rights reserved",
+          "rights reserved"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Rights Reserved"
+      }
+    ],
+    "description": "Merge agreed variants in column rights"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "place",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "NY, New York",
+          "NYC",
+          "New York City",
+          "New York, NY",
+          "New york City"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "New York City, NY"
+      },
+      {
+        "from": [
+          "ALBANY, NY",
+          "Albany NY",
+          "Albany, N.Y.",
+          "Albany, New York"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Albany, NY"
+      },
+      {
+        "from": [
+          "Buffalo NY",
+          "Buffalo, N.Y."
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Buffalo, NY"
+      },
+      {
+        "from": [
+          "Rochester, N.Y.",
+          "Rochester, New York",
+          "Rochestor, NY"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Rochester, NY"
+      }
+    ],
+    "description": "Merge agreed variants in column place"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "creator",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "Edith Halloran",
+          "halloran, edith"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Halloran, Edith"
+      },
+      {
+        "from": [
+          "Ruth Dorsey",
+          "dorsey, ruth"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Dorsey, Ruth"
+      },
+      {
+        "from": [
+          "Linh Tran"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Tran, Linh"
+      },
+      {
+        "from": [
+          "Daniel Osei"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Osei, Daniel"
+      },
+      {
+        "from": [
+          "moreau, celeste"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Moreau, Celeste"
+      },
+      {
+        "from": [
+          "Pell and Sons Studio"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Pell & Sons Studio"
+      },
+      {
+        "from": [],
+        "fromBlank": true,
+        "fromError": false,
+        "to": "Not recorded"
+      }
+    ],
+    "description": "Merge agreed variants in column creator"
+  }
+]

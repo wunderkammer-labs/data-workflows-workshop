@@ -1,10 +1,15 @@
-# Knowledge Check
+# Day 03 Knowledge Check
 
-Answer in brief.
+1. Why run a practice file that should fail?
+2. A blank ID fails two checks. How many bad cells is that?
+3. Two records share the same ID. Why does the report show two rows?
+4. Where should you edit a rule if you want the next report to use the change?
+5. What should you bring into Day 4?
 
-1) Why is validation different from cleaning, and why do you need both?
-2) What makes Pandera checks easier to maintain than scattered if-statements?
-3) Name two checks you wrote and the specific failures they prevent.
-4) Why use `lazy=True` when validating with Pandera?
-5) What is a quiet failure, and how do quality gates reduce that risk?
-6) How would you explain a validation report to a colleague who doesn't code?
+## Answers
+
+1. It shows whether the rules detect known problems before you trust a passing result.
+2. One cell can fail more than one check. Keep all the messages and count the cell once.
+3. Each row has its own ID cell and needs to be investigated.
+4. Edit and run the definition cell in Lab 02. The reporting notebook loads the saved file.
+5. The passing collection and its matching report from `day04_handoff/`.

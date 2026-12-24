@@ -1,9 +1,8 @@
 flowchart LR
-    A[Inbox folder] --> B[GetFile\n(pick up files)]
-    B --> C[UpdateAttribute\n(set allowed rights)]
-    C --> D[ReplaceText\n(normalize rights text)]
-    D --> E[RouteOnContent\n(check allowed tokens)]
-    E -->|unmatched| F[PutFile\n(outbox)]
-    E -->|quarantine| G[PutFile\n(quarantine folder)]
-    F --> H[Provenance trace]
-    G --> H
+    A["CSV inbox"] --> B["Normalize explicit 4.0 spellings"]
+    B --> C{"All rows have an agreed rights value?"}
+    C -->|Yes| D["Accepted files for Day 3"]
+    C -->|No| E["Quarantine"]
+    E --> F["Check partner evidence"]
+    F --> G["Correct a copy and resubmit"]
+    G --> A

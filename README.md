@@ -8,7 +8,7 @@ Data science and analytics are not only for specialists. They are how you make m
 
 This curriculum does not dumb down the workflow. Instead, it brings people into the workflow with support. The aim is to meet in the middle. The tools and habits here travel well. The goal is to leave with a toolbox and the confidence to pull out the right tool the next time a new data problem shows up.
 
-**Jump to:** [At a glance](#at-a-glance) · [Quick start](#quick-start) · [Day-by-day overview](#day-by-day-overview) · [Workflow map](#workflow-map) · [Your toolbox](#your-toolbox-for-this-workshop) · [Start here](#start-here) · [Use, reuse, and contribute](#use-reuse-and-contribute)
+**Jump to:** [At a glance](#at-a-glance) · [Quick start](#quick-start) · [Day-by-day overview](#day-by-day-overview) · [Workflow map](#workflow-map) · [Your toolbox](#your-toolbox-for-this-workshop) · [Use, reuse, and contribute](#use-reuse-and-contribute)
 
 ## At a glance
 
@@ -24,13 +24,12 @@ This curriculum does not dumb down the workflow. Instead, it brings people into 
 
 ## Quick start
 
-If you want the simplest path:
+1. **[Download the whole workshop (ZIP)](https://github.com/wunderkammer-labs/data-workflows-workshop/archive/refs/heads/main.zip)** and unzip it
+2. Read [Start Here](START_HERE.md)
+3. Set up the tool for your first day with [Toolbox Setup](TOOLBOX_SETUP.md)
+4. Begin with [Day 01](day-01-metadata-cleaning-and-normalization/README.md)
 
-1) Read [START_HERE.md](START_HERE.md)  
-2) Set up tools using [TOOLBOX_SETUP.md](TOOLBOX_SETUP.md)  
-3) Begin with [Day 01](day-01-metadata-cleaning-and-normalization/README.md) and follow the Navigation section inside each day
-
-If this is being run with a group, the same path works. The day READMEs are written so they can act as an agenda.
+Leading a group? Use the [Facilitator Guide](FACILITATOR_GUIDE.md).
 
 ## Who this is for
 
@@ -105,13 +104,7 @@ OpenRefine is a point-and-click tool for cleaning messy data, especially metadat
 
 It is used here because it is fast to learn and it keeps a clear record of what changed. In the wider analytics world, that replayable history matters. It means cleaning steps can be reviewed, reused, and explained.
 
-- Get it here: https://openrefine.org/download.html  
-- How you access it: Install on your computer  
-- Open it like this:
-  1) Download and unzip the package for your operating system  
-  2) Run the OpenRefine application  
-  3) A browser tab should open automatically with the OpenRefine interface  
-- Quick check: The OpenRefine home screen appears in the browser and a new project can be created
+Follow the [OpenRefine installation steps](TOOLBOX_SETUP.md#openrefine).
 
 ### Apache NiFi (workflow tool, typically run with Docker)
 
@@ -121,13 +114,7 @@ NiFi is a visual way to move data through steps that can be seen. If there has e
 
 It is used here because it makes workflows visible and repeatable without requiring a lot of glue code. In the broader data world, this is a core idea. A workflow that can be seen can be taught, audited, improved, and handed off.
 
-- Get it here: https://nifi.apache.org/download.html  
-- How you access it: Usually runs locally via Docker for this workshop  
-- Open it like this:
-  1) Follow the NiFi setup steps in [TOOLBOX_SETUP.md](TOOLBOX_SETUP.md)  
-  2) Start the NiFi environment as described there  
-  3) Open the NiFi web interface in a browser (the exact address is listed in the setup guide)  
-- Quick check: The NiFi canvas loads in the browser and the toolbar appears without errors
+Follow the setup steps in [Day 02 Lab 01](day-02-repeatable-flows-and-provenance/01-labs/lab-01/README.md), or use the [walkthrough](day-02-repeatable-flows-and-provenance/walkthrough.md) without Docker.
 
 ### Python and Google Colab (browser-based notebooks)
 
@@ -138,12 +125,7 @@ Python is one of the most widely used languages in data work, and notebooks are 
 
 Google Colab is used because it reduces setup friction. Notebooks can run in the browser, which helps when learning or when installation is difficult. In the wider analytics world, notebooks are also a standard way to share methods and reasoning, not just results.
 
-- Get it here: https://colab.research.google.com/  
-- How you access it: Web-based (runs in your browser)  
-- Open it like this:
-  1) Click an “Open in Colab” badge when it appears in the day materials  
-  2) Run cells from top to bottom, reading the notes as you go  
-- Quick check: A cell runs and output appears directly below it
+Click **Open in Colab** in the Day 01 and Day 03 labs. To work on your own computer, follow [Toolbox Setup](TOOLBOX_SETUP.md#python--colab-how-to-get-it-and-run-it).
 
 ### Pandera (data validation rules)
 
@@ -153,12 +135,7 @@ Pandera is a Python library that lets quality checks be written as explicit rule
 
 It is used here because quality is not a vibe. It is criteria. In the wider analytics world, this is how teams prevent small issues from quietly becoming big issues, especially when data moves between people and systems.
 
-- Get it here: https://pandera.readthedocs.io/  
-- How you access it: Runs inside Python (installed as a package)  
-- Open it like this:
-  1) In Colab, the notebook installs what it needs, if required  
-  2) If running locally, follow the Python setup steps in [TOOLBOX_SETUP.md](TOOLBOX_SETUP.md)  
-- Quick check: A validation cell runs and produces a clear pass or a clear failure message
+The Day 03 notebooks install it for you in Colab. For your own computer, see [Toolbox Setup](TOOLBOX_SETUP.md#pandera-how-to-get-it-and-run-it).
 
 ### Streamlit (open source review interface)
 
@@ -168,28 +145,11 @@ Streamlit is a simple way to turn results into a small web interface. It is usef
 
 It is used here because it turns validation into a shared step instead of a private technical step. In the wider analytics world, this matters. Good data work is rarely solo work, and review needs to be understandable.
 
-- Get it here: https://streamlit.io/  
-- How you access it: Runs locally in Python, or via the provided workflow for this workshop  
-- Open it like this:
-  1) Follow the Streamlit steps in the Day 03 materials  
-  2) Start the app using the exact command shown there  
-  3) Open the local URL that Streamlit prints in the terminal  
-- Quick check: A simple page loads in the browser with the expected review elements
+Follow the steps in [Day 04 Lab 03](day-04-publishing-with-care/01-labs/lab-03/README.md).
 
-### Zenodo and DOIs (optional publishing step)
+### Zenodo Sandbox and DOIs
 
-![Zenodo](https://img.shields.io/badge/Zenodo-publishing-informational)
-
-Zenodo is a publishing platform that supports datasets and research outputs. A DOI is a persistent identifier that makes something citable and trackable over time.
-
-This is included as an optional step because publishing is not just uploading a file. Publishing is packaging work so someone who is not you can reuse it responsibly. In the wider analytics world, this supports reproducibility and attribution.
-
-- Get it here: https://zenodo.org/  
-- How you access it: Web-based  
-- Open it like this:
-  1) Create an account (or log in)  
-  2) Follow the Day 04 publishing guide to prepare a deposit bundle  
-- Quick check: A new upload can be started and the metadata fields appear for describing the deposit
+[Day 04 Lab 02](day-04-publishing-with-care/01-labs/lab-02/README.md) uses [Zenodo Sandbox](https://sandbox.zenodo.org/) to rehearse a dataset deposit. Reserve a DOI in the draft before you build and upload the final ZIP. You can also complete the metadata worksheet and review the package offline.
 
 ## Pace and expectations
 
@@ -214,23 +174,6 @@ This workshop uses synthetic or safely anonymized datasets by default. When adap
 - Design for responsible reuse, not maximum exposure
 
 See [SECURITY_AND_DATA_HANDLING.md](SECURITY_AND_DATA_HANDLING.md) for practical guidance and a checklist to use before publishing anything.
-
-## Start here
-
-If learning independently:
-1) Read [START_HERE.md](START_HERE.md)  
-2) Set up tools using [TOOLBOX_SETUP.md](TOOLBOX_SETUP.md)  
-3) Begin with Day 01: [day-01-metadata-cleaning-and-normalization/README.md](day-01-metadata-cleaning-and-normalization/README.md)
-
-If running this with a group:
-- Use the Day READMEs as the agenda:
-  - Day 01: [link](day-01-metadata-cleaning-and-normalization/README.md)
-  - Day 02: [link](day-02-repeatable-flows-and-provenance/README.md)
-  - Day 03: [link](day-03-quality-gates-and-reuse/README.md)
-  - Day 04: [link](day-04-publishing-with-care/README.md)
-- Follow the suggested timing and pause at the checkpoints built into each day
-- Pair participants when skill levels vary
-- Encourage learners to narrate what changed and why, not just click through steps
 
 ## Repo map
 

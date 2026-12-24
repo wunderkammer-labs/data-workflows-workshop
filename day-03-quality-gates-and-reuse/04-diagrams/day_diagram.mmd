@@ -1,6 +1,8 @@
 flowchart LR
-    A[Dataset] --> B[Profile\n(shape, missing, uniques)]
-    B --> C[Define Pandera schema\n(rules of trust)]
-    C --> D[Validate data\n(lazy=True)]
-    D --> E[Quality report\n(markdown)]
-    E --> F[Usable output\n(with evidence)]
+    A["Three accepted CSVs"] --> B["Check structure and combine"]
+    B --> C["Report on 77 records"]
+    D["Write and save rules"] --> C
+    D --> E["Report on practice file"]
+    F["Practice CSV"] --> E
+    C -->|Pass| G["Collection and matching report for Day 4"]
+    C -->|Fail| H["Review failures and rerun"]

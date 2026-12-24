@@ -5,8 +5,8 @@ The goal of this lab is to give colleagues a simple way to browse the curated da
 This takes about 20 minutes.
 
 **Inputs:**
-- `../lab-01/outputs/dataset-package/data/curated_collection.csv`
-- Optional: `validation_report.md` from Day 03
+- `../lab-01/outputs/dataset-package/data/collection_curated.csv`
+- `../lab-01/outputs/dataset-package/checks/validation_report.md`
 
 **Outputs:** A running local Streamlit app
 
@@ -18,25 +18,13 @@ This lab is optional because not everyone needs an app. If you are handing off t
 
 ---
 
-## Step 1: Confirm Data Is in Place
+## Step 1: Verify the Lab 01 package
 
-Check that `../lab-01/outputs/dataset-package/data/curated_collection.csv` exists.
-
-The app reads directly from this path. If the file is missing, go back to Lab 01 and copy it.
+Finish the pair check in [Lab 01](../lab-01/README.md#step-5-verify-the-pair-inside-the-package). The app reads both files directly from the package and checks that they match.
 
 ---
 
-## Step 2: Add the Validation Report (Optional)
-
-This lab folder includes a sample `validation_report.md`. If you have your own `validation_report.md` from Day 03, copy it into this lab folder (`lab-03/`) and replace the sample.
-
-The app can display this report in a "Data Quality Status" section. It shows colleagues that the data passed inspection.
-
-If you do not have the report, the app will show an info message instead. This is fine for the practice path.
-
----
-
-## Step 3: Install Streamlit
+## Step 2: Install Streamlit
 
 Open a terminal in the `lab-03/` folder and run:
 
@@ -46,11 +34,11 @@ pip install streamlit
 
 You should see installation output ending without errors.
 
-If installation fails, check your Python environment. Make sure you are using Python 3.9 or newer. Try running in a virtual environment if your system Python has restrictions.
+If installation fails, check your Python environment. Make sure you are using Python 3.11 or newer. Try running in a virtual environment if your system Python has restrictions.
 
 ---
 
-## Step 4: Launch the App
+## Step 3: Launch the App
 
 From the `lab-03/` folder, run:
 
@@ -60,23 +48,23 @@ streamlit run app.py
 
 Your browser should open automatically to a local URL like `http://localhost:8501`.
 
-You should see a dashboard with your data displayed in a table. If you added the validation report, you should see it in the quality status section.
+You should see a dashboard with your data displayed in a table. The quality status section shows the packaged report.
 
 If the browser does not open, copy the URL from the terminal and paste it into your browser manually.
 
 ---
 
-## Step 5: Explore the App
+## Step 4: Explore the App
 
 Try the filters. Select different values in the rights or place dropdowns and watch the table update.
 
 Look at the row counts. They should match what you expect from your data.
 
-If you included the validation report, find the "Data Quality Status" section and confirm it displays correctly.
+Find the "Data Quality Status" section and confirm it displays the passing report.
 
 ---
 
-## Step 6: Stop the App
+## Step 5: Stop the App
 
 When you are finished exploring, go back to your terminal and press **Ctrl+C** (hold the Control key and press C).
 
@@ -93,7 +81,7 @@ Before moving on, confirm:
 - [ ] Streamlit installed without errors
 - [ ] The app launched and displayed your data
 - [ ] You could filter by rights or place
-- [ ] (Optional) The validation report appeared in the app
+- [ ] The matching validation report appeared in the app
 
 If all items are checked, you have completed the optional Lab 03.
 
@@ -103,9 +91,7 @@ If all items are checked, you have completed the optional Lab 03.
 
 **Module not found:** Run `pip install streamlit` again. Make sure you are in the same Python environment where you want to run the app.
 
-**App cannot find the data file:** Run the app from the `lab-03/` folder. The script uses relative paths. If you run from a different folder, the paths break.
-
-**Validation report not showing:** Confirm `validation_report.md` is in the `lab-03/` folder (not in a subfolder). Restart the app after adding the file.
+**The app could not verify the data and report:** Return to [Lab 01](../lab-01/README.md#step-5-verify-the-pair-inside-the-package). Check that the CSV is in the package's `data/` folder and the matching report is in `checks/`.
 
 **Browser did not open:** Copy the local URL from the terminal output and paste it into your browser.
 

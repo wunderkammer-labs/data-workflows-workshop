@@ -1,25 +1,35 @@
-# Troubleshooting
+# Day 04 Troubleshooting
 
-1) **Not sure which license to choose**  
-   - Fix: If you want others to reuse your data freely with credit, CC BY 4.0 is a common choice. If you want no restrictions at all, use CC0 (public domain). If data cannot be shared, note "Rights Reserved." Document your choice in the LICENSE file and README.
+## The CSV and report fail the pair check
 
-2) **CITATION.cff shows errors or will not validate**  
-   - Fix: CITATION.cff uses YAML format, which is sensitive to spacing. Keep `cff-version: 1.2.0` at the top. Use spaces (not tabs) for indentation. Make sure each field has a value after the colon. Compare your file against the example in Lab 02.
+Keep both files from the same successful Day 3 handoff, or use both Day 4 starter files together. See the [package verification step](../01-labs/lab-01/README.md#step-5-verify-the-pair-inside-the-package).
 
-3) **Invalid .zenodo.json (Zenodo rejects the file)**  
-   - Fix: JSON files need exact syntax. Common mistakes: trailing commas after the last item, missing quotes around text, mismatched brackets. Use an online JSON validator (search "JSON validator") to check for errors. Required fields: title, upload_type, description, creators, license, version.
+If you opened and saved the CSV in a spreadsheet program, its contents may have changed. Take a fresh copy.
 
-4) **Package missing documentation files**  
-   - Fix: Go back to Lab 01 and make sure you created all the files: README, data dictionary, notes on what changed (provenance), and validation checks. These should all be in your dataset-package folder.
+## The terminal cannot find the script
 
-5) **Zenodo upload problems**  
-   - Fix: Check that your files are not too large (Zenodo has a 50GB limit per file, but uploads can be slow for large files). Fill in all required metadata fields in the Zenodo form. Make sure you selected a license from the dropdown. Save as a draft first, then publish when everything looks correct.
+You are probably in a different folder. Use `cd` to move into the workshop folder, then run the command again. If you do not have a `scripts` folder, [download the whole workshop](../01-labs/lab-01/README.md#get-the-workshop-files).
 
-6) **Streamlit app cannot find the data file**  
-   - Fix: The app looks for files in specific locations relative to where you run it. Make sure `curated_collection.csv` is in the `dataset-package/data/` folder. Run the app from inside the `lab-03/` folder, not from elsewhere. Check the file path in `app.py` matches your folder structure.
+## The downloaded ZIP is different
 
-7) **Validation report not showing in the Streamlit app**  
-   - Fix: The app looks for `validation_report.md` in a specific location. Check where the app expects it (look at the `report_path` in `app.py`). Save your report file there. Stop the app (Ctrl+C in the terminal) and restart it to reload files.
+See [what to do](../01-labs/lab-02/README.md#check-the-published-download-sandbox) in Lab 02.
 
-8) **Colleagues confused by technical terms**  
-   - Fix: Add a "How to read this" section at the top of your README explaining key terms. Replace jargon with plain language where possible. In validation reports, explain what each check means and what a failure indicates.
+## The ZIP is missing the license or citation
+
+Open the ZIP and compare its contents with the [final file list](../01-labs/lab-02/README.md#step-4-build-and-open-the-final-zip). Put `README.md`, `LICENSE` and `CITATION.cff` at the package root, then rebuild the ZIP. The pair check only verifies the CSV and report.
+
+## The license scope is unclear
+
+State which files are licensed in the README. The rights value on a record applies to the described item. For real data, get permission from the relevant rights holders before releasing files you are unsure about.
+
+## The citation and worksheet disagree
+
+Compare them with the README and the draft form. Keep `type: dataset` in the citation and select **Dataset** in the form. Replace placeholders, use the same version and release date, and use the correct license identifier in the citation.
+
+## The Zenodo draft or upload fails
+
+Check the fields marked required in the form and confirm you are in the sandbox. The default limit is 50 GB total and up to 100 files per record. Save the draft and use the [Zenodo file guide](https://help.zenodo.org/docs/deposit/manage-files/) for upload issues. If you start a new draft, check its reserved DOI and update the package before rebuilding the ZIP. If you cannot sign in, complete the offline review.
+
+## The dashboard cannot find the data or report
+
+Check the Lab 01 package folder for `data/collection_curated.csv` and `checks/validation_report.md`. The app reads directly from that folder and verifies the pair before it displays the table. See [Lab 03](../01-labs/lab-03/README.md).

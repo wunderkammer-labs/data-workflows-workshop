@@ -1,20 +1,11 @@
-# Quick Reference
+# Day 03 Quick Reference
 
-## Mindset
-- Tests are kindness: they prevent surprises for the next person.
-- Checks encode shared expectations; write them so a teammate can nod and agree.
+| Lab | Use | Save in `day03_work/` |
+|---|---|---|
+| 01 | Three accepted Day 2 files | `collection_combined.csv` |
+| 02 | Combined CSV and rulebook | `validation_schema.py` |
+| 03 | Combined CSV, saved rules and practice CSV | `practice_report.md` and `validation_report.md` |
 
-## Pandera essentials
-- Define your validation rules once; reuse them everywhere (`DataFrameSchema` with `Check`s).
-- Use `lazy=True` to gather all failures at once instead of failing fast.
-- Keep checks explainable: each rule should map to a real risk (e.g., rights list prevents unsafe publishing).
+Only take the two files under `day04_handoff/` into Day 4. Keep the intentionally failing practice report separately.
 
-## Common checks to start with
-- Required fields: ids, titles, rights.
-- Allowed lists: rights tokens, place names.
-- Ranges: dates within collection scope.
-- Types: integers where needed, strings for text.
-
-## Reporting
-- Save the failure cases table or markdown report for colleagues.
-- Pair the report with next steps (fix data vs adjust checks vs quarantine).
+The workspace is inside your home folder in Jupyter, or `/content/day03_work` in Colab. In Colab, download files before starting a fresh session. If rerunning with changed uploads, set `upload_again = True` in the workspace cell and select the required files together.

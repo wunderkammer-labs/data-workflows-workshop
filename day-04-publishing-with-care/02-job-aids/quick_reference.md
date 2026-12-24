@@ -1,17 +1,9 @@
-# Quick Reference
+# Day 04 Quick Reference
 
-## Publishing files and why
-- README: context, notes on what changed, safe reuse guidance.
-- Data dictionary: field meanings; prevents misinterpretation.
-- LICENSE: permissions and restrictions; reduces ambiguity.
-- CITATION.cff: how to cite and what version; honors contributors.
-- .zenodo.json: structured metadata for DOI landing page.
-- Validation/quality report: evidence of checks.
-
-## Practice vs live
-- Practice: bundle everything locally; no accounts needed.
-- Live: deposit in Zenodo, mint DOI, and record it in README and CITATION.cff.
-
-## Streamlit handoff
-- Purpose: give colleagues a simple view of data + quality status without code.
-- Keep minimal: filters, counts, and a quality status section.
+1. Work from the downloaded workshop folder. Verify the Day 3 CSV and its passing report and copy both into the package.
+2. Draft the root README, field dictionary and provenance notes.
+3. Add the root LICENSE and CITATION.cff. Explain the package license and item rights separately.
+4. Complete the deposit worksheet. Match title, creator, version, release date and license wherever they appear.
+5. For a sandbox deposit, reserve a DOI and put it in the README and citation. If you are working offline, leave it out.
+6. Build the ZIP, open it and verify the extracted CSV and report. Use the checklist to review the license and citation as well.
+7. With a sandbox draft, upload the final ZIP, preview it, then publish in the sandbox. Download the ZIP and compare it with the one you reviewed. For the offline route, keep the same ZIP and document the review.

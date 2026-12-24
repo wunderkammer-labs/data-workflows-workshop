@@ -1,15 +1,11 @@
-# Performance Task
+# Day 04 Performance Task
 
-## Scenario
-You need to publish a cleaned dataset so partners can cite and reuse it responsibly.
+A partner needs your cleaned catalogue with enough information to understand, cite and reuse it responsibly.
 
-## Your task
-1) Assemble the data package (data, README, data dictionary, notes on what changed, checks).
-2) Add LICENSE, CITATION.cff, and .zenodo.json with accurate metadata.
-3) Complete the publishing checklist and choose practice or live path.
-4) If live, deposit to Zenodo and record the DOI in README and CITATION.cff.
-5) (Optional) Run the Streamlit handoff and include a short written note describing what the handoff view shows and who it is for.
+1. Submit the complete ZIP. Extract it to verify that its CSV and passing report match.
+2. Explain what the package license covers and what the `Rights Reserved` value on `MF-0023` would mean for reuse of a real photograph.
+3. Complete the worksheet and publishing checklist. Check the title, creator, version, date and license against the package.
+4. Submit your sandbox record URL and show that its DOI is in the README and citation. Include the result of comparing the published ZIP with the one you reviewed. For the offline route, document the same preflight checks on your local archive and omit the DOI.
+5. Optionally, run the Streamlit handoff and give a brief example of how a colleague could use it.
 
-## Submission
-- Place your package zip (or folder), metadata files, and checklist in `05-deliverables/submissions/`.
-- If you minted a DOI, include the link. If not, note “practice path”.
+See [what to submit](../05-deliverables/README.md).

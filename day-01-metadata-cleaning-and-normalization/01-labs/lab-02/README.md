@@ -1,134 +1,196 @@
-# Lab 02: Clean, Make Values Consistent, and Export a Reproducible Recipe
+# Lab 02: Clean and Record
 
-The goal of this lab is to apply targeted fixes to rights, place, and creator fields, then export both the cleaned CSV and the OpenRefine operations file. The operations file is the most important artifact because it captures your exact steps for future reruns.
+Fix the problems you found, set aside what you cannot decide, and save a record of every step. Allow about 40 minutes.
 
-This takes about 30 minutes.
+**You need**
 
-**Inputs:**
-- `../lab-01/inputs/collection_export_raw.csv`
-- Optional: your saved OpenRefine project from Lab 01
+- Your OpenRefine project from Lab 01. If you skipped that lab, do its Steps 1 to 3 first.
+- The [Collection Rulebook](../../../shared_assets/RULEBOOK.md)
 
-**Outputs:**
-- Cleaned CSV saved to `outputs/collection_cleaned.csv`
-- Operations file saved to `deliverables/openrefine_operations.json`
-- Data dictionary and dataset README starter files in `deliverables/`
+**You will make**
 
-## Why These Fields, and Why Keep Changes Small
+| File | What it is |
+|---|---|
+| `collection_cleaned.csv` | 57 clean records, used on Day 2 |
+| `needs_review.csv` | 3 records with unclear rights |
+| `duplicate_notes.md` | Your notes on records that look alike |
+| `openrefine_operations.json` | Your cleaning recipe: the steps you took, saved so they can be repeated |
 
-**Rights:** High impact for reuse. Ambiguous rights statements block sharing. You will make values consistent with a short allowed list without inventing new statements.
+Save them in your workshop folder. If you downloaded the whole workshop, you can use this lab's `outputs/` folder.
 
-**Place:** Common search facet. Small differences break aggregation. You will standardize names (city/state) while keeping the original intent.
+An [answer key](../../../shared_assets/datasets/README.md#answer-key) is available. Try each step first.
 
-**Creator:** Attribution needs consistency. You will tidy spacing and apply a light Last, First pattern without pretending to do full authority control.
-
-The operations file matters because it lets anyone replay your exact steps on future exports. A CSV can be shared, but the operations file explains how you got there.
-
----
-
-## Step 1: Open Your Project
-
-Open your Day 01 project in OpenRefine. If you saved it from Lab 01, it should appear in your recent projects. If not, reimport the raw CSV from `../lab-01/inputs/collection_export_raw.csv`.
-
-You should see the same rows and facets from Lab 01. If the data looks different, reimport the raw CSV and recreate the three facets from Lab 01 to confirm the starting state matches your notes.
+**You can undo anything.** Open the **Undo / Redo** tab on the left and click the last step you want to keep.
 
 ---
 
-## Step 2: Apply the Provided Operations File
+## Step 1: Fix the spacing
 
-OpenRefine can replay a saved set of transformations. A sample operations file is provided in `deliverables/openrefine_operations.json`. Applying it shows you how reproducibility works in practice.
+Extra spaces are hard to see, but they make matching values look different.
 
-Go to the Undo/Redo tab (top left of the screen), click Apply, and paste the contents of `deliverables/openrefine_operations.json`. Click Perform Operations.
+For `rights`, then `place`, then `creator`:
 
-You should see changes happen immediately. Rights values collapse to three options. Place values normalize. Creator spacing cleans up.
+1. Click the arrow beside the column name.
+2. Choose **Edit cells**, **Common transforms**, **Trim leading and trailing whitespace**.
+3. Open the same menu and choose **Collapse consecutive whitespace**.
 
-> **Note:** One sample record says only `Cc-by`, with no version number. The recipe records it as `CC BY 4.0` so you can practice. With real data, check the source before you add a version to a rights statement.
+| Column | Trim changes | Collapse changes |
+|---|---|---|
+| rights | 4 cells | 4 cells |
+| place | 3 cells | 0 cells |
+| creator | 1 cell | 4 cells |
 
-If something goes wrong, check that you pasted the JSON correctly and that the column names in the file match your dataset. Look at the Undo/Redo tab for error messages and try again.
+Zero is a useful answer. It means that problem was not there.
 
----
+## Step 2: Group the rights values
 
-## Step 3: Verify Rights Cleanup
+**Clustering** suggests values that may mean the same thing. You decide whether they do.
 
-Add a text facet on the `rights` column if one is not already visible.
+1. Click the arrow beside `rights`. Choose **Edit cells**, then **Cluster and edit…**.
+2. Click **Cluster**. You should see three groups.
+3. For each group, tick **Merge?** and check **New cell value** against the rulebook. Type over it if it does not match exactly.
+4. Click **Merge selected & Close**.
 
-You should see only three values: `CC BY 4.0`, `Public Domain`, `Rights Reserved`. No other variants should remain.
+> **Check every suggestion.** OpenRefine offers the most common spelling, which is not always the right one. Here it suggests `cc by 4.0`. The rulebook says `CC BY 4.0`.
 
-If you still see variants, reapply the operations file. Check for trailing spaces by running a trim transform: click the rights column dropdown, select Edit cells, then Common transforms, then Trim leading and trailing whitespace.
+## Step 3: Fix the rights values that are left
 
----
+Clustering misses some matches. Fix those from the facet.
 
-## Step 4: Verify Place Cleanup
+1. In the `rights` facet, point to `All rights reserved` and click **edit**.
+2. Type `Rights Reserved` and click **Apply**.
+3. Change `CC BY-4.0`, `CC-BY 4.0` and `Creative Commons Attribution 4.0` to `CC BY 4.0`.
 
-Add a text facet on the `place` column.
+![Editing a value from the rights facet. A box beside the facet contains the text Rights Reserved, with Apply and Cancel buttons below it.](images/facet-edit.png)
 
-You should see standardized values like `New York City, NY` and `Albany, NY`. No variants like `NYC` or `New york City` should remain.
+**Leave `Cc-by`, `See curator` and `(blank)` alone.** Creative Commons licenses come in several versions, and `Cc-by` does not say which one applies. If you add a version, you are making a promise on someone else's behalf. These three records need an answer from the archive.
 
-If variants remain, look at the capitalization. You may need to reapply the place transforms or add a manual fix for a missed case. After fixing, re-export the recipe (Step 7) to capture your adjustment.
+Your facet should now show:
 
----
+| Value | Records |
+|---|---|
+| CC BY 4.0 | 20 |
+| Public Domain | 22 |
+| Rights Reserved | 15 |
+| Cc-by | 1 |
+| See curator | 1 |
+| (blank) | 1 |
 
-## Step 5: Spot-Check Creator Values
+## Step 4: Fix the places
 
-Look at 5 to 10 rows to confirm creator values have consistent spacing and a light Last, First format where that format already existed.
+1. Open **Cluster and edit…** for `place` and click **Cluster**. You should see five groups.
+2. Tick all five. Correct each **New cell value** to match the rulebook. Two different groups are both `New York City, NY`.
+3. Click **Merge selected & Close**.
 
-You should see values like `Doe, Jane` without double spaces. Avoid reordering names that were ambiguous in the original. Keep changes minimal. The sample recipe only fixes spacing, so names like `Jane Doe` and `Smith, A` stay as they were.
+![The cluster window for place. Five groups are ticked, and their new values are Albany, NY; Buffalo, NY; Rochester, NY; and New York City, NY twice.](images/cluster-place.png)
 
-If you see problems, undo the last step and simplify the creator transform. Small, conservative changes are better than aggressive cleanup that distorts meaning.
+4. In the `place` facet, edit the four values that are left: `Albany, New York`, `NYC`, `Rochester, New York` and `Rochestor, NY`.
 
----
+You should have four places: Albany 14, Buffalo 15, New York City 17 and Rochester 14.
 
-## Step 6: Export the Cleaned CSV
+> In this collection, `New York, NY` always means the city. In your own data, check first. It can also be a loose way to write the state.
 
-Go to the Export menu (top right), select Comma-separated value, and save the file as `outputs/collection_cleaned.csv`.
+## Step 5: Fix the creators
 
-You should see a downloaded CSV with normalized rights and places. Open it briefly to confirm headers are present and rows look correct.
+1. Cluster `creator`. You should see five groups.
+2. Merge all five in `Last, First` form. OpenRefine suggests `Edith Halloran`, so change that to `Halloran, Edith`.
+3. In the facet, change `Pell and Sons Studio` to `Pell & Sons Studio`.
+4. Point to `(blank)`, click **edit**, type `Not recorded` and click **Apply**.
 
-If rows are missing, check that no filters are active. Go back to OpenRefine, click "Remove All" on the facet panel to clear filters, then re-export.
+Leave `Marsh, T.`, `Moreau, C.` and `Osei, D.` alone. An initial might match a full name on the list, but the file does not prove it.
 
----
+You should have 17 choices, with 7 records marked `Not recorded`.
 
-## Step 7: Export Your Updated Operations File
+> `Not recorded` says what you know: the source has no name. `Unknown` or `Anonymous` would say something about the maker that nobody has checked.
 
-Go to the Undo/Redo tab, click Extract, and copy the JSON. Save it to `deliverables/openrefine_operations.json`, replacing the sample file with your own version.
+## Step 6: Look for possible duplicates
 
-This captures the exact steps you applied. Anyone can replay this file on a new export to get the same results.
+You will not delete or merge any records in this step.
 
-If the extracted JSON is empty, check the Undo/Redo tab for recorded steps. If nothing is there, your transforms may not have applied. Redo them and extract again.
+**Titles that match exactly**
 
----
+1. Click **Remove all** above the facets.
+2. Click the arrow beside `title`. Choose **Facet**, **Customized facets**, **Duplicates facet**.
+3. Click `true`. Two records appear, MF-0044 and MF-0045.
+4. Compare every column. What is different?
 
-## Step 8: Start the Documentation Files
+**Titles that nearly match**
 
-Open `deliverables/data_dictionary_template.md` and `deliverables/dataset_readme_template.md`. Fill them with your cleaned field definitions and notes about what changed.
+1. Click **Remove all**.
+2. Open **Cluster and edit…** for `title` and click **Cluster**. One group appears, `River Scene` and `River scene`.
+3. Click **Close** without merging. The rulebook says not to tidy titles.
+4. Find MF-0001 and MF-0002 in the table and compare them.
 
-Save your completed versions into `05-deliverables/` or keep them alongside your cleaned CSV.
+**Records that only look alike**
 
-Documentation alongside the data preserves meaning and helps others understand your decisions. Even brief notes are valuable.
+Now compare MF-0003 with MF-0004. They share a studio, year and place, and the titles differ by one letter. Are they the same item?
 
-If you edited heavily and want a clean start, copy fresh templates from `deliverables/`.
+In a file called `duplicate_notes.md`, write a line for each of the three pairs: the two ids, what you see, and what someone should check. Then compare your notes with the [answer key](../../../shared_assets/datasets/answer-key/duplicates.md).
+
+> **Why keep both?** Two prints of one photograph are two items. If you merge them and you are wrong, a record disappears and nobody downstream can tell. If you keep both with a note, someone can still decide later.
+
+## Step 7: Export two files
+
+OpenRefine exports only the rows you can see. You will use that to split the file.
+
+**First, the records that need review**
+
+1. Click **Remove all**, then add a text facet to `rights`.
+2. Click `See curator`. Point to `Cc-by` and click **include**. Do the same for `(blank)`.
+3. Check that you see **3 matching rows (60 total)**.
+4. Click **Export**, then **Comma-separated value**.
+5. Find the download, `collection-export-raw-csv.csv`. Rename it `needs_review.csv`.
+
+![The rights facet with Cc-by, See curator and blank selected. The table shows the three matching records: MF-0028, MF-0043 and MF-0049.](images/review-rows.png)
+
+**Then, the clean records**
+
+1. At the top of the `rights` facet, click **invert**.
+2. Check that you see **57 matching rows (60 total)**.
+3. Export again. Rename this download `collection_cleaned.csv`.
+
+Check that 57 + 3 = 60. In Lab 03 you will also check that every ID from the original export appears exactly once across the two files.
+
+## Step 8: Save your recipe
+
+1. Open the **Undo / Redo** tab and click **Extract…**. Every step should be ticked.
+2. Click **Export**. The download is called `history.json`.
+3. Rename it `openrefine_operations.json`, then close the window.
+
+![The Extract operation history window. Every cleaning step is listed and ticked on the left. The same steps appear as text on the right, with an Export button between them.](images/extract-history.png)
+
+The recipe repeats steps such as spacing fixes and merged values. It does not include your facets, your exports or your reasons, so keep your notes with it.
+
+**Try it (optional).** Create a new project from the messy file. Open **Undo / Redo**, click **Apply…**, choose your recipe and click **Next »**. Match the column names, then click **Run operations**. Your cleaning should happen again in a few seconds.
+
+You can also compare your recipe with [the one in the answer key](../../../shared_assets/datasets/answer-key/openrefine_operations.json). The steps may differ. The results should match.
+
+## Step 9: Start the documentation
+
+Copy these two templates and fill in what you know so far:
+
+- [Data dictionary](deliverables/data_dictionary_template.md): what each column means
+- [Dataset README](deliverables/dataset_readme_template.md): where the data came from and what you did to it
+
+Ten minutes is plenty today. You will finish them on Day 4.
 
 ---
 
 ## Checkpoint
 
-Before moving on, confirm:
+- [ ] `collection_cleaned.csv` has 57 records
+- [ ] `needs_review.csv` has MF-0028, MF-0043 and MF-0049
+- [ ] `duplicate_notes.md` covers three pairs
+- [ ] `openrefine_operations.json` holds your recipe
 
-- [ ] `outputs/collection_cleaned.csv` exists and has consistent values
-- [ ] `deliverables/openrefine_operations.json` contains your cleaning steps
-- [ ] You started notes on your normalization decisions
+Next: [Lab 03](../lab-03/README.md)
 
-If all three are checked, you are ready for Lab 03.
+## If something went wrong
 
----
-
-## If Something Went Wrong
-
-**Values did not change as expected:** Check whether you applied the transformation to the correct column or had a filter active. Use Undo to step back and try again.
-
-**Operations file will not apply:** Verify the JSON syntax. Check that column names in the file match your dataset exactly. Look for typos.
-
-**Exported CSV has fewer rows:** Clear all filters before exporting. Compare the row count in OpenRefine to the exported file.
-
-**Operations file is empty after extract:** Confirm you made changes. If the Undo/Redo list is empty, your transforms did not apply. Redo them manually.
-
-**Non-UTF-8 characters after export:** Export using UTF-8 encoding. Reopen the file in a UTF-8 aware editor to confirm special characters display correctly.
+| What you see | What to do |
+|---|---|
+| No groups appear | Click **Cluster**. OpenRefine waits for you to ask |
+| You merged the wrong values | Open **Undo / Redo** and click the last step you want to keep |
+| Your totals are different | Check the facet for a value you missed. Then check the spacing steps |
+| The export has too many or too few rows | Look at the row count above the table before you export |
+| You cannot finish in time | Use the supplied [cleaned file](../../../shared_assets/datasets/day-02-start/collection_cleaned.csv) for Lab 03 |

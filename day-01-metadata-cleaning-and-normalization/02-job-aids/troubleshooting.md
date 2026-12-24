@@ -1,31 +1,33 @@
 # Troubleshooting
 
-1) **Import looks garbled (strange characters like Ã© instead of é)**  
-   - Fix: Re-import and ensure the format is CSV. Select UTF-8 encoding. UTF-8 is a way of storing text that supports all languages and special characters. If the encoding is wrong, accented letters and symbols appear as gibberish.
+## OpenRefine
 
-2) **Headers appeared as a row (first row of data is column names)**  
-   - Fix: During import, check the box that says "Use first row as column headers" or similar.
+| What you see | What to do |
+|---|---|
+| The page does not open | Go to `http://127.0.0.1:3333` in your browser. If nothing loads, start OpenRefine again |
+| Accented letters look like `Ã©` | Create the project again. On the preview screen, set **Character encoding** to `UTF-8` |
+| Column names appear as the first record | Create the project again, with **Parse next 1 line(s) as column headers** ticked |
+| Fewer rows than you expect | A facet is filtering the table. Click **Remove all** |
+| A facet still lists a value you fixed | Look for extra spaces. Trim and collapse the column |
+| The cluster window is empty | Click **Cluster**. If it is still empty, there is nothing to suggest |
+| A cell changed that should not have | Open **Undo / Redo** and click the last step you want to keep |
+| A recipe does not apply | Check that the column names match your project's |
+| The recipe is missing an edit | Edits made to a single cell in the table are not saved in a recipe. Make the change from a facet instead |
 
-3) **Facet shows no values (left panel is empty)**  
-   - Fix: Clear any active filters first. Make sure you selected the right column. Switch the facet type to "Text facet" (not Timeline or Numeric).
+## Your files
 
-4) **Too many rights variants remain after cleaning**  
-   - Fix: Apply the OpenRefine operations file if you have one. Try trimming whitespace (Edit cells > Common transforms > Trim leading and trailing whitespace). Check case sensitivity by converting to lowercase first.
+| What you see | What to do |
+|---|---|
+| You cannot find an export | Look in your browser's downloads folder. OpenRefine names the file after the project |
+| Dates or ids change in a spreadsheet program | Check files in OpenRefine or a text editor. Opening and saving a CSV in a spreadsheet can change its values |
 
-5) **Place names still inconsistent**  
-   - Fix: Add a targeted text transform for the specific spelling. After fixing, re-export the operations file so your changes are saved.
+## Colab
 
-6) **Creators reordered incorrectly**  
-   - Fix: Use Undo (Edit > Undo or the Undo/Redo tab) to go back. Simplify to spacing fixes only. Avoid automatic reordering for names that might be ambiguous.
+| What you see | What to do |
+|---|---|
+| Your file has gone | Sessions end when they are idle. Run the upload cell again |
+| "Name is not defined" | A cell was skipped. Choose **Runtime**, then **Run all** |
 
-7) **Exported CSV has fewer rows than expected**  
-   - Fix: Make sure no filters are active (look at the top of the screen for any active facet filters). Click "Remove All" on the facet panel, then re-export.
+## Still stuck?
 
-8) **Operations file is empty after export**  
-   - Fix: Check the Undo/Redo tab on the left side. If no steps are recorded, your transforms were not saved. Redo the transforms and try the export again.
-
-9) **Colab upload fails**  
-   - Fix: Refresh the browser tab. Make sure the file is not too large (under 25MB for Colab). Try the upload cell again. In Colab, files need to be re-uploaded each time you restart the session.
-
-10) **Validation shows unexpected missing values**  
-    - Fix: Inspect the column in OpenRefine; confirm no cells were blanked during trimming; restore from the saved project if needed.
+Use the [supplied files](../../shared_assets/datasets/README.md) and carry on. You can come back to the step later.

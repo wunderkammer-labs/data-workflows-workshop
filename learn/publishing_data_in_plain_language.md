@@ -8,13 +8,13 @@ Think about packing a fragile item to mail to a friend. You add padding, include
 
 Now picture sharing a photo album link with a short description of what is inside and how to credit the people in the photos. The point is not to drown anyone in paperwork. It is to stop others from guessing about reuse, context, or how to cite you. In this workshop you will practice that mindset in Day 04 by bundling README, dictionary, license, citation, and validation notes before you even consider depositing to Zenodo.
 ## A concrete example (mini case study)
-Mini case study: A repository cleans a set of oral history metadata. They bundle the data, a README with rights and notes on what changed, a data dictionary, a validation report, and choose CC BY for the metadata. They deposit to Zenodo, mint a DOI, and record it in README and CITATION.cff. Partners can cite the exact version and understand reuse boundaries.
+Mini case study: A repository cleans a set of oral history metadata. They bundle the data, a README with rights and notes on what changed, a data dictionary, a validation report, and choose CC BY for the metadata. They reserve a DOI in their draft, record it in README and CITATION.cff, then upload and publish the package. Partners can cite the exact version and understand reuse boundaries.
 ## How this shows up in this workshop
 - Day 04 walks through packaging data, adding LICENSE and CITATION.cff, and preparing Zenodo metadata.
 - Practice path: you bundle everything locally to rehearse without depositing.
-- Live path: you can deposit to Zenodo and mint a DOI if you have an account.
+- Sandbox path: reserve a practice DOI and rehearse the deposit if you have a sandbox account.
 ## What “successful understanding” looks like
-- You can list the required publishing files (README, dictionary, license, citation, metadata, validation report).
+- You can list the required publishing files (README, dictionary, license, citation and validation report).
 - You can state reuse terms clearly and consistently.
 - You can record a DOI and version in README and CITATION.cff.
 - You can explain why publishing differs from sharing a file without context.
@@ -24,13 +24,13 @@ Mini case study: A repository cleans a set of oral history metadata. They bundle
 - Misconception: One license fits all. Correction: Different assets may need different terms; document them separately.
 - Misconception: Practice runs are wasted time. Correction: Dry runs reduce mistakes before a public release.
 ## Practical decision guide
-- If you need a citable release, then prepare README, dictionary, LICENSE, CITATION.cff, validation report, and `.zenodo.json` (a structured text metadata file Zenodo can read).
-- If you have no Zenodo account or are not ready, then run the practice path and keep the bundle in `05-deliverables/`.
+- If you need a citable release, then prepare README, dictionary, LICENSE, CITATION.cff, validation report, and provenance notes, then complete the deposit worksheet separately.
+- If you have no Zenodo account or are not ready, then review the package offline and submit the ZIP with your worksheet and checklist.
 - If sensitive data exists, then redact before bundling and state redactions and rights in README.
 - If multiple asset types exist, then document each license and keep sensitive items separate.
 - If you update data, then version the package, update CITATION.cff and README, and note changes.
 ## Troubleshooting and where people get stuck
-- Problem: Inconsistent license info. Fix: align LICENSE, README, CITATION.cff, and the `.zenodo.json` file.
+- Problem: Inconsistent license info. Fix: align LICENSE, README, CITATION.cff, and the deposit worksheet.
 - Problem: Missing change notes. Fix: add notes describing the source and cleaning steps.
 - Problem: DOI not recorded locally. Fix: add DOI to README and CITATION.cff and keep a copy in the package.
 - Problem: Unclear contents. Fix: list files and purposes in README and include validation status.

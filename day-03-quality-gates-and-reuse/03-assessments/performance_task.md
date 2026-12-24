@@ -1,14 +1,10 @@
-# Performance Task
+# Performance Task: Demonstrate a Rule Change
 
-## Scenario
-You need to ship a dataset to a downstream team. They trust your cleaning but want proof it meets agreed rules of trust.
+Use the three Day 3 inputs, the combined file and your saved rules. Allow about 25 minutes.
 
-## Your task
-1) Profile the dataset (shape, missingness, uniques) and note the top 6–10 risks.
-2) Create Pandera validation rules with checks for those risks and validate the dataset.
-3) Run validation on both the clean file and an intentionally flawed file; capture the failure cases.
-4) Produce a markdown report summarizing results and recommended next actions (fix data, adjust checks, quarantine).
+1. Explain the three checks you wrote in Lab 02 and why each helps a person reuse the data.
+2. Run the report on the practice file. Pick one flagged cell and explain what to do next.
+3. Temporarily tighten the year check to 2000 or earlier. Save the rules again and rerun Lab 03. Point to a row in the collection report that the new rule flags, and check that the Day 4 handoff is empty.
+4. Restore the rulebook's upper limit of 2020. Save and rerun again. Confirm a passing report and a matching 77-record handoff.
 
-## Submission
-- Place your validation rules file (`validation_schema.py`), validation report, and any notes in `05-deliverables/submissions/`.
-- Include the inputs and outputs you used for testing.
+Hand in your restored rule file, the practice report, the passing collection report, and a short note about the before-and-after results. Use the [rubric](rubric.md) to review your evidence.

@@ -1,108 +1,83 @@
-# Lab 01: Import and Inspect with Facets
+# Lab 01: Import and Inspect
 
-The goal of this lab is to spot inconsistencies before changing anything. You will import a messy export, facet key columns, and write down three cleaning targets. This takes about 15 minutes.
+Look before you change anything. You will open a messy list of records, see what is wrong with it, and choose what to fix. Allow about 15 minutes.
 
-**Inputs:** `inputs/collection_export_raw.csv`
+**You need**
 
-**Outputs:** Three written cleaning targets in your notes (save them in `05-deliverables/` if you want to keep them)
+- OpenRefine, installed and running. See [Toolbox Setup](../../../TOOLBOX_SETUP.md#openrefine).
+- The messy export: [collection_export_raw.csv](../../../shared_assets/datasets/day-01-start/collection_export_raw.csv). Download it to a new folder for your workshop files.
+- The [Collection Rulebook](../../../shared_assets/RULEBOOK.md), open in another tab.
 
-## Why Facets First
+**You will make**
 
-Facets show you how many distinct values live in a column. They make patterns and outliers obvious without editing data. Starting with facets prevents accidental over-editing and helps you focus on the highest-impact fixes.
+- Three written cleaning targets
 
-Think of facets like sorting a messy drawer: you see what you actually have before deciding what to combine or throw away.
-
----
-
-## Step 1: Create a New Project
-
-Open OpenRefine and create a new project from `inputs/collection_export_raw.csv`. When the import dialog asks about format, choose comma-separated. Make sure the first row is treated as headers.
-
-You should see a table preview with columns `id`, `title`, `creator`, `place`, `rights`, `description`, and `date`. Each column should have a meaningful header, not data values.
-
-If something looks wrong, go back and reimport. Check that you selected CSV (not TSV) and that the header row option is enabled.
-
-This is your first time using OpenRefine if you are new to the tool. Take a moment to look around the interface. The main area shows your data in rows and columns. The column headers have dropdown arrows that give you access to transforms and facets. The left side panel will show facets once you create them. The Undo/Redo tab at the top left tracks everything you do.
+The records come from the Mill Ferry Community Archive, a [fictional archive](../../../shared_assets/datasets/README.md) made for this workshop.
 
 ---
 
-## Step 2: Facet the Rights Column
+## Step 1: Create a project
 
-Click the dropdown arrow on the `rights` column header, then select Facet, then Text facet.
+1. In OpenRefine, choose **Create project**, then **This Computer**.
+2. Choose `collection_export_raw.csv` and click **Next »**.
+3. Check the preview. You should see seven columns: `id`, `title`, `creator`, `place`, `date`, `description` and `rights`.
+4. Leave the settings as they are. **Trim leading & trailing whitespace from strings** should be unticked, because you will fix spacing yourself in Lab 02.
+5. Click **Create project »** at the top right.
 
-A facet box appears on the left side of the screen. It shows every distinct value in the rights column and how many rows have each value.
+![OpenRefine's preview of the file. The seven column names are across the top. Below, CSV is selected, commas separate the columns, one line is used for column headers, and the trim option is unticked.](images/import-preview.png)
 
-You should see several variants like `CC BY-4.0`, `cc by 4.0`, `Public domain`, and others. The exact variants depend on your sample file, but you will probably see inconsistent capitalization and punctuation.
+You should see **60 rows** above the table. OpenRefine saves your project as you work. Your original file does not change.
 
-If the facet box is empty, check that you selected the `rights` column and that no filters are hiding rows. Close any other facets that might be active.
+## Step 2: List the rights values
 
-Rights statements often determine whether data can be shared, so catching these variants early matters a lot.
+A **facet** lists every different value in a column and counts how often each one appears.
 
----
+1. Click the arrow beside the `rights` column name.
+2. Choose **Facet**, then **Text facet**.
 
-## Step 3: Facet the Place Column
+A panel opens on the left with **16 choices**. The rulebook allows three. Scroll to the bottom of the list to find `(blank)`, which means one record has no rights value at all.
 
-Now add a text facet on the `place` column using the same method: click the dropdown arrow, select Facet, then Text facet.
+Some values are the same thing written differently, such as `PUBLIC DOMAIN` and `Public domain`. Others are a different kind of problem. Look for `See curator` and `Cc-by`. What would you need to know before changing them?
 
-You should see variants like `NYC`, `New york City`, `Albany, N.Y.`, or similar. Place names drive search and aggregation, so small differences break grouping later.
+## Step 3: List the places and creators
 
-If the facet looks wrong, clear any active filters first. Make sure the facet type is Text facet, not Timeline or another option.
+Add a text facet to `place`, then to `creator`, in the same way.
 
----
+- **Place** has 19 choices for only four cities. Look for `NYC`, `NY, New York` and `Rochestor, NY`.
+- **Creator** has 30 choices. Look for `Edith Halloran` and `Halloran, Edith`. Two records have no creator.
 
-## Step 4: Facet the Creator Column
+![OpenRefine with three facets on the left, for rights, place and creator, each listing many spellings with counts. The table of records is on the right.](images/three-facets.png)
 
-Add a text facet on the `creator` column.
+Now find `Marsh, T.`, `Marsh, Theodore` and `Marsh, Thomas`. Can you tell who `Marsh, T.` is? The file does not say, so you will leave that name alone.
 
-You should see values like `Jane  Doe` (with extra spaces), `Doe, Jane`, `Smith, A.`, or other formatting differences. Creator formatting affects attribution and deduplication.
+## Step 4: Write three cleaning targets
 
-If you do not see the facet, confirm the column name is correct and remove any filters hiding rows.
+Compare each facet with the rulebook. Write one target for each column. A good target says what the finished column will look like, and what you will not change. For example:
 
----
+> Place: every record uses one of the four agreed forms, such as `Albany, NY`.
 
-## Step 5: Identify Three Cleaning Targets
+Save your targets in your workshop folder. You will need them in Lab 02.
 
-Look at all three facets and decide which problems to fix. Write down three cleaning targets based on what you see.
+## Step 5: Save a copy of the project (optional)
 
-Good targets are specific and achievable. For example:
-- "Normalize rights to three allowed statements: CC BY 4.0, Public Domain, Rights Reserved"
-- "Standardize place names to City, State format"
-- "Fix double spaces in creator names"
-
-Writing targets keeps scope realistic in a 60-90 minute window and helps you avoid changing things that do not need to change.
-
-If you are not sure what to prioritize, focus on fields that block downstream work. Rights affect sharing. Places affect search. Creators affect attribution.
-
----
-
-## Step 6: Save a Backup (Optional)
-
-If you want to save the raw state before making any changes, export a backup. Go to the Project menu, then Export, then OpenRefine project archive. This saves a `.tar.gz` file you can reimport later.
-
-You should see the file download to your computer.
-
-If the download stalls, check browser download permissions or try a different browser.
+Click **Export** at the top right, then **OpenRefine project archive to file**. To open the copy later, use **Import project** on OpenRefine's first screen.
 
 ---
 
 ## Checkpoint
 
-Before moving on, confirm:
+- [ ] Your project has 60 rows and seven columns
+- [ ] You have facets for rights, place and creator
+- [ ] You have three written targets
+- [ ] You can name one value that needs a person's answer, not a spelling fix
 
-- [ ] OpenRefine is running and shows your imported data
-- [ ] You have facets visible for rights, place, and creator
-- [ ] You have written down three cleaning targets
+Next: [Lab 02](../lab-02/README.md)
 
-If all three are checked, you are ready for Lab 02.
+## If something went wrong
 
----
-
-## If Something Went Wrong
-
-**Import looks garbled:** Reimport and confirm you selected CSV format with UTF-8 encoding.
-
-**Headers appear as a data row:** During import, check the option to use the first row as column headers.
-
-**Facets show no values:** Clear any filters, confirm you selected the right column, and switch the facet type to Text facet.
-
-**Too many variants to read:** That is expected. Facets reveal the mess. You do not need to fix everything, just identify the highest-priority targets.
+| What you see | What to do |
+|---|---|
+| One wide column instead of seven | Start again, and choose **commas (CSV)** on the preview screen |
+| Column names appear as the first record | Start again, and tick **Parse next 1 line(s) as column headers** |
+| Fewer than 60 rows | Click **Remove all** above the facets |
+| Your counts are lower than the ones here | The trim option may have been ticked. You can carry on, but some spacing fixes in Lab 02 will change 0 cells |

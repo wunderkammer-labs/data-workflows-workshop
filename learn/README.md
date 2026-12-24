@@ -8,7 +8,7 @@ Think about the map you grab at the entrance to a park. You glance at it to orie
 
 Now picture a small pocket guide you keep in your backpack. When you see something new, you flip to the page that matches and get a quick description plus what to do next. That is how to use these explainers: pull the one you need for the task at hand and keep moving. The point is not to read every page in order. It is to make each day’s work steadier and to reduce guessing.
 ## A concrete example (mini case study)
-Mini case study: A library team wants to publish a cleaned CSV with rights notes. They read the DOI and licensing explainers, choose CC BY for metadata, prepare `.zenodo.json` (a structured text metadata file Zenodo can read), and add the DOI to CITATION.cff. The team avoids conflicting licenses and keeps the package citable.
+Mini case study: A library team wants to publish a cleaned CSV with rights notes. They read the DOI and licensing explainers, choose CC BY for metadata, complete the deposit worksheet, and add the reserved DOI to the README and CITATION.cff before building the upload. The team avoids conflicting licenses and keeps the package citable.
 ## How this shows up in this workshop
 You will refer to these explainers when making tool choices (lakes vs warehouses), adding validation (validation rules and checks), and publishing (DOIs, licensing, documentation).
 ## What “successful understanding” looks like

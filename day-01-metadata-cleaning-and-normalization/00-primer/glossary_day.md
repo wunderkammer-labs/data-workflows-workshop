@@ -1,9 +1,14 @@
 # Day 01 Glossary
 
-- **Facet**: a quick filter in OpenRefine that groups values so you can see patterns and outliers. Think of it like sorting a drawer to see what you have before deciding what to organize.
-- **Cluster**: an OpenRefine feature that suggests similar strings might mean the same thing (like "New York" and "new york"). You choose whether to merge them or not.
-- **Normalization**: making values consistent in format and spelling while keeping meaning intact. For example, changing "CC-BY-4.0", "cc by 4.0", and "CC BY 4.0" all to "CC BY 4.0".
-- **Controlled vocabulary**: a predefined list of approved terms. For example, a list of exactly three allowed rights statements. Using controlled vocabularies prevents endless variations.
-- **Identifier**: a stable label that uniquely points to a record or entity. Good identifiers do not change and are not reused.
-- **Operations file**: the exported recipe of every transformation you applied in OpenRefine. It is saved as a JSON file (a structured text format) that others can replay on their own data.
-- **Validation**: checks that confirm the cleaned data meets expectations (correct counts, allowed values, no missing required fields). Validation catches problems before they spread.
+- **Cluster:** a group of values that OpenRefine thinks may mean the same thing. You decide whether to merge them.
+- **Controlled vocabulary:** an agreed list of allowed values.
+- **CSV:** a plain text file that holds a table, with commas between the columns.
+- **Facet:** a list of every different value in a column, with a count for each. It also works as a filter.
+- **Identifier (id):** a label that belongs to one record and does not change.
+- **Metadata:** information that describes something, such as a photograph's title, maker and date.
+- **Normalization:** writing the same value the same way every time, without changing its meaning.
+- **Notebook:** a page that mixes notes with small blocks of code you can run.
+- **Operations file (recipe):** the cleaning steps saved from OpenRefine, so they can be repeated. It is a JSON file, a plain text format that programs can read.
+- **Provenance:** the history of your data, including where it came from and what changed.
+- **Validation:** checking that data follows the rules. It does not change the data, and it does not prove that the facts are true.
+- **Whitespace:** spaces and other blank characters. Extra ones are easy to miss.

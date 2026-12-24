@@ -1,228 +1,67 @@
-# Lab 02: Build a Minimal Flow (Inbox to Outbox with Routing)
+# Lab 02: Build a Flow and Route the Batches
 
-The goal of this lab is to build an explainable NiFi flow that ingests files, makes rights text consistent, routes questionable files to quarantine, and writes clean files to an outbox. This takes about 30 minutes.
+Build a flow that receives a CSV, standardizes one unambiguous rights spelling, and sends the whole file to an output or quarantine folder. Allow about 35 minutes. Use the [blueprint](deliverables/flow_blueprint.md) while you work, or follow the [guided walkthrough](../../walkthrough.md).
 
-**Inputs:** `../lab-01/inputs/intake_sample.csv` copied into this lab’s `inputs/` folder
+## 1. Build the flow
 
-**Outputs:**
-- Cleaned files in `outputs/`
-- Quarantined files in `quarantine/`
-- Blueprint and settings in `deliverables/`
+Drag a **Process Group** onto the main canvas and name it `Mill Ferry workshop`. Right-click the group and choose **Enter group**. Inside it, drag a processor from the toolbar and search for each type below. Double-click each processor to configure it. Leave unrelated settings at their defaults.
 
-## Before You Start
+| Processor | Settings |
+|---|---|
+| **GetFile** | Input Directory `/opt/nifi/inputs`, Keep Source File `false`, Recurse Subdirectories `false`, File Filter `[^.].*\.csv`, Minimum File Age `1 sec`, Polling Interval `1 sec` |
+| **ReplaceText** | Replacement Strategy **Regex Replace**, Evaluation Mode **Entire text**, Search Value as shown below, Replacement Value `CC BY 4.0` |
+| **RouteOnContent** | Match Requirement **content must contain match**. Add a dynamic property named `quarantine` and paste the second pattern below as its value |
+| **PutFile** for accepted files | Directory `/opt/nifi/outputs`, Conflict Resolution Strategy **fail** |
+| **PutFile** for flagged files | Directory `/opt/nifi/quarantine`, Conflict Resolution Strategy **fail** |
 
-This lab involves dragging processors onto a canvas and configuring them. Each processor does one job. You connect processors with lines to show how data flows.
+Use this Search Value in **ReplaceText**:
 
-Do not worry about making mistakes. NiFi lets you undo, delete, and reconfigure. The goal is to understand the pattern, not to build something perfect on the first try.
-
----
-
-## Step 1: Start NiFi
-
-If NiFi is not already running, open a terminal in the `lab-01/` folder and run:
-
-```
-docker compose up
+```text
+(?im)(?<=,)"?cc[- ]?by[- ]?4\.0"?(?=\r?$)
 ```
 
-Wait for the logs to show NiFi has started, then open `http://localhost:8080/nifi/` in your browser.
+Use this value for the **quarantine** property in **RouteOnContent**:
 
-You should see the NiFi canvas with a toolbar on the left.
+```text
+(?m)^(?!id,)(?!.*,"?(Public Domain|CC BY 4\.0|Rights Reserved)"?\s*$).+$
+```
 
-If NiFi does not start, run `docker compose down` first to clean up any old state, then try `docker compose up` again.
+These patterns are for the workshop files. They assume UTF-8, one record per line, a header beginning with `id,` and the rights value in the last field. Keep the default 1 MB buffers for these small files. ReplaceText standardizes explicit spellings of the 4.0 license in the final field. A bare `CC BY` still needs a decision. “Accepted” means this pattern found no disallowed rights token. For example, a header-only file has no data row to match, and a rights field with an unmatched opening quote can still match the accepted ending. Both can reach the output folder. [Day 3](../../../day-03-quality-gates-and-reuse/01-labs/lab-01/README.md) checks that the CSV parses, has the expected columns and contains data.
 
----
+## 2. Connect and start
 
-## Step 2: Add a GetFile Processor
+Hover over a processor, drag its connection handle to the next processor and select the relationship.
 
-Drag a processor from the toolbar (the first icon that looks like a box) onto the canvas. A dialog opens asking which processor type to add.
+| From | Relationship | To |
+|---|---|---|
+| GetFile | `success` | ReplaceText |
+| ReplaceText | `success` | RouteOnContent |
+| RouteOnContent | `unmatched` | PutFile for accepted files |
+| RouteOnContent | `quarantine` | PutFile for flagged files |
 
-Search for `GetFile` and select it. Click Add.
+On the **Relationships** tab, auto-terminate ReplaceText's `failure` and both PutFile processors' `success` and `failure`. This keeps the teaching flow short. Watch for processor warnings and confirm each output exists. A write failure in this exercise does not automatically go to quarantine.
 
-Double-click the GetFile processor to configure it:
-- Set **Input Directory** to `/opt/nifi/inputs`
-- Set **Keep Source File** to `false`
+Start the destination processors first and GetFile last, so each file has somewhere to go.
 
-Click Apply, then OK.
+## 3. Send three files through the flow
 
-The GetFile processor watches a folder and picks up any files that appear. Setting Keep Source File to false means it removes the file after picking it up, preventing duplicate processing.
+Before copying a file, record your run start time using the time shown in NiFi. If this is a rerun, [archive the old outputs first](#rerun-without-mixing-outputs).
 
-If the processor shows an error icon, check that you filled in the required fields. The Input Directory path `/opt/nifi/inputs` is where NiFi looks for files inside the container. The recipe file connects this path to the `inputs/` folder on your computer.
+In Finder or File Explorer, **copy**, rather than move, these three files into this lab's `inputs/` folder.
 
----
+1. Your `collection_cleaned.csv` from Day 1, or the [supplied 57-record copy](../../../shared_assets/datasets/day-02-start/collection_cleaned.csv)
+2. [partner_batch_a.csv](../../../shared_assets/datasets/day-02-start/partner_batch_a.csv), the first 10-record partner batch
+3. [partner_batch_b.csv](../../../shared_assets/datasets/day-02-start/partner_batch_b.csv), the second 10-record partner batch
 
-## Step 3: Add an UpdateAttribute Processor
+GetFile removes the inbox copy after ingesting it. The originals stay in their source folders. You should see the cleaned collection and batch A in `outputs/`. Batch B goes to `quarantine/` because MF-0074 has an unresolved rights value. Compare batch A's rights column before and after processing to see which spelling was normalized.
 
-Drag another processor onto the canvas and search for `UpdateAttribute`. Add it.
+For each filename, open **Data Provenance** from the global menu and filter by filename and the current run's time. Confirm a **SEND** event from PutFile with the expected destination. A file already on disk or a RECEIVE event alone does not show that the current run wrote it. Finish the trace and resubmission in [Lab 03](../lab-03/README.md).
 
-Double-click to configure. Click the plus sign to add a new property:
-- Property name: `rights.allowed`
-- Property value: `Public Domain,CC BY 4.0,Rights Reserved`
+## Rerun without mixing outputs
 
-Click Apply, then OK.
+1. Stop GetFile first. Let the downstream queues drain, then stop the group. If files are still queued, finish or document that run before archiving its outputs.
+2. Create a labeled folder outside the watched `inputs/` directory, such as `run-01/`. Move the CSVs from Lab 02's `outputs/` and `quarantine/` into separate subfolders in the archive. Save your provenance notes with them. Leave the inbox, output and quarantine directories in place.
+3. Check the inbox for leftover copies and move them out of the watched directory before restarting. Leave your source copies untouched. Restart the group, record a new start time, and copy the input files again.
+4. Confirm a new **SEND** event for each expected filename and destination. If PutFile reports a filename conflict, retrieve the original from its source folder, archive the conflicting output, and rerun the file. The failed FlowFile ends on the auto-terminated failure path, so restarting the processor alone will not replay it. [PutFile conflict behavior](https://nifi.apache.org/components/org.apache.nifi.processors.standard.PutFile/)
 
-This stores the allowed rights tokens as an attribute on each file. Downstream processors can use this to decide what is valid.
-
----
-
-## Step 4: Connect GetFile to UpdateAttribute
-
-Hover over the GetFile processor until you see an arrow icon. Click and drag to the UpdateAttribute processor.
-
-A dialog opens asking which relationship to connect. Select `success` and click Add.
-
-You should see a line connecting the two processors with a small queue icon in the middle.
-
-If you connected to the wrong processor, right-click the connection and delete it, then try again.
-
----
-
-## Step 5: Add a ReplaceText Processor
-
-Add another processor and search for `ReplaceText`. This processor cleans up text content.
-
-Configure it:
-- **Search Value:** `(?i)cc[- ]?by[- ]?4\.0`
-- **Replacement Value:** `CC BY 4.0`
-- **Evaluation Mode:** `Entire text`
-
-Click Apply, then OK.
-
-The search value is a regular expression (a pattern for matching text). The `(?i)` makes it case-insensitive. This catches variants like `cc by 4.0`, `CC-BY-4.0`, and normalizes them.
-
-If you see a validation error, check that you typed the backslash correctly (`\.0` not just `.0`).
-
----
-
-## Step 6: Connect UpdateAttribute to ReplaceText
-
-Connect UpdateAttribute to ReplaceText using the `success` relationship.
-
----
-
-## Step 7: Add a RouteOnContent Processor
-
-Add a `RouteOnContent` processor. This routes files based on what they contain.
-
-Configure it:
-- Click the plus sign to add a new property
-- Property name: `quarantine`
-- Property value: `(?m)^(?!id,)(?!.*,"?(Public Domain|CC BY 4\.0|Rights Reserved)"?\s*$).+$`
-- Set **Match Requirement** to `content must contain match` (it is in the same Properties list)
-
-Click Apply, then OK.
-
-This regex checks each row and looks for one that does not end in an allowed rights value. If it finds even one, the whole file goes to quarantine instead of the outbox.
-
-The pattern has two assumptions built in: the header row starts with `id,`, and `rights` is the last column. If your own CSV is laid out differently, adjust the pattern.
-
-If the processor shows invalid, check the regex for typos. The vertical bars (`|`) separate alternatives.
-
----
-
-## Step 8: Connect ReplaceText to RouteOnContent
-
-Connect ReplaceText to RouteOnContent using the `success` relationship.
-
----
-
-## Step 9: Add Two PutFile Processors
-
-Add two `PutFile` processors and position them to the right of RouteOnContent.
-
-Configure the first one:
-- **Directory:** `/opt/nifi/outputs`
-
-Configure the second one:
-- **Directory:** `/opt/nifi/quarantine`
-
-These are the destinations for clean and questionable files.
-
----
-
-## Step 10: Connect RouteOnContent to Both Destinations
-
-RouteOnContent has two outgoing relationships you care about:
-
-- **quarantine**: Files that matched the quarantine pattern (at least one row lacks a valid rights value)
-- **unmatched**: Files that did not match the quarantine pattern (every row has a valid rights value)
-
-Connect RouteOnContent to the outputs PutFile:
-- In the connection dialog, select the `unmatched` relationship. These are files with valid rights that passed the check.
-
-Connect RouteOnContent to the quarantine PutFile:
-- Select the `quarantine` relationship. These are files missing valid rights.
-
-You should now have a complete flow from GetFile through to two PutFile destinations. Files with valid rights go to outputs. Files without valid rights go to quarantine.
-
----
-
-## Step 11: Start the Flow and Test
-
-First, tell NiFi what to do when a step has nowhere else to send a file. Until you do, three processors show a yellow warning triangle and will not start.
-
-1. Double-click **ReplaceText** and open the **Relationships** tab. Next to `failure`, check **terminate**. Click Apply.
-2. Do the same for both **PutFile** processors, but check **terminate** for `success` and `failure`.
-
-Terminating a relationship means "the file's journey ends here." In a real workflow you would send failures somewhere visible instead.
-
-Now start the flow. Select all processors (Ctrl+A or Cmd+A), right-click, and select Start.
-
-Check that `intake_sample.csv` is in the `lab-02/inputs/` folder. If the file has valid rights content, it should move to `outputs/`. If the rights are invalid, it should move to `quarantine/`.
-
-Watch the queues between processors. You should see numbers briefly appear as files flow through.
-
-If files are not moving, check that all processors are started (green play icon). Look at the bulletin board (top right bell icon) for error messages.
-
----
-
-## Step 12: Export the Flow Definition
-
-Right-click on an empty area of the canvas and look for "Download flow definition" or check the top-right menu (the NiFi logo dropdown) for an export option.
-
-Save the file as `deliverables/flow_definition.json`.
-
-This captures your entire flow so others can import it and get the same setup.
-
-If you want to compare your work, `deliverables/flow_definition_example.json` is a finished version of this flow. To load it, drag a **Process Group** onto the canvas, click the upload icon beside the name box, and choose the file.
-
----
-
-## Step 13: Document Your Settings
-
-Open `deliverables/flow_blueprint.md`. It is a starter table with the settings from this lab. Change anything you did differently, and record the key processor settings you configured. Include:
-- GetFile input directory
-- Allowed rights tokens
-- ReplaceText regex
-- RouteOnContent routing rule
-
-This written documentation helps when the JSON file is not enough to explain why you made certain choices.
-
----
-
-## Checkpoint
-
-Before moving on, confirm:
-
-- [ ] All processors are running without errors
-- [ ] A test file moved from `inputs/` to `outputs/` or `quarantine/`
-- [ ] `deliverables/flow_definition.json` exists
-- [ ] `deliverables/flow_blueprint.md` has your settings documented
-
-If all four are checked, you are ready for Lab 03.
-
----
-
-## If Something Went Wrong
-
-**Processor shows invalid state:** If the warning mentions a relationship that "is not connected to any component and is not auto-terminated," go back to the start of Step 11. Otherwise, open the processor configuration and look for red text indicating which property is wrong. Fix it and apply again.
-
-**Files not moving:** Check that all processors are started (green play icon). Look for backpressure warnings on queues. Check the bulletin board (bell icon, top right) for error messages.
-
-**Files land in the wrong folder:** Verify the directory paths in PutFile match `/opt/nifi/outputs` and `/opt/nifi/quarantine`. These paths are where NiFi sees the folders inside its container. The recipe file connects these paths to the actual folders on your computer (`lab-02/outputs/` and `lab-02/quarantine/`).
-
-**Regex not matching:** Test your regex with a simple pattern first. Check for missing parentheses or vertical bars. The case-insensitive flag `(?i)` should be at the start.
-
-**Cannot export flow:** Try both the canvas right-click menu and the top-right NiFi logo dropdown. Different NiFi versions put the export option in different places.
-
-**No files in inputs folder:** Go back to Lab 01 Step 6. You need to copy `intake_sample.csv` from `lab-01/inputs/` into `lab-02/inputs/` before testing the flow.
+Next: [Lab 03](../lab-03/README.md).

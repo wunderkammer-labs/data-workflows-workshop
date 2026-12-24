@@ -12,78 +12,6 @@
     "remoteProcessGroups": [],
     "processors": [
       {
-        "identifier": "dfdc38ae-b8b1-30df-a800-d22095682ec6",
-        "instanceIdentifier": "a336ae4f-01a2-1000-4fa0-a059d54e3d59",
-        "name": "UpdateAttribute",
-        "comments": "",
-        "position": {
-          "x": 0.0,
-          "y": 200.0
-        },
-        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
-        "bundle": {
-          "group": "org.apache.nifi",
-          "artifact": "nifi-update-attribute-nar",
-          "version": "1.23.2"
-        },
-        "properties": {
-          "Delete Attributes Expression": null,
-          "Store State": "Do not store state",
-          "canonical-value-lookup-cache-size": "100",
-          "Stateful Variables Initial Value": null,
-          "rights.allowed": "Public Domain,CC BY 4.0,Rights Reserved"
-        },
-        "propertyDescriptors": {
-          "Delete Attributes Expression": {
-            "name": "Delete Attributes Expression",
-            "displayName": "Delete Attributes Expression",
-            "identifiesControllerService": false,
-            "sensitive": false
-          },
-          "Store State": {
-            "name": "Store State",
-            "displayName": "Store State",
-            "identifiesControllerService": false,
-            "sensitive": false
-          },
-          "canonical-value-lookup-cache-size": {
-            "name": "canonical-value-lookup-cache-size",
-            "displayName": "Cache Value Lookup Cache Size",
-            "identifiesControllerService": false,
-            "sensitive": false
-          },
-          "Stateful Variables Initial Value": {
-            "name": "Stateful Variables Initial Value",
-            "displayName": "Stateful Variables Initial Value",
-            "identifiesControllerService": false,
-            "sensitive": false
-          },
-          "rights.allowed": {
-            "name": "rights.allowed",
-            "displayName": "rights.allowed",
-            "identifiesControllerService": false,
-            "sensitive": false
-          }
-        },
-        "style": {},
-        "schedulingPeriod": "0 sec",
-        "schedulingStrategy": "TIMER_DRIVEN",
-        "executionNode": "ALL",
-        "penaltyDuration": "30 sec",
-        "yieldDuration": "1 sec",
-        "bulletinLevel": "WARN",
-        "runDurationMillis": 25,
-        "concurrentlySchedulableTaskCount": 1,
-        "autoTerminatedRelationships": [],
-        "scheduledState": "ENABLED",
-        "retryCount": 10,
-        "retriedRelationships": [],
-        "backoffMechanism": "PENALIZE_FLOWFILE",
-        "maxBackoffPeriod": "10 mins",
-        "componentType": "PROCESSOR",
-        "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
-      },
-      {
         "identifier": "6849067d-cc9b-3889-a01f-7d578cd32ca7",
         "instanceIdentifier": "a336adf4-01a2-1000-26bb-08b8b3de774d",
         "name": "GetFile",
@@ -100,16 +28,16 @@
         },
         "properties": {
           "Keep Source File": "false",
-          "Minimum File Age": "0 sec",
-          "Polling Interval": "0 sec",
+          "Minimum File Age": "1 sec",
+          "Polling Interval": "1 sec",
           "Input Directory": "/opt/nifi/inputs",
           "Maximum File Age": null,
           "Batch Size": "10",
           "Maximum File Size": null,
           "Minimum File Size": "0 B",
           "Ignore Hidden Files": "true",
-          "Recurse Subdirectories": "true",
-          "File Filter": "[^\\.].*",
+          "Recurse Subdirectories": "false",
+          "File Filter": "[^.].*\\.csv",
           "Path Filter": null
         },
         "propertyDescriptors": {
@@ -316,7 +244,7 @@
           "version": "1.23.2"
         },
         "properties": {
-          "Regular Expression": "(?i)cc[- ]?by[- ]?4\\.0",
+          "Regular Expression": "(?im)(?<=,)\"?cc[- ]?by[- ]?4\\.0\"?(?=\\r?$)",
           "Replacement Value": "CC BY 4.0",
           "Evaluation Mode": "Entire text",
           "Text to Prepend": null,
@@ -636,40 +564,6 @@
         "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
       },
       {
-        "identifier": "9c07f2b9-240d-323f-8806-7ff1a770b8d4",
-        "instanceIdentifier": "a336aeb8-01a2-1000-befd-f3ae501e09ab",
-        "source": {
-          "id": "dfdc38ae-b8b1-30df-a800-d22095682ec6",
-          "type": "PROCESSOR",
-          "groupId": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
-          "name": "UpdateAttribute",
-          "comments": "",
-          "instanceIdentifier": "a336ae4f-01a2-1000-4fa0-a059d54e3d59"
-        },
-        "destination": {
-          "id": "8a8d7e5a-2e10-342b-8d4c-93525016475c",
-          "type": "PROCESSOR",
-          "groupId": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
-          "name": "ReplaceText",
-          "comments": "",
-          "instanceIdentifier": "a336ae61-01a2-1000-5aab-d5ff4290e17e"
-        },
-        "labelIndex": 1,
-        "zIndex": 0,
-        "selectedRelationships": [
-          "success"
-        ],
-        "backPressureObjectThreshold": 10000,
-        "backPressureDataSizeThreshold": "1 GB",
-        "flowFileExpiration": "0 sec",
-        "prioritizers": [],
-        "bends": [],
-        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
-        "loadBalanceCompression": "DO_NOT_COMPRESS",
-        "componentType": "CONNECTION",
-        "groupIdentifier": "a02ee314-7497-3ac4-b2f3-0937792d1ae9"
-      },
-      {
         "identifier": "392882d3-2589-381f-9918-4539cd368e29",
         "instanceIdentifier": "a336ae9a-01a2-1000-7384-f47b79c3ec6b",
         "source": {
@@ -681,12 +575,12 @@
           "instanceIdentifier": "a336adf4-01a2-1000-26bb-08b8b3de774d"
         },
         "destination": {
-          "id": "dfdc38ae-b8b1-30df-a800-d22095682ec6",
+          "id": "8a8d7e5a-2e10-342b-8d4c-93525016475c",
           "type": "PROCESSOR",
           "groupId": "a02ee314-7497-3ac4-b2f3-0937792d1ae9",
-          "name": "UpdateAttribute",
+          "name": "ReplaceText",
           "comments": "",
-          "instanceIdentifier": "a336ae4f-01a2-1000-4fa0-a059d54e3d59"
+          "instanceIdentifier": "a336ae61-01a2-1000-5aab-d5ff4290e17e"
         },
         "labelIndex": 1,
         "zIndex": 0,

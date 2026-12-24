@@ -1,188 +1,122 @@
-# Lab 02: Licensing, Citation, and Zenodo Metadata
+# Lab 02: License, Cite, and Deposit the Dataset
 
-The goal of this lab is to prepare legal and descriptive files for publishing. You will choose a license, fill out citation details, and prepare Zenodo metadata. Optionally, you can deposit to Zenodo and mint a DOI.
+Finish the Mill Ferry practice package and rehearse a manual deposit in Zenodo Sandbox. If you cannot use an account, build and review the same package locally. Allow about 30 minutes once your files and any sandbox account are ready.
 
-This takes about 30 minutes.
+**Input:** the verified `../lab-01/outputs/dataset-package/` folder, inside the [workshop folder you downloaded for Lab 01](../lab-01/README.md#get-the-workshop-files)
 
-**Inputs:** `../lab-01/outputs/dataset-package/`
+**Outputs:** one final ZIP, a completed [deposit worksheet](deliverables/deposit_worksheet.md), and a [publishing checklist](deliverables/publishing_checklist.md)
 
-**Outputs:**
-- LICENSE file with clear reuse terms
-- CITATION.cff with citation details
-- .zenodo.json with repository metadata
-- Completed publishing checklist
+## Step 1: State what the license covers
 
-## Before You Start
+Open the CSV and find record `MF-0023`, *Strike Meeting at the Mill*. Its `Rights Reserved` value describes the fictional photograph. If it were a real item, the catalogue license would give you no permission to reproduce that photograph. Check the item's own rights and obtain permission where required.
 
-This lab deals with legal and administrative details. It may feel less hands-on than the earlier labs, but it matters a lot. Without clear licensing, others cannot legally reuse your data. Without citation details, they cannot give you credit. Without stable identifiers, links break over time.
+For the fictional exercise, document CC BY 4.0 as the practice license for the catalogue CSV and its accompanying original documentation. Copy the supplied `deliverables/LICENSE` into the package root. Add this scope statement to the package README:
 
-Take your time with this lab. The files you create will outlive the project.
+> The practice package applies CC BY 4.0 to the fictional catalogue CSV and its accompanying original documentation. The rights column describes the fictional items. The ZIP contains catalogue descriptions, with no photographs or other item files. See LICENSE for the license terms.
 
----
+For real data, verify who has authority to license each file and state precisely what is covered. Review personal information, cultural sensitivities and partner permissions before releasing any files.
 
-## Step 1: Choose and Confirm Your License
+## Step 2: Finish the dataset citation and worksheet
 
-The `deliverables/` folder in this lab contains template files you will customize. These files will eventually go into your dataset package or stay alongside it for reference.
-
-Open `deliverables/LICENSE` and review the contents. It holds the full official text of CC BY 4.0.
-
-A common choice for data is **CC BY 4.0** (Creative Commons Attribution 4.0). This allows others to share and adapt your data as long as they give credit.
-
-If your institution has specific requirements, follow those. If you are unsure, CC BY 4.0 is a safe default for non-sensitive data.
-
-You should see clear license text that matches your choice.
-
-Make sure the license you put in this file matches what you say in the README, CITATION.cff, and .zenodo.json. Inconsistency creates confusion.
-
----
-
-## Step 2: Update CITATION.cff
-
-Open `deliverables/CITATION.cff` and fill in the details.
-
-CITATION.cff is a YAML file (YAML is a text format for structured data, similar to JSON but more human-readable). It tells tools and people how to cite your work.
-
-Required fields:
-- `cff-version: 1.2.0` (keep this as-is)
-- `title:` Your dataset title
-- `message:` A short instruction like "If you use this dataset, please cite it as below."
-- `authors:` A list of contributors with name and optionally ORCID
-- `version:` Your version number (for example, 1.0.0)
-- `date-released:` The release date (YYYY-MM-DD format)
-- `license:` The license identifier (for example, CC-BY-4.0)
-
-Example:
+Copy `deliverables/CITATION.cff` into the package root or create it using the example below. Use the same dataset title and version as in your README. For this practice dataset, credit the Digital Heritage Innovation Lab where it appears as the dataset creator. Use your planned release date in the date field and replace any template placeholders.
 
 ```yaml
 cff-version: 1.2.0
-title: Curated Collection Export
-message: If you use this dataset, please cite it as below.
-authors:
-  - family-names: Smith
-    given-names: Jane
-version: 1.0.0
-date-released: 2025-12-22
+message: If you use this practice dataset, please cite it as below.
+type: dataset
+title: Mill Ferry Community Archive Catalogue (Practice Dataset)
+version: "1.0.0"
+date-released: "YYYY-MM-DD"
 license: CC-BY-4.0
+authors:
+  - name: Digital Heritage Innovation Lab
 ```
 
-Save the file. If you see YAML errors, check indentation (use spaces, not tabs) and make sure strings do not have unescaped special characters.
+Put the release date and citation credit in the README, too. Read the [Citation File Format schema guide](https://github.com/citation-file-format/citation-file-format/blob/1.2.0/schema-guide.md) if you need to check field names or date format.
 
----
+Complete a copy of the [deposit worksheet](deliverables/deposit_worksheet.md) outside the package. Use it to prepare the manual form and compare the title, creators, description, version, release date and license with the package. Describe the data as fictional workshop material. The form only needs entries relevant to this dataset. A `.zenodo.json` file is an optional feature for [archiving releases from a connected repository](https://help.zenodo.org/docs/vcs/describe-software/zenodo-json/).
 
-## Step 3: Fill Out .zenodo.json
+## Step 3: Prepare your publishing route
 
-Open `deliverables/.zenodo.json` and fill in the metadata.
+### Zenodo Sandbox
 
-This file tells Zenodo how to populate your deposit and DOI landing page. JSON (JavaScript Object Notation) is a structured text format. Each field has a name and a value.
+1. Sign in at [Zenodo Sandbox](https://sandbox.zenodo.org/). Confirm the address is `sandbox.zenodo.org`. Use only the fictional workshop material.
+2. Choose **+** in the header, then **New upload**. You can ignore **Select a community**. Enter the values from your worksheet:
+   - **Resource type:** choose **Dataset**.
+   - **Authors/Creators:** click **Add author** and enter the organization.
+   - **Licenses:** Creative Commons Attribution 4.0 International is already there. Check that it matches your package.
+   - **Version** and **Keywords and subjects:** these are further down, under **Recommended information**.
+3. Go to **Digital Object Identifier**, under **Basic information**. If **Yes, I already have one** is selected, change it to **No, I need one**. Then choose **Get a DOI now!**. Click **Save draft** and keep the draft open. A reserved DOI belongs to that draft. Check that it starts with `10.5072`, which marks a Sandbox DOI. Real Zenodo DOIs start with `10.5281`.
+4. Add the reserved DOI to the README on a line labelled **Sandbox DOI (practice)** and add a `doi:` field with the same bare value in `CITATION.cff`. Record it in the worksheet. Build the ZIP after these edits.
 
-Required fields:
-- `title`
-- `description`
-- `creators` (array of objects with `name` and optionally `orcid` and `affiliation`)
-- `license` (use a license identifier like "cc-by-4.0")
-- `upload_type` (for datasets, use "dataset")
-- `version`
+![The Digital Object Identifier question on the Zenodo form. Yes, I already have one is selected. No, I need one is the second choice.](images/doi-question.png)
 
-Example:
+The screenshots in this lab were taken on a phone. On a computer, the same fields may be arranged differently.
 
-```json
-{
-  "title": "Curated Collection Export",
-  "description": "A cleaned and validated set of collection records for reuse.",
-  "creators": [
-    {
-      "name": "Smith, Jane",
-      "affiliation": "Example Museum"
-    }
-  ],
-  "license": "cc-by-4.0",
-  "upload_type": "dataset",
-  "version": "1.0.0"
-}
+### Account-free option
+
+Review the completed worksheet against the package as if you were entering it in the form. Record **Offline** in the checklist. Leave out the README DOI line and the `doi:` field in `CITATION.cff`.
+
+## Step 4: Build and open the final ZIP
+
+Your package should contain these seven files:
+
+```text
+dataset-package/
+    README.md
+    LICENSE
+    CITATION.cff
+    data/collection_curated.csv
+    docs/data_dictionary.csv
+    docs/origins_and_changes.md
+    checks/validation_report.md
 ```
 
-Save the file. JSON is strict about syntax: no trailing commas, use double quotes, match brackets carefully. Use an online JSON validator if you are unsure.
+From inside `dataset-package/`, run:
 
----
+```sh
+python3 -m zipfile -c ../mill-ferry-collection.zip README.md LICENSE CITATION.cff data docs checks
+python3 -m zipfile -l ../mill-ferry-collection.zip
+```
 
-## Step 4: Walk Through the Publishing Checklist
+On Windows, use `python` if that is how you start Python. You can also use your file manager to ZIP the seven files with their subfolders. Open the ZIP and compare it with the list above. Extract it to a fresh folder and rerun the [Lab 01 pair check](../lab-01/README.md#step-5-verify-the-pair-inside-the-package) with `--package` pointing to that extracted folder. Open the README, license and citation from the extracted files and check them against your worksheet. Rebuild and inspect the ZIP whenever a package file changes.
 
-Open `deliverables/publishing_checklist.md`. It covers these items, plus a few checks to make before anything goes public:
+## Step 5: Review and finish
 
-- [ ] Data file is present in package
-- [ ] README explains the dataset
-- [ ] Data dictionary defines fields
-- [ ] Origins and changes are documented
-- [ ] Validation report is included
-- [ ] LICENSE file is present
-- [ ] CITATION.cff is complete
-- [ ] .zenodo.json is valid
-- [ ] Title, version, and license match across all files
+Follow the [publishing checklist](deliverables/publishing_checklist.md) using the extracted files. Keep the completed worksheet and checklist with your submission, outside the ZIP.
 
-Go through each item. If something is missing, go back and fix it.
+- **Zenodo Sandbox:** Upload the reviewed ZIP to your draft with **Upload files**. Under **Visibility**, keep the files **Public**. Click **Save draft**, then **Preview**, and check the file list, license, DOI and metadata. Confirm again that you are on `sandbox.zenodo.org`, then click **Publish**. If **Publish** is grayed out, look for a missing file or a required field, marked with a red asterisk. Once you upload the ZIP, do not rebuild it. If a package file has to change before you publish, rebuild the ZIP, review it again and replace the upload. After publishing, do the download check below.
+- **Account-free:** Keep the reviewed ZIP, worksheet and checklist locally. You have completed the lab when they pass the same package checks.
 
----
+![The Draft panel on the Zenodo form, with Save draft, Preview, Publish and Share buttons. Publish is grayed out. Below it, Visibility is set to Public.](images/draft-buttons.png)
 
-## Step 5: Bundle for Practice Path
+### Check the published download (Sandbox)
 
-If you are not depositing to Zenodo, create a zip of the `dataset-package/` folder plus LICENSE, CITATION.cff, and .zenodo.json.
+This check confirms that people will get the exact ZIP you reviewed. An older copy can have the right DOI and data and still be missing your last changes.
 
-Place the zip in `05-deliverables/`.
+1. Open the published record and download the ZIP. Keep the ZIP itself. Some browsers unzip downloads for you, so turn that off or use another browser if you only get a folder.
+2. In a terminal, go to the workshop folder. Run this command with the path to your download at the end:
 
-This is your practice package. It is complete and ready to share even without a DOI.
+```sh
+python3 scripts/compare_zips.py day-04-publishing-with-care/01-labs/lab-01/outputs/mill-ferry-collection.zip PATH-TO-DOWNLOADED-ZIP
+```
 
----
+3. You should see `Same: the download is exactly the ZIP you reviewed.`
+4. Check that the DOI in the README and citation matches the record. Save the record URL and the comparison result with your checklist.
 
-## Step 6: Deposit to Zenodo (Optional Live Path)
+**If it says Different**, read the list of differences.
 
-If you want to mint a DOI:
+- **You chose the wrong local file or an old download:** run the check again with the right files.
+- **You uploaded the wrong ZIP:** on the record, open **Edit files** and choose **Edit published files**. Replace the ZIP, publish again, and repeat this check. Zenodo allows this [within 30 days, and the DOI stays the same](https://help.zenodo.org/docs/deposit/manage-files/). The upload form warns that files cannot be changed after publishing, so treat this as a rescue and check carefully first. Bigger changes to a real dataset belong in a [new version](https://help.zenodo.org/docs/deposit/manage-versions/), which gets its own DOI.
 
-1. Go to https://zenodo.org/ and sign in
-2. Click "Upload" and start a new upload
-3. Upload your package files
-4. Fill in metadata from your `.zenodo.json` (copy values manually or use Zenodo's form)
-5. Select your license
-6. Click "Reserve DOI" to get a draft DOI, or "Publish" to make it live
+## Optional: Publish a real deposit
 
-You should see a DOI assigned to your deposit.
+Real publishing is outside the practice exercise. Proceed only when you have an authorized release, have confirmed the rights and privacy review, and have checked which files and metadata will be public. Anyone may be able to see public metadata even when files are restricted.
 
-If Zenodo rejects your upload, check that required fields are filled and file sizes are within limits.
-
----
-
-## Step 7: Record the DOI (If You Minted One)
-
-If you published to Zenodo and received a DOI:
-
-1. Add the DOI to `CITATION.cff` in a `doi:` field
-2. Add the DOI to your package README
-
-This ensures the DOI is visible inside the package, not just on Zenodo.
-
----
+Use a separate draft at [production Zenodo](https://zenodo.org/) and reserve a production DOI for the real deposit. Remove the sandbox identifiers from your publication copy. Add the production DOI, rebuild the ZIP and repeat the preflight review before publishing. Zenodo currently lets owners delete a record within 30 days and leaves a citation tombstone. Later deletion is limited to justified cases. See [Zenodo's record management guidance](https://help.zenodo.org/docs/deposit/manage-records/) and [file visibility guidance](https://help.zenodo.org/docs/deposit/manage-files/).
 
 ## Checkpoint
 
-Before moving on, confirm:
+You are done when the ZIP has all seven files, the extracted CSV and report pass the pair check, and the README, citation and worksheet agree. Your checklist should explain the difference between the package license and the rights on `MF-0023` and record either your sandbox URL and a **Same** result, or your offline review.
 
-- [ ] LICENSE file is present and matches your choice
-- [ ] CITATION.cff is complete with title, authors, version, date, and license
-- [ ] .zenodo.json is valid JSON with required fields
-- [ ] Title, version, and license are consistent across all files
-- [ ] (Optional) You have a DOI recorded if you deposited to Zenodo
-
-If all items are checked, you are ready for Lab 03 (optional) or you have completed Day 04.
-
----
-
-## If Something Went Wrong
-
-**License uncertainty:** Choose CC BY 4.0 for most non-sensitive data. Consult your institution if you have restrictions.
-
-**CITATION.cff errors:** YAML is sensitive to indentation. Use spaces, not tabs. Check that colons have a space after them. Compare against the example.
-
-**Invalid .zenodo.json:** Remove trailing commas. Use double quotes around strings. Validate with an online JSON checker.
-
-**Zenodo upload fails:** Check file size limits. Ensure all required fields are filled. Save as draft before publishing to catch errors.
-
-**Mismatch across files:** Open all four files (README, LICENSE, CITATION.cff, .zenodo.json) side by side and verify title, version, and license match exactly.
+Continue to the [optional Streamlit handoff](../lab-03/README.md) or finish with the [performance task](../../03-assessments/performance_task.md).

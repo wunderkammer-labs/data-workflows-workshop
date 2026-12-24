@@ -1,9 +1,8 @@
-# Rubric
+# Day 03 Rubric
 
-| Criterion | Emerging | Proficient | Strong |
-| --- | --- | --- | --- |
-| Checks selected | Few or misaligned with risks | 6–10 checks mapped to observed risks | Checks prioritized by impact with clear rationale |
-| Pandera rules | Errors or unclear rules | Rules run; checks readable | Rules are clean and clearly explain why each check exists |
-| Validation execution | Partial runs; no lazy collection | Validates clean and bad data; uses `lazy=True` | Captures full failure set and interprets meaning |
-| Reporting | Minimal output, not shared | Markdown report with counts and sample failures | Report plus next actions for colleagues, plain-language summary |
-| Reuse/readiness | No saved rules | Rules saved in deliverables | Rules saved, versioned, and documented for repeatable runs |
+| Criterion | Meets expectations |
+|---|---|
+| Written checks | Uses the rulebook for ID format, place and rights. Explains what each check catches. |
+| Evidence | Identifies one practice cell by row and column and gives a concrete next action. |
+| Rule reuse | The report reflects the stricter saved rule and withholds the failed collection. |
+| Handoff | The restored rules pass the 77-record collection. The saved CSV and report refer to the same file. |

@@ -10,7 +10,7 @@ Now picture shipping a fragile item with a note inside the box: how to handle it
 ## A concrete example (mini case study)
 Mini case study: A library releases a metadata-only CSV under CC BY 4.0 so others can use and remix it with credit. The same collection has images with donor restrictions, so those files are marked “Rights Reserved” and kept separate. The README lists both, preventing accidental misuse.
 ## How this shows up in this workshop
-- Day 04 asks you to pick a license, record it in README, LICENSE, CITATION.cff, and `.zenodo.json` (a structured text metadata file Zenodo can read).
+- Day 04 asks you to state the scope of the package license in the README and check that the LICENSE file, citation and deposit worksheet agree.
 - Rights tokens are normalized in Day 01–03 to keep publishing choices clear.
 - The publishing checklist reminds you to align license text and metadata.
 ## What “successful understanding” looks like
@@ -31,7 +31,7 @@ Mini case study: A library releases a metadata-only CSV under CC BY 4.0 so other
 ## Troubleshooting and where people get stuck
 - Problem: License text missing. Fix: include a LICENSE file and repeat the license in README and metadata.
 - Problem: Mixed assets with different terms. Fix: document each asset type’s license in README; separate folders by license when possible.
-- Problem: Inconsistent license across files. Fix: ensure LICENSE, CITATION.cff, the `.zenodo.json` file, and README match.
+- Problem: Inconsistent license across files. Fix: compare the LICENSE file, citation, deposit worksheet and README.
 - Problem: Downstream users ignore terms. Fix: place license notices in prominent files and in the data package docs.
 - Problem: Unsure about donor restrictions. Fix: pause publishing; clarify with rights holders; document decisions in your origin-and-changes notes.
 - Problem: Confusion between rights token and license. Fix: rights tokens describe reuse status; the license formalizes permissions. Keep both explicit.

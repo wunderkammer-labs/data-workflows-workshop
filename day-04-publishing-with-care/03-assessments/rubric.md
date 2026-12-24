@@ -1,10 +1,8 @@
-# Rubric
+# Day 04 Rubric
 
-| Criterion | Emerging | Proficient | Strong |
-| --- | --- | --- | --- |
-| Package completeness | Missing docs or checks | Data, README, dictionary, notes on what changed present | Package thorough, organized, clearly labeled |
-| Licensing & citation | License unclear; citation incomplete | LICENSE chosen; CITATION.cff filled | Clear license rationale; citation includes DOI/version when available |
-| Metadata quality | .zenodo.json incomplete | Required fields filled; valid .zenodo.json file | Metadata clear, keywords useful, aligned with README |
-| Checklist use | Checklist ignored | Checklist mostly complete | Checklist complete and matches the package files |
-| Practice/live path | Path unclear | Chosen path executed; deliverables saved | Path executed with clear notes; DOI recorded if live |
-| Colleague handoff | Not considered | Streamlit or equivalent noted | Streamlit app or plan demonstrates thoughtful handoff |
+| Criterion | Developing | Meets the goal |
+|---|---|---|
+| Complete handoff | One or more required files are missing, or the report belongs to a different CSV. | All seven files are present and the extracted CSV and report pass the pair check. |
+| Reuse and rights | The package scope is unclear or item rights are treated as catalogue rights. | The README specifies what the package license covers, and the learner explains what they would check before reusing the described item. |
+| Citation and metadata | Metadata differs across files or a placeholder remains. | The README, citation, worksheet and draft where used agree on all shared fields. |
+| Review evidence | The checklist omits archive review or the route is unclear. | The checklist records the completed preflight. Sandbox evidence includes the practice record, the matching embedded DOI, and a comparison showing that the published ZIP is the one reviewed. Offline evidence includes the reviewed ZIP with the DOI omitted. |

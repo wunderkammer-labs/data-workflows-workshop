@@ -1,37 +1,50 @@
-# Primer Concepts
+# Day 01 Primer
 
-## What today is about
-You will make messy metadata legible without losing meaning. The goal is to normalize values, document changes, and prepare for repeatable flows.
+Today is about making records consistent without changing what they mean.
 
-## Key concepts
-- Normalization: making values consistent in format and wording without changing their meaning. Think of sorting a box of cables: you group and label them so anyone can grab the right one without guessing.
-- Controlled vocabularies: agreed lists of terms for subjects, places, or rights. Picture a toolbox with labeled compartments so everyone reaches for the same label instead of inventing new ones.
-- Identifiers: stable labels that point to a record across systems. Imagine naming your home Wi-Fi network uniquely so every device knows exactly which one to join.
-- Provenance: the record of how data was sourced and changed. Keep it visible so others can trust the results.
+## Consistent values
 
-## Why meaning can be lost
-Meaning drifts when we over-normalize or merge near matches without context. Trimming spaces is safe; collapsing two different rights statements is not. Treat every change as reversible and documented.
+People may write the same city five ways: `NYC`, `New York City`, `New york City`, and so on. A person reads those as one place. A computer counts them as different places, so a search for one misses the others.
 
-## Why facet before changing values
-Facets surface the spread of values so you do not guess. They show whether a variant is common or an outlier and keep you from collapsing meaningful differences.
+Making values consistent means choosing one form and using it every time. Some people call this **normalization**.
 
-## Why OpenRefine fits today
-- Strengths: fast facets, clustering suggestions, undo/redo history, and an exportable operations file (a saved record of the steps) for reproducibility.
-- Limits: not an authority control system, not ideal for very large datasets. Use it for human-in-the-loop fixes before you move to repeatable steps.
-- Fit: quick wins in a 60–90 minute session with a clear history you can hand off.
+## Agreed lists
 
-## Links to learn pages
-- Data lakes, warehouses, lakehouses: see `learn/data_lakes_warehouses_lakehouses.md`.
-- Documentation that travels with data: see `learn/documentation_that_travels_with_data.md`.
-- Licensing and rights: see `learn/licensing_for_datasets_and_media.md`.
+An agreed list, or **controlled vocabulary**, says which values are allowed. The workshop's [rulebook](../../shared_assets/RULEBOOK.md) has one for places and one for rights. Without a list, two careful people will make two different choices.
 
-## What success looks like today
-- You identify high-impact fields (rights, place, creator) and normalize them without losing meaning.
-- You export an OpenRefine operations file and a cleaned CSV.
-- You capture notes for data dictionary and README updates.
+## Identifiers
 
-## Where people get stuck
-- Over-merging similar values: use facets and check context before merging.
-- Forgetting to record steps: export the OpenRefine operations file and write brief notes.
-- Losing rows on export: clear filters before exporting; verify row counts.
-- Misreading controlled vocabularies: keep the allowed list visible while cleaning.
+Each record has its own `id`, such as `MF-0001`. Titles and names can repeat or change. The id should not, so you can always find the same record again.
+
+## A record of what changed
+
+**Provenance** is the history of your data: where it came from, and what was done to it. Today you record it in two ways:
+
+- **A recipe** from OpenRefine, which lists the steps you took
+- **Notes** in your own words, which explain why
+
+You need both. A recipe can show that `Cc-by` was left alone. Only a note can say it was left because nobody knows the version.
+
+## Three kinds of problem
+
+| Kind | Example | What to do |
+|---|---|---|
+| Same value, written differently | `PUBLIC DOMAIN` and `Public domain` | Fix it |
+| Value missing from the source | A blank creator | Say so, with `Not recorded` |
+| Meaning is unclear | `See curator`, or `Marsh, T.` | Do not guess. Set it aside or leave it, and write a note |
+
+The third kind matters most. A wrong guess looks exactly like a correct value, so nobody will know to check it.
+
+## Why OpenRefine
+
+OpenRefine is free and runs on your own computer. It shows every value in a column, suggests groups, lets you undo any step, and saves your steps as a recipe.
+
+It cannot tell you which "T. Marsh" made a drawing, or what rights apply. Those answers come from people.
+
+## Read more
+
+- [Documentation that travels with data](../../learn/documentation_that_travels_with_data.md)
+- [Licensing for datasets and media](../../learn/licensing_for_datasets_and_media.md)
+- [Data lakes, warehouses and lakehouses](../../learn/data_lakes_warehouses_lakehouses.md)
+
+Next: [Lab 01](../01-labs/lab-01/README.md)

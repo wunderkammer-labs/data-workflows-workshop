@@ -1,10 +1,5 @@
-# Deliverables
+# Day 03 Deliverables
 
-Use this folder to store Day 03 outputs.
+Keep the combined input, saved rules, practice report and collection report in `day03_work/`. Use `day04_handoff/` within that folder for the passing collection and matching report. The practice file and report are evidence for this lab.
 
-- Pandera validation rules files (`validation_schema.py`) for repeatable runs.
-- Validation reports (markdown) showing pass/fail summaries and sample failures.
-- Notes tying each check to the risk it prevents.
-- Submissions for the performance task belong in `submissions/` alongside input/output samples.
-
-Keep filenames descriptive (e.g., `validation_report_2025-12-20.md`, `rules_v1.py`).
+If submitting the performance task with the full workshop folder, put copies in `submissions/`.

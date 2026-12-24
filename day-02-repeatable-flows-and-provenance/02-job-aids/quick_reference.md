@@ -1,21 +1,8 @@
-# Quick Reference
+# Day 02 Quick Reference
 
-## Three keep-it-simple moves
-- Keep processors explainable: if you cannot describe a box in one sentence, split it or remove it.
-- Facet the flow: use the run record and queues like facets. Look before changing settings.
-- Export deliverables: download the flow definition and record key properties alongside it.
-
-## Core processors used today
-- GetFile: watch a folder and ingest files.
-- UpdateAttribute: attach small bits of metadata for routing.
-- ReplaceText: light make-values-consistent step without code.
-- RouteOnContent: branch based on content checks.
-- PutFile: land outputs (clean and quarantine).
-
-## Quarantine habit
-- Always route uncertain files somewhere visible.
-- Document why a file was quarantined in the run record narrative.
-
-## Run record checkpoints
-- RECEIVE → ATTRIBUTES MODIFIED → CONTENT MODIFIED → ROUTE → WRITE.
-- Use the graph view when explaining the flow to colleagues.
+- **Start or stop:** Run `docker compose up -d` or `docker compose stop` from [Lab 01](../01-labs/lab-01/README.md).
+- **Open NiFi:** [https://localhost:8443/nifi/](https://localhost:8443/nifi/).
+- **Copy inputs:** Lab 02's `inputs/` maps to `/opt/nifi/inputs`. GetFile removes the copy when it ingests the file.
+- **Check routing:** `unmatched` goes to accepted outputs, and `quarantine` goes to the separate review folder.
+- **Trace:** Open **Data Provenance**, find the filename and follow its lineage to the chosen destination.
+- **Save:** Download the process group's flow definition. The named volume also keeps the local configuration between runs.

@@ -30,6 +30,8 @@ pages:
     group: Workshop resources
   - path: TOOLBOX_SETUP.md
     group: Workshop resources
+  - path: FACILITATOR_GUIDE.md
+    group: Workshop resources
   - folder: day-*
   - path: GLOSSARY.md
     group: Reference and sharing
@@ -45,7 +47,6 @@ attachments:
   - path: day-01-metadata-cleaning-and-normalization/01-labs/lab-03/notebooks/day01_validation.ipynb
     page: day-01-metadata-cleaning-and-normalization/01-labs/lab-03/README.md
     label: Metadata validation notebook
-    colab: true
   - path: day-01-metadata-cleaning-and-normalization/04-diagrams/day_diagram.mmd
     page: day-01-metadata-cleaning-and-normalization/README.md
     label: Day 1 workflow diagram
@@ -55,15 +56,12 @@ attachments:
   - path: day-03-quality-gates-and-reuse/01-labs/lab-01/notebooks/lab01_profile.ipynb
     page: day-03-quality-gates-and-reuse/01-labs/lab-01/README.md
     label: Data profiling notebook
-    colab: true
   - path: day-03-quality-gates-and-reuse/01-labs/lab-02/notebooks/lab02_pandera.ipynb
     page: day-03-quality-gates-and-reuse/01-labs/lab-02/README.md
     label: Pandera validation notebook
-    colab: true
   - path: day-03-quality-gates-and-reuse/01-labs/lab-03/notebooks/lab03_report.ipynb
     page: day-03-quality-gates-and-reuse/01-labs/lab-03/README.md
     label: Quality report notebook
-    colab: true
   - path: day-03-quality-gates-and-reuse/04-diagrams/day_diagram.mmd
     page: day-03-quality-gates-and-reuse/README.md
     label: Day 3 workflow diagram
