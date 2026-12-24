@@ -34,13 +34,22 @@ The page should open in your browser. If it does not, copy the address from the 
 
 ## Step 3: Explore the collection
 
-1. Find **Rows after filter**. It should say 77.
-2. Under **Rights**, choose `Rights Reserved`. The count should drop to 20.
+1. Find **Rows after filter** (A). It should say 77.
 
-   ![The Filters section with Rights Reserved chosen under Rights. Below it, Rows after filter says 20, above a table of matching records.](images/filtered-table.png)
+   ![The Day 4 Handoff Dashboard page, with a data preview, two filters and a table. A marks Rows after filter: 77.](images/app-page.png)
+
+2. Click the box under **Rights** (A) and choose `Rights Reserved` (B).
+
+   ![The Rights filter with its list open. A marks the box, and B marks Rights Reserved in the list.](images/rights-filter.png)
+
+   With the filter on (A), the count should drop to 20 (B).
+
+   ![The page with a filter on. A marks Rights Reserved chosen under Rights, and B marks Rows after filter: 20, above a table of matching records.](images/filtered-table.png)
 
 3. Add a place under **Place** and watch the table change.
-4. Scroll to **Data Quality Status**. It shows the report from your package, with **Result: Passed**.
+4. Scroll to **Data Quality Status**. It shows the report from your package, with **Result: Passed** (A).
+
+   ![The Data Quality Status section, showing the quality report for 77 records. A marks Result: Passed.](images/quality-status.png)
 
 ## Step 4: Stop the app
 

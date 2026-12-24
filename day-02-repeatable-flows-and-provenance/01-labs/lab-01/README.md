@@ -12,15 +12,21 @@ If you cannot run Docker, use the [guided walkthrough](../../walkthrough.md).
 
 ## Start and sign in
 
+In every screenshot, a red box and letter mark the item to look for. The steps use the same letters. The letters start again at A in each picture.
+
 1. Run `docker compose up -d`.
 2. Run `docker compose logs nifi`. When NiFi has started, find **Generated Username** and **Generated Password** in the log. If startup is still in progress, check again. Keep the credentials private and save them for later sessions. A container recreated with the same configuration volume may not print them again.
-3. Open [https://localhost:8443/nifi/](https://localhost:8443/nifi/) and sign in. For this workshop container only, a browser warning about its self-signed certificate is expected. Confirm the address is exactly the local URL above before continuing through the browser's advanced options.
+3. Open [https://localhost:8443/nifi/](https://localhost:8443/nifi/) and sign in. For this workshop container only, a browser warning about its self-signed certificate is expected. Confirm the address is exactly the local URL above. In Chrome, click **Advanced** (A), then **Proceed to localhost (unsafe)** (B). Other browsers word this differently.
 
-   ![The NiFi Log In page, with boxes for Username and Password and a Log in button.](images/sign-in.png)
+   ![Chrome's warning, Your connection is not private, with the advanced details open. A marks the Advanced button, which now reads Hide advanced, and B marks the link Proceed to localhost (unsafe).](images/browser-warning.png)
 
-4. Find the **processor tool** (1) in the toolbar, the empty **canvas** (2) and the **global menu** (3) in the upper right.
+   Enter the username (A) and password (B) from the log, then click **Log in** (C).
 
-   ![NiFi after signing in, with an empty canvas. Labels mark the processor tool, the first icon in the toolbar; the canvas, the large grid; and the global menu, the three lines at the top right.](images/canvas.png)
+   ![The NiFi Log In page. A marks the Username box, B marks the Password box, and C marks the Log in button.](images/sign-in.png)
+
+4. Find the **processor tool** (A) in the toolbar, the empty **canvas** (B) and the **global menu** (C) in the upper right.
+
+   ![NiFi after signing in, with an empty canvas. A marks the processor tool, the first icon in the toolbar. B marks the canvas, the large grid. C marks the global menu, the three lines at the top right.](images/canvas.png)
 
 The Compose file pins NiFi 2.13.0, publishes the HTTPS port only on loopback and stores the configuration in a named volume. The CSV inbox and destinations are separate folders under Lab 02. Keep the original examples under [shared assets](../../../shared_assets/datasets/README.md). You will copy them into the inbox in the next lab.
 

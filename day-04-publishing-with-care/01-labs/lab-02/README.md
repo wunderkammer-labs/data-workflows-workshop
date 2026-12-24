@@ -40,7 +40,7 @@ Complete a copy of the [deposit worksheet](deliverables/deposit_worksheet.md) ou
 
 ### Zenodo Sandbox
 
-1. Sign in at [Zenodo Sandbox](https://sandbox.zenodo.org/). Confirm the address is `sandbox.zenodo.org`. Use only the fictional workshop material.
+1. Go to [Zenodo Sandbox](https://sandbox.zenodo.org/). Confirm the address is `sandbox.zenodo.org` and that the page says it is the Sandbox. Then click **Log in**. Use only the fictional workshop material.
 2. Choose **+** in the header, then **New upload**. You can ignore **Select a community**. Enter the values from your worksheet:
    - **Resource type:** choose **Dataset**.
    - **Authors/Creators:** click **Add author** and enter the organization.
@@ -48,10 +48,6 @@ Complete a copy of the [deposit worksheet](deliverables/deposit_worksheet.md) ou
    - **Version** and **Keywords and subjects:** these are further down, under **Recommended information**.
 3. Go to **Digital Object Identifier**, under **Basic information**. If **Yes, I already have one** is selected, change it to **No, I need one**. Then choose **Get a DOI now!**. Click **Save draft** and keep the draft open. A reserved DOI belongs to that draft. Check that it starts with `10.5072`, which marks a Sandbox DOI. Real Zenodo DOIs start with `10.5281`.
 4. Add the reserved DOI to the README on a line labelled **Sandbox DOI (practice)** and add a `doi:` field with the same bare value in `CITATION.cff`. Record it in the worksheet. Build the ZIP after these edits.
-
-![The Digital Object Identifier question on the Zenodo form. Yes, I already have one is selected. No, I need one is the second choice.](images/doi-question.png)
-
-The screenshots in this lab were taken on a phone. On a computer, the same fields may be arranged differently.
 
 ### Account-free option
 
@@ -90,13 +86,14 @@ Follow the [publishing checklist](deliverables/publishing_checklist.md) using th
 - **Zenodo Sandbox:** Upload the reviewed ZIP to your draft with **Upload files**. Under **Visibility**, keep the files **Public**. Click **Save draft**, then **Preview**, and check the file list, license, DOI and metadata. Confirm again that you are on `sandbox.zenodo.org`, then click **Publish**. If **Publish** is grayed out, look for a missing file or a required field, marked with a red asterisk. Once you upload the ZIP, do not rebuild it. If a package file has to change before you publish, rebuild the ZIP, review it again and replace the upload. After publishing, do the download check below.
 - **Account-free:** Keep the reviewed ZIP, worksheet and checklist locally. You have completed the lab when they pass the same package checks.
 
-![The Draft panel on the Zenodo form, with Save draft, Preview, Publish and Share buttons. Publish is grayed out. Below it, Visibility is set to Public.](images/draft-buttons.png)
-
 ### Check the published download (Sandbox)
 
 This check confirms that people will get the exact ZIP you reviewed. An older copy can have the right DOI and data and still be missing your last changes.
 
-1. Open the published record and download the ZIP. Keep the ZIP itself. Some browsers unzip downloads for you, so turn that off or use another browser if you only get a folder.
+1. Open the published record and click **Download** (A). Keep the ZIP itself. Some browsers unzip downloads for you, so turn that off or use another browser if you only get a folder.
+
+   ![A published practice record in Zenodo Sandbox. A marks the Download button beside mill-ferry-collection.zip, and B marks the DOI in the Details panel, which starts with 10.5072.](images/published-record.png)
+
 2. In a terminal, go to the workshop folder. Run this command with the path to your download at the end:
 
 ```sh
@@ -106,7 +103,7 @@ python3 scripts/compare_zips.py day-04-publishing-with-care/01-labs/lab-01/outpu
    Without Python, run Check 2 and then Check 3 in the [checks notebook](../lab-01/README.md#if-you-cannot-install-python).
 
 3. You should see `Same: the download is exactly the ZIP you reviewed.`
-4. Check that the DOI in the README and citation matches the record. Save the record URL and the comparison result with your checklist.
+4. Check that the DOI in the README and citation matches the record (B in the picture above). Save the record URL and the comparison result with your checklist.
 
 **If it says Different**, read the list of differences.
 

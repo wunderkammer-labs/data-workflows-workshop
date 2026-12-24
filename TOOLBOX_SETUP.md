@@ -86,7 +86,9 @@ Days 1 and 3 use **notebooks**: pages that mix notes with small blocks of code, 
 3. Run `python3 -m venv venv`. This makes a **virtual environment**, a separate space for this workshop's tools, so they do not affect anything else on your computer.
 4. Turn it on. On macOS or Linux, run `source venv/bin/activate`. On Windows, run `venv\Scripts\activate`. You should see `(venv)` at the start of the line. Do this each time you open a new terminal.
 5. Install the tools: `python -m pip install notebook 'pandera[pandas]==0.37.1'`. On Windows, use double quotes instead of single quotes.
-6. Start Jupyter with `python -m notebook`. It opens in your browser. Find the notebook in the lab's folder.
+6. Start Jupyter with `python -m notebook`. It opens in your browser. Find the notebook in the lab's folder. To run a cell, click it (A), then click the run button (B).
+
+   ![A workshop notebook open in Jupyter. A marks the selected cell, and B marks the run button, a small triangle in the toolbar.](images/jupyter-run.png)
 
 If you cannot install Python, use Colab for Days 1 and 3, and the [checks notebook](day-04-publishing-with-care/01-labs/lab-01/README.md#if-you-cannot-install-python) for Day 4.
 

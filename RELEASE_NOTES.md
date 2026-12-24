@@ -15,7 +15,6 @@
 - Updated for NiFi 2.13.0, with sign-in and a saved workspace.
 - Learners hold back a questionable batch, correct it using the partner's reply, and send it through again.
 - New walkthrough for people who cannot use Docker.
-- Screenshots for building the flow and tracing a file.
 
 **Day 3**
 - Learners write three rules, save them, and use the same rules for both reports.
@@ -28,7 +27,8 @@
 - Clearer teaching on the difference between a dataset's license and an item's rights.
 
 **Support**
-- New facilitator guide, updated setup steps, OpenRefine and NiFi screenshots, and answers to every knowledge check.
+- New facilitator guide, updated setup steps, and answers to every knowledge check.
+- Desktop screenshots beside the steps in the labs, all marked the same way: a red box and a letter that matches the instructions.
 - Rewritten background reading, glossary, and security and data handling pages.
 - Text and data now use CC BY 4.0. Code stays under the MIT License.
 - Python 3.11 or newer is now required for work outside Colab.

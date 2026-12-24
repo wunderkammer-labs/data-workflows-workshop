@@ -23,14 +23,26 @@ Choose one route:
 - **Colab:** Click **Open in Colab** above and sign in with a Google account. Run the workspace cell and select all three CSVs together when prompted.
 - **Jupyter:** Download [lab01_profile.ipynb](notebooks/lab01_profile.ipynb) and open it locally with pandas installed. Put all three files in `day03_work` inside your home folder. The workspace cell prints the path.
 
-Run the cells in order. The combine step should report **77 records, 7 columns**. If it names a missing or invalid file, fix that input before carrying on. A duplicate-ID error identifies the earlier file and line as well as the current file.
+Run the cells in order. The combine step should report **77 records, 7 columns** (A). If it names a missing or invalid file, fix that input before carrying on. A duplicate-ID error identifies the earlier file and line as well as the current file.
+
+![The result of the combine step, a table of the first five records. A marks 77 records, 7 columns, printed above it.](images/combined-records.png)
+
+The pictures show Jupyter. Colab looks a little different, but the results should match.
 
 ## 3. Profile the records
 
-1. Check the counts of blank fields. The [rulebook](../../../shared_assets/RULEBOOK.md) permits a blank description.
-2. Compare the observed places and rights values with the rulebook.
+1. Check the size of the table (A) and the counts of blank fields below it. The [rulebook](../../../shared_assets/RULEBOOK.md) permits a blank description.
+
+   ![The blank counts for each column: 3 in description and 0 in every other column. A marks the size of the table, 77 rows and 7 columns.](images/blank-counts.png)
+
+2. Compare the observed places and rights values (A) with the rulebook.
+
+   ![A marks two lists. The first has the rights values CC BY 4.0, Public Domain and Rights Reserved. The second has the places Albany, Buffalo, New York City and Rochester, each followed by NY.](images/observed-values.png)
+
 3. Write three candidate quality checks, such as the expected ID shape, the agreed places, or the valid year range.
-4. Save `collection_combined.csv` by running the final cell. In Colab, download the saved CSV before ending the session.
+4. Save `collection_combined.csv` (A) by running the final cell. In Colab, download the saved CSV before ending the session.
+
+   ![The final cell and its result. A marks the name of the saved file, collection_combined.csv.](images/combined-saved.png)
 
 A new profiling attempt moves the previous combined CSV, rules and handoff into `day03_work/archive/`. Finish a successful combine and save before proceeding.
 

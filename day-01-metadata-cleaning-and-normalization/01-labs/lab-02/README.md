@@ -22,6 +22,8 @@ An [answer key](../../../shared_assets/datasets/README.md#answer-key) is availab
 
 **You can undo anything.** Open the **Undo / Redo** tab on the left and click the last step you want to keep.
 
+In every screenshot, a red box and letter mark the item to look for. The steps use the same letters. The letters start again at A in each picture.
+
 ---
 
 ## Step 1: Fix the spacing
@@ -31,8 +33,10 @@ Extra spaces are hard to see, but they make matching values look different.
 For `rights`, then `place`, then `creator`:
 
 1. Click the arrow beside the column name.
-2. Choose **Edit cells**, **Common transforms**, **Trim leading and trailing whitespace**.
-3. Open the same menu and choose **Collapse consecutive whitespace**.
+2. Choose **Edit cells** (A), **Common transforms** (B), **Trim leading and trailing whitespace** (C).
+3. Open the same menu and choose **Collapse consecutive whitespace** (D).
+
+   ![The rights column menu opened three levels deep. A marks Edit cells, B marks Common transforms, C marks Trim leading and trailing whitespace, and D marks Collapse consecutive whitespace.](images/trim-menu.png)
 
 | Column | Trim changes | Collapse changes |
 |---|---|---|
@@ -46,24 +50,31 @@ Zero is a useful answer. It means that problem was not there.
 
 **Clustering** suggests values that may mean the same thing. You decide whether they do.
 
-1. Click the arrow beside `rights`. Choose **Edit cells**, then **Cluster and edit…**.
-2. Click **Cluster**. You should see three groups.
-3. For each group, tick **Merge?** and check **New cell value** against the rulebook. Type over it if it does not match exactly.
-4. Click **Merge selected & Close**.
+1. Click the arrow beside `rights`. Choose **Edit cells** (A), then **Cluster and edit…** (B).
+
+   ![The rights column menu. A marks Edit cells, and B marks Cluster and edit in the menu that opens beside it.](images/cluster-menu.png)
+
+2. Click **Cluster** (A). You should see three groups.
+
+   ![The cluster window before any groups appear. A marks the Cluster button in the middle.](images/cluster-start.png)
+
+3. For each group, tick the box under **Merge?** (A) and check **New cell value** (B) against the rulebook. Type over it if it does not match exactly.
+4. Click **Merge selected & Close** (C).
+
+   ![The cluster window for rights, with three groups and nothing ticked yet. A marks the Merge box for the last group, B marks its suggested value, cc by 4.0 in lowercase, and C marks Merge selected and Close.](images/cluster-rights.png)
 
 > **Check every suggestion.** OpenRefine offers the most common spelling, which is not always the right one. Here it suggests `cc by 4.0`. The rulebook says `CC BY 4.0`.
-
-![The cluster window for rights, before any changes. There are three groups. The new cell value for the last one is cc by 4.0, in lowercase, and needs correcting.](images/cluster-rights.png)
 
 ## Step 3: Fix the rights values that are left
 
 Clustering misses some matches. Fix those from the facet.
 
-1. In the `rights` facet, point to `All rights reserved` and click **edit**.
-2. Type `Rights Reserved` and click **Apply**.
-3. Change `CC BY-4.0`, `CC-BY 4.0` and `Creative Commons Attribution 4.0` to `CC BY 4.0`.
+1. In the `rights` facet, point to `All rights reserved` (A) and click **edit**.
+2. Type `Rights Reserved` (B) and click **Apply** (C).
 
-![Editing a value from the rights facet. A box beside the facet contains the text Rights Reserved, with Apply and Cancel buttons below it.](images/facet-edit.png)
+   ![Editing a value from the rights facet. A marks All rights reserved in the facet, B marks the box with Rights Reserved typed in, and C marks Apply.](images/facet-edit.png)
+
+3. Change `CC BY-4.0`, `CC-BY 4.0` and `Creative Commons Attribution 4.0` to `CC BY 4.0`.
 
 **Leave `Cc-by`, `See curator` and `(blank)` alone.** Creative Commons licenses come in several versions, and `Cc-by` does not say which one applies. If you add a version, you are making a promise on someone else's behalf. These three records need an answer from the archive.
 
@@ -81,10 +92,10 @@ Your facet should now show:
 ## Step 4: Fix the places
 
 1. Open **Cluster and edit…** for `place` and click **Cluster**. You should see five groups.
-2. Tick all five. Correct each **New cell value** to match the rulebook. Two different groups are both `New York City, NY`.
-3. Click **Merge selected & Close**.
+2. Click **Select all** (A) to tick all five. Correct each **New cell value** to match the rulebook. Two different groups are both `New York City, NY` (B).
+3. Click **Merge selected & Close** (C).
 
-![The cluster window for place. Five groups are ticked, and their new values are Albany, NY; Buffalo, NY; Rochester, NY; and New York City, NY twice.](images/cluster-place.png)
+   ![The cluster window for place, with five groups ticked and corrected. A marks Select all, B marks the two groups that both become New York City, NY, and C marks Merge selected and Close.](images/cluster-place.png)
 
 4. In the `place` facet, edit the four values that are left: `Albany, New York`, `NYC`, `Rochester, New York` and `Rochestor, NY`.
 
@@ -95,9 +106,14 @@ You should have four places: Albany 14, Buffalo 15, New York City 17 and Rochest
 ## Step 5: Fix the creators
 
 1. Cluster `creator`. You should see five groups.
-2. Merge all five in `Last, First` form. OpenRefine suggests `Edith Halloran`, so change that to `Halloran, Edith`.
+2. OpenRefine suggests `Edith Halloran` (A). Change that to `Halloran, Edith`, so all five are in `Last, First` form. Then click **Select all** (B) and **Merge selected & Close** (C).
+
+   ![The cluster window for creator, with five groups. A marks the suggested value Edith Halloran, which needs changing. B marks Select all and C marks Merge selected and Close.](images/cluster-creator.png)
+
 3. In the facet, change `Pell and Sons Studio` to `Pell & Sons Studio`.
-4. Point to `(blank)`, click **edit**, type `Not recorded` and click **Apply**.
+4. Point to `(blank)` (A), click **edit**, type `Not recorded` (B) and click **Apply** (C).
+
+   ![Editing the blank value from the creator facet. A marks blank at the bottom of the facet, B marks the box with Not recorded typed in, and C marks Apply.](images/creator-blank.png)
 
 Leave `Marsh, T.`, `Moreau, C.` and `Osei, D.` alone. An initial might match a full name on the list, but the file does not prove it.
 
@@ -112,15 +128,24 @@ You will not delete or merge any records in this step.
 **Titles that match exactly**
 
 1. Click **Remove all** above the facets.
-2. Click the arrow beside `title`. Choose **Facet**, **Customized facets**, **Duplicates facet**.
-3. Click `true`. Two records appear, MF-0044 and MF-0045.
+2. Click the arrow beside `title` (A). Choose **Facet** (B), **Customized facets** (C), **Duplicates facet** (D).
+
+   ![The title column menu. A marks the arrow beside title, B marks Facet, C marks Customized facets, and D marks Duplicates facet.](images/duplicates-menu.png)
+
+3. Click `true` (A). Two records appear, MF-0044 and MF-0045 (B).
+
+   ![The duplicates facet for title. A marks true, which is selected, and B marks the two matching rows, MF-0044 and MF-0045, both titled Depot, North Wall.](images/duplicates.png)
+
 4. Compare every column. What is different?
 
 **Titles that nearly match**
 
 1. Click **Remove all**.
-2. Open **Cluster and edit…** for `title` and click **Cluster**. One group appears, `River Scene` and `River scene`.
-3. Click **Close** without merging. The rulebook says not to tidy titles.
+2. Open **Cluster and edit…** for `title` and click **Cluster**. One group appears, `River Scene` and `River scene` (A).
+3. Click **Close** (B) without merging. The rulebook says not to tidy titles.
+
+   ![The cluster window for title, with one group and nothing ticked. A marks River Scene and River scene, and B marks the Close button at the bottom right.](images/cluster-title.png)
+
 4. Find MF-0001 and MF-0002 in the table and compare them.
 
 **Records that only look alike**
@@ -138,32 +163,48 @@ OpenRefine exports only the rows you can see. You will use that to split the fil
 **First, the records that need review**
 
 1. Click **Remove all**, then add a text facet to `rights`.
-2. Click `See curator`. Point to `Cc-by` and click **include**. Do the same for `(blank)`.
-3. Check that you see **3 matching rows (60 total)**.
-4. Click **Export**, then **Comma-separated value**.
-5. Find the download, `collection-export-raw-csv.csv`. Rename it `needs_review.csv`.
+2. Click `See curator` (A). Point to `Cc-by` and click **include**. Do the same for `(blank)` (B).
 
-![The rights facet with Cc-by, See curator and blank selected. The table shows the three matching records: MF-0028, MF-0043 and MF-0049.](images/review-rows.png)
+   ![The rights facet with two values chosen. A marks See curator, and B marks the include link that appears beside blank when you point to it.](images/include-values.png)
+
+3. Check that you see **3 matching rows (60 total)** (A). The three records (B) are MF-0028, MF-0043 and MF-0049.
+
+   ![The rights facet with Cc-by, See curator and blank selected. A marks the count, 3 matching rows out of 60, and B marks the three records.](images/review-rows.png)
+
+4. Click **Export** (A), then **Comma-separated value** (B).
+
+   ![The Export menu. A marks the Export button and B marks Comma-separated value.](images/export-csv.png)
+
+5. Find the download, `collection-export-raw-csv.csv`. Rename it `needs_review.csv`.
 
 **Then, the clean records**
 
-1. At the top of the `rights` facet, click **invert**.
-2. Check that you see **57 matching rows (60 total)**.
+1. At the top of the `rights` facet, click **invert** (A).
+2. Check that you see **57 matching rows (60 total)** (B).
+
+   ![The rights facet after inverting the selection. A marks the invert link at the top of the facet, and B marks the count, 57 matching rows out of 60.](images/clean-rows.png)
+
 3. Export again. Rename this download `collection_cleaned.csv`.
 
 Check that 57 + 3 = 60. In Lab 03 you will also check that every ID from the original export appears exactly once across the two files.
 
 ## Step 8: Save your recipe
 
-1. Open the **Undo / Redo** tab and click **Extract…**. Every step should be ticked.
-2. Click **Export**. The download is called `history.json`.
-3. Rename it `openrefine_operations.json`, then close the window.
+1. Open the **Undo / Redo** tab (A) and click **Extract…** (B). Every step should be ticked.
 
-![The Extract operation history window. Every cleaning step is listed and ticked on the left. The same steps appear as text on the right, with an Export button between them.](images/extract-history.png)
+   ![The Undo / Redo tab, listing the cleaning steps. A marks the tab, B marks the Extract button, and C marks the Apply button.](images/undo-redo.png)
+
+2. Click **Export** (A). The download is called `history.json`.
+
+   ![The Extract operation history window. The cleaning steps are listed and ticked on the left, and the same steps appear as text on the right. A marks the Export button.](images/extract-history.png)
+
+3. Rename it `openrefine_operations.json`, then close the window.
 
 The recipe repeats steps such as spacing fixes and merged values. It does not include your facets, your exports or your reasons, so keep your notes with it.
 
-**Try it (optional).** Create a new project from the messy file. Open **Undo / Redo**, click **Apply…**, choose your recipe and click **Next »**. Match the column names, then click **Run operations**. Your cleaning should happen again in a few seconds.
+**Try it (optional).** Create a new project from the messy file. Open **Undo / Redo**, click **Apply…** (C in the first picture above), choose your recipe and click **Next »**. Match the column names, then click **Run operations** (A). Your cleaning should happen again in a few seconds.
+
+![The Map recipe columns to project columns window, with creator, rights and place matched to columns of the same name. A marks Run operations.](images/apply-recipe.png)
 
 You can also compare your recipe with [the one in the answer key](../../../shared_assets/datasets/answer-key/openrefine_operations.json). The steps may differ. The results should match.
 

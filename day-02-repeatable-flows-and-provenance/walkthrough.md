@@ -14,7 +14,9 @@ Read the [partner reply](../shared_assets/datasets/day-02-start/partner_reply.md
 
 ## 3. Compare with the run evidence
 
-![NiFi canvas after four files ran. GetFile leads to ReplaceText and RouteOnContent. The unmatched branch reached the accepted PutFile three times and the quarantine branch reached its PutFile once.](images/routed-flow.png)
+This is the flow after four files ran. Three reached the outputs folder (A) and one reached quarantine (B).
+
+![The NiFi canvas after four files ran. A marks the In count of 3 on PutFile (outputs), and B marks the In count of 1 on PutFile (quarantine).](images/routed-flow.png)
 
 Each filename below had its own PutFile **SEND** event in the validation run. The event's destination records where the current run wrote the file.
 

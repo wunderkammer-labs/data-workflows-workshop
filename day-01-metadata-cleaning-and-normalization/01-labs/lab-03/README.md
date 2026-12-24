@@ -26,31 +26,41 @@ Click **Open in Colab** above and sign in with a Google account. If the button d
 
 To run a cell, point to it and click the round play button on its left. Run the cells in order. Colab may warn you that the notebook came from GitHub before it runs the first one.
 
+The pictures below show the results in Jupyter. Colab looks a little different, but the results should match.
+
 ## Step 2: Upload your file
 
 Run the first cell. Put the original and both exports in the same folder. Click the upload button and select all three CSVs together.
 
 ## Step 3: Load and look
 
-Run the second cell. You should see the first five records, with `id` first and `rights` last.
+Run the second cell. You should see the first five records, with `id` (A) first and `rights` (B) last.
+
+![A table of the first five records. A marks the first column, id, and B marks the last column, rights.](images/first-records.png)
 
 ## Step 4: Count
 
 Run the third cell. You should see:
 
-- 57 clean records and 3 review records
+- 57 clean records (A) and 3 review records
 - Every raw ID accounted for exactly once
 - No blanks in any required column
-- No repeated or malformed ids
+- No repeated (B) or malformed ids
 - No years outside the rulebook’s range of 1850 to 2020
+
+![Part of the count results. A marks Records: 57. Below it is the number of blanks in each column, with 3 in description and 0 in the rest. B marks Repeated ids: none.](images/count-results.png)
 
 ## Step 5: Compare with the rulebook
 
-Run the fourth cell. It lists every rights value and place in your file, then anything the rulebook does not allow. Both "not allowed" lists should be empty.
+Run the fourth cell. It lists every rights value and place in your file, then anything the rulebook does not allow. Both "not allowed" lists should be empty (A).
+
+![The rights values and places in the file, with a count for each. A marks Not allowed: none under rights. The place list also ends with Not allowed: none.](images/rulebook-results.png)
 
 ## Step 6: Save the summary
 
-Run the last cell. Copy the summary into a file called `check_summary.md` in your workshop folder. If it lists something to fix, go back to your OpenRefine project, fix it, export again, and run the notebook from the top.
+Run the last cell. It should end with **Result: Ready for Day 2** (A). Copy the summary into a file called `check_summary.md` in your workshop folder. If it lists something to fix, go back to your OpenRefine project, fix it, export again, and run the notebook from the top.
+
+![The Day 1 check summary: 57 records, 3 review records and 7 records with no creator name in the source. A marks Result: Ready for Day 2.](images/check-summary.png)
 
 **Want to see a check fail?** In a separate copy of the cleaned file, replace one ID with an ID from the review file. Keep the filename the same and run the notebook with that copy. It should identify an extra ID and a missing one.
 
